@@ -1,0 +1,68 @@
+{
+  "id": "kin-2-5", "temat": "kin-2", "nr": "2.5", "tytul": "Spadek swobodny i pomiar g",
+  "wymagania": ["II.4", "I.9", "I.13", "I.14"], "najpierw": ["kin-2-3"],
+  "wprowadzenie": [
+    { "tytul": "Ruch pod wpływem samej grawitacji", "tekst": "Bez oporu powietrza każde ciało ma przyspieszenie $g = 9{,}81\\,\\mathrm{m/s^2}$ skierowane **w dół**. Masa nie ma znaczenia.\nDla ciała puszczonego z wysokości $h$:\n$$h = \\frac{1}{2} g t^2$$" },
+    { "tytul": "Rzut w górę", "tekst": "Piłka rzucona w górę ma przyspieszenie $g$ w dół przez cały lot: gdy się wznosi, w najwyższym punkcie i gdy spada.\nW najwyższym punkcie zerem jest **prędkość**, a nie przyspieszenie." }
+  ],
+  "cwiczenia": [
+    { "id": "kin-2-5-p1", "typ": "pojeciowe", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Kula stalowa i drewniana tej samej wielkości spadają jednocześnie z tej samej wysokości. Opór powietrza pomijamy. Która uderzy o ziemię pierwsza?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Obie jednocześnie.", "ok": true }, { "t": "Stalowa, bo jest cięższa.", "wsk": "Ziemia przyciąga ją mocniej, ale trudniej ją też rozpędzić. Czy we wzorze na czas jest masa?" }, { "t": "Drewniana, bo łatwiej ją rozpędzić.", "wsk": "Ziemia przyciąga ją też słabiej." }] }],
+          "rozwiazanie": ["Obie mają to samo przyspieszenie $g$, więc $t = \\sqrt{2h/g}$ jest dla nich takie samo."] },
+        { "tresc": "Piłka rzucona pionowo w górę jest w najwyższym punkcie lotu. Jakie jest wtedy jej przyspieszenie? Opór powietrza pomijamy.",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "$9{,}81\\,\\mathrm{m/s^2}$ w dół.", "ok": true }, { "t": "Zero, bo piłka na chwilę się zatrzymała.", "wsk": "Zerem jest prędkość. Gdyby zerem było też przyspieszenie, piłka zawisłaby w powietrzu." }, { "t": "$9{,}81\\,\\mathrm{m/s^2}$ w górę, a potem w dół.", "blad": "znak", "wsk": "Która siła działa na piłkę w locie? Czy zmienia kierunek?" }] }],
+          "rozwiazanie": ["Na piłkę cały czas działa tylko ciężar, więc przyspieszenie ma stałą wartość $g$ i jest skierowane w dół."] }
+      ] },
+    { "id": "kin-2-5-w1", "typ": "wzor", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Kamień puszczono swobodnie z wysokości $h$. Szukasz czasu spadania.",
+          "kroki": [
+            { "rodzaj": "wybor", "pytanie": "Wybierz wzór.", "opcje": [{ "t": "$t = \\sqrt{\\frac{2h}{g}}$", "ok": true }, { "t": "$t = \\frac{2h}{g}$", "blad": "wzor", "wsk": "Sprawdź jednostkę: m przez m/s² to s², a nie s." }, { "t": "$t = \\sqrt{\\frac{h}{g}}$", "blad": "wzor", "wsk": "Zniknął współczynnik ½ ze wzoru na drogę." }] },
+            { "rodzaj": "wybor", "pytanie": "Skąd on wynika?", "opcje": [{ "t": "Z $h = \\frac{1}{2} g t^2$, bo $v_0 = 0$ i $a = g$.", "ok": true }, { "t": "Z $h = g t$, bo prędkość jest stała.", "wsk": "Prędkość spadającego kamienia rośnie." }, { "t": "Z $h = v t$, bo ruch jest jednostajny.", "wsk": "Kamień się rozpędza." }] }],
+          "rozwiazanie": ["$h = \\frac{1}{2} g t^2$, więc $t^2 = \\frac{2h}{g}$ i $t = \\sqrt{\\frac{2h}{g}}$."] },
+        { "tresc": "Kamień puszczono swobodnie z wysokości $h$. Szukasz prędkości tuż przed uderzeniem. Nie znasz czasu.",
+          "kroki": [
+            { "rodzaj": "wybor", "pytanie": "Wybierz wzór.", "opcje": [{ "t": "$v = \\sqrt{2 g h}$", "ok": true }, { "t": "$v = 2 g h$", "blad": "wzor", "wsk": "Sprawdź jednostkę: m/s² razy m to m²/s²." }, { "t": "$v = \\sqrt{g h}$", "blad": "wzor", "wsk": "Wróć do $v^2 = v_0^2 + 2 a s$." }] },
+            { "rodzaj": "wybor", "pytanie": "Skąd on wynika?", "opcje": [{ "t": "Z $v^2 = v_0^2 + 2 a s$ dla $v_0=0$, $a=g$, $s=h$.", "ok": true }, { "t": "Z $v = g t$ dla $t = h$.", "wsk": "Czas i wysokość to różne wielkości." }, { "t": "Ze wzoru na szybkość średnią.", "wsk": "Prędkość końcowa jest większa od średniej." }] }],
+          "rozwiazanie": ["$v^2 = 0 + 2 g h$, więc $v = \\sqrt{2 g h}$."] }
+      ] },
+    { "id": "kin-2-5-v1", "typ": "wektory", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Piłka rzucona pionowo w górę właśnie się wznosi. Opór powietrza pomijamy. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "pilka", "kierunki": ["gora", "zero", "dol"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "gora" }, { "s": "a", "opis": "przyspieszenie", "dobry": "dol" }], "bledy": [{ "s": "v", "wsk": "W którą stronę leci piłka?" }, { "s": "a", "gdy": "gora", "wsk": "Ręka już nie działa na piłkę. Zostaje tylko ciężar." }, { "s": "a", "wsk": "Prędkość piłki maleje, więc przyspieszenie nie jest zerem." }] }] },
+        { "tresc": "Piłka rzucona pionowo w górę jest w najwyższym punkcie. Opór powietrza pomijamy. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "pilka", "kierunki": ["gora", "zero", "dol"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "zero" }, { "s": "a", "opis": "przyspieszenie", "dobry": "dol" }], "bledy": [{ "s": "v", "wsk": "W najwyższym punkcie piłka przestaje się wznosić, a jeszcze nie spada." }, { "s": "a", "gdy": "zero", "wsk": "Gdyby przyspieszenie było zerem, piłka zawisłaby w powietrzu." }, { "s": "a", "blad": "znak", "wsk": "Na piłkę działa tylko ciężar." }] }] },
+        { "tresc": "Piłka rzucona pionowo w górę już spada. Opór powietrza pomijamy. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "pilka", "kierunki": ["gora", "zero", "dol"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "dol" }, { "s": "a", "opis": "przyspieszenie", "dobry": "dol" }], "bledy": [{ "s": "v", "wsk": "W którą stronę leci piłka?" }, { "s": "a", "blad": "znak", "wsk": "Piłka się rozpędza, więc przyspieszenie jest zgodne z prędkością." }] }] }
+      ],
+      "rozwiazanie": ["Prędkość pokazuje kierunek ruchu, a w najwyższym punkcie wynosi zero.", "Przyspieszenie przez cały lot jest skierowane w dół i ma wartość $g$."] },
+    { "id": "kin-2-5-o1", "typ": "obliczenia",
+      "losuj": { "t": { "z": [1.2, 1.4, 1.5, 1.6, 1.8, 2, 2.2], "j": "s" } },
+      "oblicz": { "g": { "=": "9.81", "j": "m/s^2" }, "v0": { "=": "0", "j": "m/s" }, "h": { "=": "g*t^2/2", "j": "m" } }, "granice": { "h": [5, 30] },
+      "tresc": "Z mostu puszczono swobodnie kamień. Uderzył w wodę po {{t}}. Przyjmij $g = {{g}}$ i pomiń opór powietrza. Oblicz wysokość mostu nad wodą.",
+      "kroki": [
+        { "rodzaj": "dane", "pytanie": "Zapisz dane. Jedna z nich nie jest podana liczbą.", "pola": [{ "s": "v0", "opis": "prędkość początkowa" }, { "s": "t", "opis": "czas spadania" }] },
+        { "rodzaj": "wybor", "pytanie": "Który wzór pasuje?", "opcje": [{ "t": "$h = \\frac{1}{2} g t^2$", "ok": true }, { "t": "$h = g t$", "blad": "wzor", "wsk": "To prędkość po czasie t." }, { "t": "$h = g t^2$", "blad": "wzor", "wsk": "Sprawdź współczynnik przy g·t²." }] },
+        { "rodzaj": "liczba", "szukane": "h", "tol": 0.03, "kontrola": true, "bledy": [{ "w": "g*t^2", "blad": "wzor", "wsk": "Zniknął współczynnik ½." }, { "w": "g*t", "blad": "wzor", "wsk": "To prędkość kamienia tuż przed wodą, a nie wysokość." }, { "w": "g*t/2", "blad": "rachunek", "wsk": "Czas trzeba podnieść do kwadratu." }] }],
+      "rozwiazanie": ["Kamień puszczono, więc $v_0 = 0$ i $a = g$.", "$h = \\frac{1}{2} g t^2 = \\frac{1}{2}\\cdot {{g:n}}\\cdot {{t:n}}^2\\,\\mathrm{m} {{h:r}}$"] },
+    { "id": "kin-2-5-n1", "typ": "niepewnosc",
+      "losuj": { "h": { "z": [1.5, 1.8, 2], "j": "m" }, "k": { "z": [-0.01, 0, 0.01] }, "d": { "z": [0.02, 0.03, 0.04] } },
+      "oblicz": { "tsr": { "=": "round(100*sqrt(2*h/9.81))/100+k", "j": "s" }, "p1": { "=": "tsr+d", "j": "s" }, "p2": { "=": "tsr-2*d", "j": "s" }, "p3": { "=": "tsr", "j": "s" }, "p4": { "=": "tsr+d", "j": "s" }, "g": { "=": "2*h/tsr^2", "j": "m/s^2" } }, "granice": { "g": [9, 10.7] },
+      "tresc": "Piłkę puszczono cztery razy z wysokości $h = {{h:f2}}\\,\\mathrm{m}$ i zmierzono stoperem czas spadania.",
+      "rysunek": { "typ": "tabela", "wiersze": [["pomiar", "1", "2", "3", "4"], ["t [s]", "{{p1:f2}}", "{{p2:f2}}", "{{p3:f2}}", "{{p4:f2}}"]] },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "tsr", "pytanie": "Oblicz średni czas.", "tolAbs": 0.006, "bledy": [{ "w": "4*tsr", "blad": "rachunek", "wsk": "To suma. Podziel ją przez liczbę pomiarów." }] },
+        { "rodzaj": "liczba", "szukane": "g", "pytanie": "Oblicz przyspieszenie ziemskie z tych danych.", "bledy": [{ "w": "h/tsr^2", "blad": "wzor", "wsk": "Zniknął współczynnik 2 po przekształceniu $h = \\frac{1}{2} g t^2$." }, { "w": "2*h/tsr", "blad": "rachunek", "wsk": "Czas trzeba podnieść do kwadratu." }] },
+        { "rodzaj": "wybor", "pytanie": "Dlaczego wynik nie jest równy dokładnie 9,81 m/s²?", "opcje": [{ "t": "Czas reakcji przy stoperze daje dużą niepewność tak krótkiego pomiaru.", "ok": true }, { "t": "Piłka jest za lekka, więc g jest dla niej inne.", "wsk": "Przyspieszenie w spadku swobodnym nie zależy od masy." }, { "t": "Przyspieszenie ziemskie zmienia się z każdą próbą.", "wsk": "W tym samym miejscu g jest stałe. Zmieniają się wskazania stopera." }] }],
+      "rozwiazanie": ["$t_{\\text{śr}} = {{tsr:f2}}\\,\\mathrm{s}$", "$g = \\frac{2h}{t^2} = \\frac{2\\cdot {{h:n}} }{ {{tsr:n}}^2}\\,\\mathrm{m/s^2} {{g:r}}$", "Czas jest podniesiony do kwadratu, więc jego błąd wpływa na wynik podwójnie."] },
+    { "id": "kin-2-5-n2", "typ": "niepewnosc",
+      "losuj": { "k": { "z": [4.7, 4.8, 4.9, 5], "j": "m/s^2" } }, "oblicz": { "g": { "=": "2*k", "j": "m/s^2" } },
+      "tresc": "W doświadczeniu mierzysz czas spadania $t$ z różnych wysokości $h$. Chcesz sprawdzić zależność $h = \\frac{1}{2} g t^2$.",
+      "kroki": [
+        { "rodzaj": "wybor", "pytanie": "Co nanieść na osie, żeby punkty ułożyły się na prostej?", "opcje": [{ "t": "$h$ w zależności od $t^2$", "ok": true }, { "t": "$h$ w zależności od $t$", "wsk": "Wtedy powstanie parabola." }, { "t": "$t$ w zależności od $h$", "wsk": "Czas rośnie jak pierwiastek z wysokości, więc nie będzie to prosta." }] },
+        { "rodzaj": "liczba", "szukane": "g", "pytanie": "Nachylenie prostej $h(t^2)$ wynosi {{k}}. Ile wynosi $g$?", "bledy": [{ "w": "k", "blad": "wzor", "wsk": "Porównaj $h = \\frac{1}{2} g\\cdot t^2$ z równaniem prostej. Czym jest nachylenie?" }, { "w": "k/2", "blad": "wzor", "wsk": "Nachylenie to połowa g, więc g jest większe." }] }],
+      "rozwiazanie": ["$h = \\frac{g}{2}\\cdot t^2$ to prosta w zmiennej $t^2$ o nachyleniu $\\frac{g}{2}$.", "$g = 2\\cdot {{k:n}}\\,\\mathrm{m/s^2} = {{g}}$"] }
+  ]
+}

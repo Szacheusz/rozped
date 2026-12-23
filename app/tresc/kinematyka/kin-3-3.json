@@ -1,0 +1,67 @@
+{
+  "id": "kin-3-3", "temat": "kin-3", "nr": "3.3", "tytul": "Wykres v(t): nachylenie to przyspieszenie",
+  "wymagania": ["II.5", "II.6"], "najpierw": ["kin-2-2", "kin-3-2"],
+  "wprowadzenie": [
+    { "tytul": "Nachylenie wykresu v(t)", "tekst": "$$a = \\frac{\\Delta v}{\\Delta t}$$\n**W górę**: $a > 0$. **Poziomo**: $a = 0$, prędkość jest stała. **W dół**: $a < 0$.\nWysokość wykresu to prędkość, a stromość to przyspieszenie. Ciało może jechać szybko i mieć $a = 0$.",
+      "rysunek": { "typ": "wykres", "os": "v", "numery": true, "ruch": { "v0": 0, "odcinki": [{ "t": 2, "a": 4 }, { "t": 3, "a": 0 }, { "t": 4, "a": -2 }] }, "podpis": "I: 4 m/s², II: 0, III: −2 m/s²" } }
+  ],
+  "cwiczenia": [
+    { "id": "kin-3-3-p1", "typ": "pojeciowe", "tresc": "Wykres pokazuje prędkości ciał A i B. Które ma większe przyspieszenie?",
+      "warianty": [
+        { "rysunek": { "typ": "wykres", "os": "v", "bezLiczb": true, "ruchy": [{ "nazwa": "A", "v0": 6, "odcinki": [{ "t": 6, "a": 0.5 }] }, { "nazwa": "B", "v0": 0, "odcinki": [{ "t": 6, "a": 1.2 }] }] },
+          "kroki": [{ "rodzaj": "wybor", "mieszaj": false, "opcje": [{ "t": "A, bo jego wykres leży wyżej.", "wsk": "Wysokość to prędkość. Przyspieszenie to nachylenie." }, { "t": "B, bo jego wykres jest bardziej stromy.", "ok": true }, { "t": "Mają takie samo.", "wsk": "Porównaj, o ile rośnie każda prędkość w tym samym czasie." }] }],
+          "rozwiazanie": ["Przyspieszenie to nachylenie wykresu $v(t)$. Bardziej stroma jest prosta B."] },
+        { "rysunek": { "typ": "wykres", "os": "v", "bezLiczb": true, "ruchy": [{ "nazwa": "A", "v0": 5, "odcinki": [{ "t": 6, "a": 0.8 }] }, { "nazwa": "B", "v0": 1, "odcinki": [{ "t": 6, "a": 0.8 }] }] },
+          "kroki": [{ "rodzaj": "wybor", "mieszaj": false, "opcje": [{ "t": "A, bo jego wykres leży wyżej.", "wsk": "Wysokość to prędkość. Przyspieszenie to nachylenie." }, { "t": "B, bo ma więcej do nadrobienia.", "wsk": "Porównaj, jak strome są obie proste." }, { "t": "Mają takie samo.", "ok": true }] }],
+          "rozwiazanie": ["Proste są równoległe, więc mają takie samo nachylenie i takie samo przyspieszenie."] }
+      ], "kroki": [] },
+    { "id": "kin-3-3-v1", "typ": "wektory", "tresc": "Oś $x$ jest skierowana w prawo. Wskaż kierunki prędkości i przyspieszenia w chwili zaznaczonej linią przerywaną.",
+      "warianty": [
+        { "rysunek": { "typ": "wykres", "os": "v", "chwila": 2, "ruch": { "v0": 8, "odcinki": [{ "t": 6, "a": -1 }] } },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "wozek", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "prawo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "lewo" }], "bledy": [{ "s": "v", "blad": "znak", "wsk": "Czy wykres leży nad osią czasu, czy pod nią?" }, { "s": "a", "blad": "znak", "wsk": "Czy wykres idzie w górę, czy w dół?" }] }] },
+        { "rysunek": { "typ": "wykres", "os": "v", "chwila": 2, "ruch": { "v0": -8, "odcinki": [{ "t": 6, "a": 1 }] } },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "wozek", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "lewo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "prawo" }], "bledy": [{ "s": "v", "blad": "znak", "wsk": "Czy wykres leży nad osią czasu, czy pod nią?" }, { "s": "a", "blad": "znak", "wsk": "Czy wykres idzie w górę, czy w dół?" }] }] },
+        { "rysunek": { "typ": "wykres", "os": "v", "chwila": 4, "ruch": { "v0": -2, "odcinki": [{ "t": 6, "a": -1 }] } },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "wozek", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "lewo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "lewo" }], "bledy": [{ "s": "v", "blad": "znak", "wsk": "Czy wykres leży nad osią czasu, czy pod nią?" }, { "s": "a", "blad": "znak", "wsk": "Czy wykres idzie w górę, czy w dół?" }] }] }
+      ], "kroki": [],
+      "rozwiazanie": ["Znak prędkości: wykres nad osią czasu oznacza ruch w prawo, a pod osią w lewo.", "Znak przyspieszenia: wykres rosnący oznacza $a$ w prawo, a malejący w lewo."] },
+    { "id": "kin-3-3-g1", "typ": "wykres", "tresc": "Wykres pokazuje prędkość pociągu metra.", "kroki": [],
+      "losuj": { "p": { "z": [1, 2] } },
+      "warianty": [
+        { "rysunek": { "typ": "wykres", "os": "v", "numery": true, "ruch": { "v0": 0, "odcinki": [{ "t": 4, "a": "p" }, { "t": 3, "a": 0 }, { "t": 2, "a": 4 }, { "t": 5, "a": "-p" }] } },
+          "kroki": [{ "rodzaj": "odcinek", "pytanie": "Na którym odcinku przyspieszenie ma największą wartość?", "dobry": 2, "kryterium": "a_wartosc", "wsk": { "0": "Ten odcinek jest mniej stromy niż jeden z pozostałych.", "1": "Tu prędkość jest stała, więc przyspieszenie wynosi zero.", "3": "Ten odcinek jest mniej stromy niż jeden z pozostałych." } }],
+          "rozwiazanie": ["Najbardziej stromy jest odcinek III, więc tam przyspieszenie ma największą wartość."] },
+        { "rysunek": { "typ": "wykres", "os": "v", "numery": true, "ruch": { "v0": 4, "odcinki": [{ "t": 3, "a": 2 }, { "t": 2, "a": "-p" }, { "t": 4, "a": 0 }, { "t": 2, "a": "p" }] } },
+          "kroki": [{ "rodzaj": "odcinek", "pytanie": "Na którym odcinku przyspieszenie wynosi zero?", "dobry": 2, "kryterium": "a_zero", "wsk": { "0": "Tu prędkość rośnie.", "1": "Tu prędkość maleje.", "3": "Tu prędkość rośnie." } }],
+          "rozwiazanie": ["Prędkość nie zmienia się na odcinku III. Pociąg jedzie, ale $a = 0$."] },
+        { "rysunek": { "typ": "wykres", "os": "v", "numery": true, "ruch": { "v0": 6, "odcinki": [{ "t": 3, "a": 0 }, { "t": 3, "a": "p" }, { "t": 2, "a": 0 }, { "t": 3, "a": -2 }] } },
+          "kroki": [{ "rodzaj": "odcinek", "pytanie": "Na którym odcinku przyspieszenie jest ujemne?", "dobry": 3, "kryterium": "a_ujemne", "wsk": { "0": "Tu prędkość jest stała.", "1": "Tu prędkość rośnie.", "2": "Tu prędkość jest stała." } }],
+          "rozwiazanie": ["Prędkość maleje tylko na odcinku IV, więc tam $a < 0$."] }
+      ] },
+    { "id": "kin-3-3-g2", "typ": "wykres",
+      "losuj": { "v1": { "z": [12, 16, 18], "j": "m/s" }, "v2": { "z": [4, 6], "j": "m/s" }, "t1": { "z": [2, 3], "j": "s" }, "t2": { "z": [4, 5], "j": "s" } },
+      "oblicz": { "tk": { "=": "t1+t2", "j": "s" }, "a": { "=": "(v2-v1)/t2", "j": "m/s^2" } }, "realizm": { "v1": "auto.v", "a": "auto.hamowanie" },
+      "tresc": "Auto jedzie ze stałą prędkością, a potem zwalnia przed zakrętem.",
+      "rysunek": { "typ": "wykres", "os": "v", "ruch": { "v0": "v1", "odcinki": [{ "t": "t1", "a": 0 }, { "t": "t2", "a": "a" }] } },
+      "kroki": [{ "rodzaj": "liczba", "szukane": "a", "pytanie": "Oblicz przyspieszenie podczas zwalniania. Podaj je ze znakiem.", "domyslny": "odczyt", "bledy": [{ "w": "(v2-v1)/tk", "blad": "odczyt", "wsk": "Zwalnianie nie zaczyna się w t = 0. Ile naprawdę trwa?" }, { "w": "v2/t2", "blad": "wzor", "wsk": "Podziel zmianę prędkości, a nie prędkość końcową." }, { "w": "v2/tk", "blad": "wzor", "wsk": "Podziel zmianę prędkości przez czas tej zmiany." }] }],
+      "rozwiazanie": ["$\\Delta v = {{v2:n}} - {{v1:n}}$, $\\Delta t = {{tk:n}} - {{t1:n}} = {{t2}}$", "$a = \\frac{ {{v2:n}}-{{v1:n}} }{ {{t2:n}} }\\,\\mathrm{m/s^2} {{a:r}}$"] },
+    { "id": "kin-3-3-o1", "typ": "obliczenia",
+      "losuj": { "v0": { "z": [3, 5, 8], "j": "m/s" }, "a": { "z": [0.5, 1.5, 2], "j": "m/s^2" } },
+      "oblicz": { "w1": { "=": "v0+2*a", "j": "m/s" }, "w2": { "=": "v0+4*a", "j": "m/s" }, "w3": { "=": "v0+6*a", "j": "m/s" }, "t": { "=": "10", "j": "s" }, "v": { "=": "v0+a*t", "j": "m/s" } }, "realizm": { "v": "auto.v", "a": "auto.a" },
+      "tresc": "Tabela pokazuje prędkość skutera w ruchu jednostajnie zmiennym.",
+      "rysunek": { "typ": "tabela", "wiersze": [["t [s]", "0", "2", "4", "6"], ["v [m/s]", "{{v0:n}}", "{{w1:n}}", "{{w2:n}}", "{{w3:n}}"]] },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "a", "pytanie": "Oblicz przyspieszenie skutera.", "domyslny": "odczyt", "bledy": [{ "w": "w3/6", "blad": "wzor", "wsk": "Podziel zmianę prędkości, a nie prędkość końcową." }, { "w": "2*a", "blad": "odczyt", "wsk": "Kolumny tabeli dzieli 2 s, a nie 1 s." }] },
+        { "rodzaj": "liczba", "szukane": "v", "pytanie": "Jaką prędkość będzie miał w chwili {{t}}, jeśli ruch się nie zmieni?", "kontrola": true, "bledy": [{ "w": "a*t", "blad": "wzor", "wsk": "Skuter nie rusza z postoju. Dodaj prędkość początkową." }, { "w": "w3+a*t", "blad": "odczyt", "wsk": "Od chwili 6 s do 10 s mijają 4 s, a nie 10 s." }] }],
+      "rozwiazanie": ["$a = \\frac{ {{w1:n}}-{{v0:n}} }{2}\\,\\mathrm{m/s^2} = {{a}}$", "$v = v_0 + a t = {{v0:n}} + {{a:n}}\\cdot {{t:n}} = {{v}}$"] },
+    { "id": "kin-3-3-b1", "typ": "blad",
+      "losuj": { "v1": { "z": [15, 18, 21], "j": "m/s" }, "v2": { "z": [3, 6], "j": "m/s" }, "t1": { "z": [2, 4], "j": "s" }, "dt": { "z": [5, 6], "j": "s" } },
+      "oblicz": { "t2": { "=": "t1+dt", "j": "s" }, "dv": { "=": "v2-v1", "j": "m/s" }, "az": { "=": "dt/dv", "j": "m/s^2" }, "a": { "=": "dv/dt", "j": "m/s^2" } }, "wynik": "a", "realizm": { "v1": "auto.v", "a": "auto.hamowanie" },
+      "tresc": "Ktoś liczy z wykresu przyspieszenie auta między chwilami {{t1}} i {{t2}}. Wskaż pierwszą błędną linię.",
+      "rysunek": { "typ": "wykres", "os": "v", "ruch": { "v0": "v1", "odcinki": [{ "t": "t1", "a": 0 }, { "t": "dt", "a": "a" }] } },
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["$\\Delta v = {{v2:n}} - {{v1:n}} = {{dv}}$", "$\\Delta t = {{t2:n}} - {{t1:n}} = {{dt}}$", "$a = \\frac{\\Delta t}{\\Delta v} = \\frac{ {{dt:n}} }{ {{dv:n}} }\\,\\mathrm{m/s^2} {{az:r}}$"], "bledna": 2, "domyslny": "wzor" },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "$a = \\frac{\\Delta v}{\\Delta t} = \\frac{ {{dv:n}} }{ {{dt:n}} }\\,\\mathrm{m/s^2} {{a:r}}$", "ok": true }, { "t": "$a = \\Delta v\\cdot\\Delta t$", "blad": "wzor", "wsk": "Iloczyn m/s i s daje metry." }, { "t": "$a = \\Delta v - \\Delta t$", "blad": "wzor", "wsk": "Nie można odejmować sekund od m/s." }] }],
+      "rozwiazanie": ["Przyspieszenie to zmiana prędkości podzielona przez czas, a nie odwrotnie. Jednostka by to zdradziła: s : (m/s) to nie m/s².", "$a {{a:r}}$"] }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "kin-1-5", "temat": "kin-1", "nr": "1.5", "tytul": "Spotkanie, pościg i pomiar prędkości",
+  "wymagania": ["II.1", "II.4", "I.13", "I.14", "I.15"], "najpierw": ["kin-1-3"],
+  "wprowadzenie": [
+    { "tytul": "Dwa ciała na jednej prostej", "tekst": "Ciała się spotykają, gdy mają to samo położenie: $x_1 = x_2$.\n**Naprzeciw siebie**: odległość maleje co sekundę o $v_1 + v_2$.\n**Pościg w jedną stronę**: odległość maleje co sekundę o $v_1 - v_2$." },
+    { "tytul": "Wynik pomiaru", "tekst": "Kilka pomiarów zastępuje średnia. Wynik zapisujesz z niepewnością, np. $t = (2{,}43 \\pm 0{,}05)\\,\\mathrm{s}$.\nWynik i niepewność mają **tyle samo miejsc po przecinku**." }
+  ],
+  "cwiczenia": [
+    { "id": "kin-1-5-p1", "typ": "pojeciowe", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Dwa pociągi jadą naprzeciw siebie po sąsiednich torach. Z jaką szybkością maleje odległość między nimi?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Równą sumie ich szybkości.", "ok": true }, { "t": "Równą różnicy ich szybkości.", "wsk": "Tak byłoby przy jeździe w tę samą stronę." }, { "t": "Równą szybkości szybszego pociągu.", "wsk": "Drugi pociąg też skraca odległość." }] }],
+          "rozwiazanie": ["W każdej sekundzie pierwszy pociąg skraca odległość o $v_1$, a drugi o $v_2$, razem o $v_1+v_2$."] },
+        { "tresc": "Motocykl goni ciężarówkę jadącą w tę samą stronę. Z jaką szybkością maleje odległość między nimi?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Równą różnicy ich szybkości.", "ok": true }, { "t": "Równą sumie ich szybkości.", "wsk": "Tak byłoby przy jeździe naprzeciw siebie." }, { "t": "Równą szybkości motocykla.", "wsk": "Ciężarówka w tym czasie ucieka." }] }],
+          "rozwiazanie": ["Motocykl skraca odległość o $v_1$ na sekundę, a ciężarówka wydłuża ją o $v_2$. Razem: $v_1 - v_2$."] }
+      ] },
+    { "id": "kin-1-5-w1", "typ": "wzor", "tresc": "Radiowóz jedzie z szybkością $v_1$ za autem, które ucieka z mniejszą szybkością $v_2$. Dzieli je odległość $d$. Szukasz czasu do dogonienia.",
+      "kroki": [
+        { "rodzaj": "wybor", "pytanie": "Wybierz wzór.", "opcje": [{ "t": "$t = \\frac{d}{v_1-v_2}$", "ok": true }, { "t": "$t = \\frac{d}{v_1+v_2}$", "blad": "wzor", "wsk": "To czas do spotkania przy jeździe naprzeciw siebie." }, { "t": "$t = \\frac{d}{v_1}$", "blad": "wzor", "wsk": "Po tym czasie radiowóz dojedzie tam, gdzie auto było na początku." }] },
+        { "rodzaj": "wybor", "pytanie": "Skąd to wynika?", "opcje": [{ "t": "Z równości położeń: $v_1 t = d + v_2 t$.", "ok": true }, { "t": "Z równości dróg: oba auta przejadą tyle samo.", "wsk": "Radiowóz musi przejechać o d więcej." }, { "t": "Z równości szybkości w chwili dogonienia.", "wsk": "Szybkości są stałe i różne przez cały czas." }] }],
+      "rozwiazanie": ["Radiowóz startuje z $x=0$, a auto z $x=d$. Spotkanie: $v_1 t = d + v_2 t$.", "Stąd $t(v_1-v_2) = d$ i $t = \\frac{d}{v_1-v_2}$."] },
+    { "id": "kin-1-5-g1", "typ": "wykres",
+      "losuj": { "v1": { "z": [10, 20], "j": "m/s" }, "v2": { "z": [10, 20], "j": "m/s" }, "t": { "z": [3, 4, 5, 6], "j": "s" } },
+      "oblicz": { "x": { "=": "v1*t", "j": "m" }, "d": { "=": "(v1+v2)*t", "j": "m" }, "T": { "=": "t+1", "j": "s" } }, "realizm": { "v1": "auto.v", "v2": "auto.v" },
+      "tresc": "Auta A i B jadą naprzeciw siebie. Wykres pokazuje ich położenia.",
+      "rysunek": { "typ": "wykres", "os": "x", "ruchy": [{ "nazwa": "A", "x0": 0, "v0": "v1", "odcinki": [{ "t": "T" }] }, { "nazwa": "B", "x0": "d", "v0": "-v2", "odcinki": [{ "t": "T" }] }] },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "t", "pytanie": "Po jakim czasie auta się mijają?", "domyslny": "odczyt", "bledy": [{ "w": "T", "blad": "odczyt", "wsk": "To koniec wykresu. Auta mijają się tam, gdzie mają to samo położenie." }] },
+        { "rodzaj": "liczba", "szukane": "x", "pytanie": "Ile metrów od punktu startu auta A się mijają?", "domyslny": "odczyt", "bledy": [{ "w": "d", "blad": "odczyt", "wsk": "To początkowa odległość aut." }, { "w": "v1*T", "blad": "odczyt", "wsk": "Odczytaj położenie w punkcie przecięcia, a nie na końcu wykresu." }] }],
+      "rozwiazanie": ["Auta mają to samo położenie w punkcie przecięcia prostych: $t = {{t}}$, $x = {{x}}$."] },
+    { "id": "kin-1-5-o1", "typ": "obliczenia",
+      "losuj": { "dk": { "z": [3, 4.5, 6, 9], "j": "km" }, "v1k": { "z": [18, 21.6], "j": "km/h" }, "v2k": { "z": [14.4, 25.2, 28.8], "j": "km/h" } },
+      "oblicz": { "d": { "=": "1000*dk", "j": "m" }, "v1": { "=": "v1k/3.6", "j": "m/s" }, "v2": { "=": "v2k/3.6", "j": "m/s" }, "t": { "=": "d/(v1+v2)", "j": "s" } }, "realizm": { "v1": "rower.v", "v2": "rower.v" },
+      "tresc": "Dwoje rowerzystów w odległości {{dk}} od siebie rusza jednocześnie naprzeciw siebie. Jadą ze stałymi szybkościami {{v1k}} i {{v2k}}. Po jakim czasie się spotkają?",
+      "kroki": [
+        { "rodzaj": "dane", "pytanie": "Zapisz dane w SI.", "pola": [{ "s": "d", "opis": "odległość" }, { "s": "v1", "opis": "szybkość pierwszej osoby" }, { "s": "v2", "opis": "szybkość drugiej osoby" }] },
+        { "rodzaj": "wybor", "pytanie": "Który wzór pasuje?", "opcje": [{ "t": "$t = \\frac{d}{v_1+v_2}$", "ok": true }, { "t": "$t = \\frac{d}{|v_1-v_2|}$", "blad": "wzor", "wsk": "To wzór na pościg w tę samą stronę." }, { "t": "$t = \\frac{d}{v_1}+\\frac{d}{v_2}$", "blad": "wzor", "wsk": "Każda osoba pokonuje tylko część odległości." }] },
+        { "rodzaj": "liczba", "szukane": "t", "kontrola": true, "bledy": [{ "w": "d/abs(v1-v2)", "blad": "wzor", "wsk": "Rowerzyści jadą naprzeciw siebie, więc szybkości się dodają." }, { "w": "dk/(v1k+v2k)", "blad": "jednostka", "wsk": "To wynik w godzinach." }, { "w": "d/(v1k+v2k)", "blad": "jednostka", "wsk": "Szybkości są podstawione w km/h, a odległość w metrach." }] }],
+      "rozwiazanie": ["$d = {{d}}$, $v_1 = {{v1}}$, $v_2 = {{v2}}$", "$t = \\frac{d}{v_1+v_2} = \\frac{ {{d:n}} }{ {{v1:n}}+{{v2:n}} }\\,\\mathrm{s} {{t:r}}$"] },
+    { "id": "kin-1-5-n1", "typ": "niepewnosc",
+      "losuj": { "t0": { "od": 2.3, "do": 2.8, "krok": 0.05, "j": "s" }, "d": { "z": [0.02, 0.04] }, "e": { "z": [0.02, 0.04] } },
+      "oblicz": { "p1": { "=": "t0+d+e", "j": "s" }, "p2": { "=": "t0-2*d", "j": "s" }, "p3": { "=": "t0", "j": "s" }, "p4": { "=": "t0+d", "j": "s" }, "p5": { "=": "t0-e", "j": "s" }, "tsr": { "=": "(p1+p2+p3+p4+p5)/5", "j": "s" }, "dt": { "=": "(p1-p2)/2", "j": "s" } },
+      "tresc": "Czas przejazdu modelu auta na tym samym odcinku zmierzono pięć razy. Za niepewność przyjmij połowę różnicy między największym a najmniejszym wynikiem.",
+      "rysunek": { "typ": "tabela", "wiersze": [["pomiar", "1", "2", "3", "4", "5"], ["t [s]", "{{p1:f2}}", "{{p2:f2}}", "{{p3:f2}}", "{{p4:f2}}", "{{p5:f2}}"]] },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "tsr", "pytanie": "Oblicz średni czas.", "tolAbs": 0.006, "bledy": [{ "w": "5*tsr", "blad": "rachunek", "wsk": "To suma. Podziel ją przez liczbę pomiarów." }] },
+        { "rodzaj": "liczba", "szukane": "dt", "pytanie": "Oblicz niepewność.", "tolAbs": 0.002, "bledy": [{ "w": "2*dt", "blad": "rachunek", "wsk": "To cała różnica. Niepewnością jest jej połowa." }] },
+        { "rodzaj": "wybor", "pytanie": "Który zapis wyniku jest poprawny?", "opcje": [{ "t": "$t = ({{tsr:f2}} \\pm {{dt:f2}})\\,\\mathrm{s}$", "ok": true }, { "t": "$t = ({{tsr:f1}} \\pm {{dt:f2}})\\,\\mathrm{s}$", "blad": "rachunek", "wsk": "Wynik ma mniej miejsc po przecinku niż niepewność." }, { "t": "$t = ({{tsr:f4}} \\pm {{dt:f2}})\\,\\mathrm{s}$", "blad": "rachunek", "wsk": "Pomiar nie pozwala podać tylu cyfr." }] }],
+      "rozwiazanie": ["$t_{\\text{śr}} = \\frac{ {{p1:f2}}+{{p2:f2}}+{{p3:f2}}+{{p4:f2}}+{{p5:f2}} }{5}\\,\\mathrm{s} = {{tsr:f2}}\\,\\mathrm{s}$", "$\\Delta t = \\frac{ {{p1:f2}}-{{p2:f2}} }{2}\\,\\mathrm{s} = {{dt:f2}}\\,\\mathrm{s}$", "$t = ({{tsr:f2}} \\pm {{dt:f2}})\\,\\mathrm{s}$"] },
+    { "id": "kin-1-5-n2", "typ": "niepewnosc", "tresc": "", "kroki": [],
+      "warianty": [
+        { "losuj": { "s": { "z": [1.2, 1.5, 2], "j": "m" }, "t": { "z": [2, 2.5, 4], "j": "s" }, "ut": { "z": [0.1, 0.2], "j": "s" } },
+          "oblicz": { "us": { "=": "0.01", "j": "m" }, "pt": { "=": "100*ut/t", "j": "%" }, "ps": { "=": "100*us/s", "j": "%" } },
+          "tresc": "Prędkość wózka wyznaczasz ze wzoru $v = s/t$. Zmierzono $s = ({{s:f2}} \\pm {{us:f2}})\\,\\mathrm{m}$ i $t = ({{t:f1}} \\pm {{ut:f1}})\\,\\mathrm{s}$.",
+          "kroki": [
+            { "rodzaj": "liczba", "szukane": "pt", "symbol": "\\frac{\\Delta t}{t}", "pytanie": "Ile procent zmierzonego czasu stanowi jego niepewność?", "bledy": [{ "w": "100*t/ut", "blad": "wzor", "wsk": "Podziel niepewność przez wynik, a nie odwrotnie." }, { "w": "ut/t", "blad": "rachunek", "wsk": "Zamień ułamek na procenty." }] },
+            { "rodzaj": "liczba", "szukane": "ps", "symbol": "\\frac{\\Delta s}{s}", "pytanie": "A ile procent zmierzonej drogi stanowi jej niepewność?", "tol": 0.03, "bledy": [{ "w": "100*s/us", "blad": "wzor", "wsk": "Podziel niepewność przez wynik, a nie odwrotnie." }, { "w": "us/s", "blad": "rachunek", "wsk": "Zamień ułamek na procenty." }] },
+            { "rodzaj": "wybor", "pytanie": "Co najbardziej poprawi dokładność prędkości?", "opcje": [{ "t": "Dłuższa trasa i kilka pomiarów czasu.", "ok": true }, { "t": "Pomiar drogi z dokładnością do milimetra.", "wsk": "Porównaj oba procenty. Która wielkość jest zmierzona gorzej?" }, { "t": "Obliczenia z większą liczbą cyfr.", "wsk": "Kalkulator nie poprawi pomiaru." }] }],
+          "rozwiazanie": ["$\\frac{\\Delta t}{t} = \\frac{ {{ut:n}} }{ {{t:n}} } {{pt:r}}$, $\\frac{\\Delta s}{s} = \\frac{ {{us:n}} }{ {{s:n}} } {{ps:r}}$", "Czas jest zmierzony mniej dokładnie, więc to on ogranicza wynik. Przy dłuższej trasie ta sama niepewność czasu znaczy mniej."] },
+        { "losuj": { "s": { "z": [0.2, 0.25, 0.4], "j": "m" }, "t": { "z": [2, 2.5, 4], "j": "s" }, "us": { "z": [0.01, 0.02], "j": "m" } },
+          "oblicz": { "ut": { "=": "0.01", "j": "s" }, "pt": { "=": "100*ut/t", "j": "%" }, "ps": { "=": "100*us/s", "j": "%" } },
+          "tresc": "Prędkość żółwia wyznaczasz ze wzoru $v = s/t$. Zmierzono $s = ({{s:f2}} \\pm {{us:f2}})\\,\\mathrm{m}$, a fotokomórka podała $t = ({{t:f2}} \\pm {{ut:f2}})\\,\\mathrm{s}$.",
+          "kroki": [
+            { "rodzaj": "liczba", "szukane": "pt", "symbol": "\\frac{\\Delta t}{t}", "pytanie": "Ile procent zmierzonego czasu stanowi jego niepewność?", "bledy": [{ "w": "100*t/ut", "blad": "wzor", "wsk": "Podziel niepewność przez wynik, a nie odwrotnie." }, { "w": "ut/t", "blad": "rachunek", "wsk": "Zamień ułamek na procenty." }] },
+            { "rodzaj": "liczba", "szukane": "ps", "symbol": "\\frac{\\Delta s}{s}", "pytanie": "A ile procent zmierzonej drogi stanowi jej niepewność?", "bledy": [{ "w": "100*s/us", "blad": "wzor", "wsk": "Podziel niepewność przez wynik, a nie odwrotnie." }, { "w": "us/s", "blad": "rachunek", "wsk": "Zamień ułamek na procenty." }] },
+            { "rodzaj": "wybor", "pytanie": "Co najbardziej poprawi dokładność prędkości?", "opcje": [{ "t": "Dłuższa trasa mierzona dokładniejszą miarą.", "ok": true }, { "t": "Fotokomórka z dokładnością do 0,001 s.", "wsk": "Porównaj oba procenty. Która wielkość jest zmierzona gorzej?" }, { "t": "Obliczenia z większą liczbą cyfr.", "wsk": "Kalkulator nie poprawi pomiaru." }] }],
+          "rozwiazanie": ["$\\frac{\\Delta t}{t} = \\frac{ {{ut:n}} }{ {{t:n}} } {{pt:r}}$, $\\frac{\\Delta s}{s} = \\frac{ {{us:n}} }{ {{s:n}} } {{ps:r}}$", "Tym razem to droga jest zmierzona mniej dokładnie, więc trzeba poprawić jej pomiar."] }
+      ] }
+  ]
+}

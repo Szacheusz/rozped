@@ -1,0 +1,63 @@
+{
+  "id": "kin-1-4", "temat": "kin-1", "nr": "1.4", "tytul": "Szybkość średnia",
+  "wymagania": ["II.3", "II.6"], "najpierw": ["kin-1-2"],
+  "wprowadzenie": [
+    { "tytul": "Cała droga przez cały czas", "tekst": "**Szybkość średnia** to cała droga podzielona przez cały czas, razem z postojami:\n$$v_{\\text{śr}} = \\frac{s_1 + s_2}{t_1 + t_2}$$\nTo zwykle **nie** jest średnia arytmetyczna szybkości z etapów.\nPrędkość średnia jako wektor to przemieszczenie podzielone przez czas. Po powrocie do punktu startu wynosi zero." }
+  ],
+  "cwiczenia": [
+    { "id": "kin-1-4-p1", "typ": "pojeciowe", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Auto jedzie pierwszą połowę **drogi** wolniej, a drugą szybciej. Jaka jest jego szybkość średnia w porównaniu ze średnią arytmetyczną obu szybkości?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [
+            { "t": "Mniejsza, bo wolniejszy etap trwa dłużej.", "ok": true },
+            { "t": "Taka sama.", "wsk": "Równe są drogi. Czy równe są też czasy etapów?" },
+            { "t": "Większa, bo na końcu auto jedzie szybciej.", "wsk": "Kolejność etapów nie ma znaczenia. Liczy się czas każdego z nich." }] }],
+          "rozwiazanie": ["Równe drogi przy różnych szybkościach zajmują różny czas. Wolniejszy etap trwa dłużej i mocniej wpływa na średnią."] },
+        { "tresc": "Auto jedzie pierwszą połowę **czasu** wolniej, a drugą szybciej. Jaka jest jego szybkość średnia w porównaniu ze średnią arytmetyczną obu szybkości?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [
+            { "t": "Taka sama, bo oba etapy trwają tyle samo.", "ok": true },
+            { "t": "Mniejsza, bo wolniejszy etap trwa dłużej.", "wsk": "Tym razem równe są czasy, a nie drogi." },
+            { "t": "Większa, bo szybszy etap ma dłuższą drogę.", "wsk": "Policz: $\\frac{v_1 t + v_2 t}{2t}$." }] }],
+          "rozwiazanie": ["$v_{\\text{śr}} = \\frac{v_1 t + v_2 t}{2 t} = \\frac{v_1+v_2}{2}$. To jedyny taki przypadek: równe czasy etapów."] }
+      ] },
+    { "id": "kin-1-4-w1", "typ": "wzor", "tresc": "Znasz długości dwóch etapów trasy i szybkość na każdym z nich. Szukasz szybkości średniej na całej trasie.",
+      "kroki": [
+        { "rodzaj": "wybor", "pytanie": "Wybierz wzór.", "opcje": [{ "t": "$\\frac{s_1+s_2}{\\frac{s_1}{v_1}+\\frac{s_2}{v_2}}$", "ok": true }, { "t": "$\\frac{v_1+v_2}{2}$", "blad": "wzor", "wsk": "Ten wzór działa tylko przy równych czasach etapów." }, { "t": "$\\frac{s_1}{v_1}+\\frac{s_2}{v_2}$", "blad": "wzor", "wsk": "Suma ilorazów droga/szybkość to cały czas." }] },
+        { "rodzaj": "wybor", "pytanie": "Dlaczego ten?", "opcje": [{ "t": "W liczniku jest cała droga, a w mianowniku cały czas.", "ok": true }, { "t": "Etapy są dwa, więc trzeba dzielić przez dwa.", "wsk": "Dzielimy przez czas, a nie przez liczbę etapów." }, { "t": "Szybkość średnia jest zawsze między v₁ a v₂.", "wsk": "To prawda, ale nie wybiera wzoru. Wróć do definicji." }] }],
+      "rozwiazanie": ["Czas etapu to $t = s/v$. Cała droga podzielona przez sumę czasów daje szybkość średnią."] },
+    { "id": "kin-1-4-x1", "typ": "przeksztalcenie", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Szybkość średnia na trasie $s$ to $v = \\frac{s}{t_1+t_2}$. Wyznacz czas drugiego etapu.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "t2", "symbole": ["s", "v", "t1"], "wzor": "s/v-t1", "z": "v = s/(t1+t2)", "bledy": [{ "w": "s/(v-t1)", "blad": "wzor", "wsk": "Najpierw wyznacz całą sumę t1 + t2, a potem odejmij t1." }, { "w": "s/v+t1", "blad": "znak", "wsk": "Przy przenoszeniu t1 zmienia się znak." }, { "w": "v/s-t1", "blad": "wzor", "wsk": "Czas to droga przez szybkość." }] }],
+          "rozwiazanie": ["Pomnóż przez $(t_1+t_2)$ i podziel przez $v$: $t_1+t_2 = \\frac{s}{v}$.", "Odejmij $t_1$: $t_2 = \\frac{s}{v} - t_1$."] },
+        { "tresc": "Szybkość średnia na dwóch etapach to $v = \\frac{s_1+s_2}{t}$. Wyznacz długość drugiego etapu.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "s2", "symbole": ["v", "t", "s1"], "wzor": "v*t-s1", "z": "v = (s1+s2)/t", "bledy": [{ "w": "v*(t-s1)", "blad": "wzor", "wsk": "Od metrów nie można odjąć sekund. Najpierw pomnóż v·t." }, { "w": "v*t+s1", "blad": "znak", "wsk": "Przy przenoszeniu s1 zmienia się znak." }, { "w": "v/t-s1", "blad": "wzor", "wsk": "Pomnóż obie strony przez t." }] }],
+          "rozwiazanie": ["Pomnóż przez $t$: $v t = s_1 + s_2$.", "Odejmij $s_1$: $s_2 = v t - s_1$."] }
+      ] },
+    { "id": "kin-1-4-o1", "typ": "obliczenia",
+      "losuj": { "s1k": { "z": [4, 5, 6], "j": "km" }, "t1m": { "z": [12, 15, 20], "j": "min" }, "s2k": { "z": [6, 8, 9], "j": "km" }, "t2m": { "z": [18, 20, 25], "j": "min" } },
+      "oblicz": { "s": { "=": "1000*(s1k+s2k)", "j": "m" }, "t": { "=": "60*(t1m+t2m)", "j": "s" }, "v": { "=": "s/t", "j": "m/s" } }, "granice": { "v": [3, 9] }, "realizm": { "v": "rower.v" },
+      "tresc": "Rowerzysta przejechał {{s1k}} w {{t1m}}, a potem {{s2k}} w {{t2m}}. Oblicz jego szybkość średnią na całej trasie.",
+      "kroki": [
+        { "rodzaj": "dane", "pytanie": "Policz całą drogę i cały czas w SI.", "pola": [{ "s": "s", "opis": "cała droga" }, { "s": "t", "opis": "cały czas" }] },
+        { "rodzaj": "liczba", "szukane": "v", "symbol": "v_{\\text{śr}}", "kontrola": true, "bledy": [{ "w": "(s1k/t1m+s2k/t2m)/2*1000/60", "blad": "wzor", "wsk": "To średnia arytmetyczna szybkości z etapów. Podziel całą drogę przez cały czas." }, { "w": "(s1k+s2k)/(t1m+t2m)", "blad": "jednostka", "wsk": "To wynik w km/min." }] }],
+      "rozwiazanie": ["$s = {{s1k}} + {{s2k}} = {{s}}$, $t = {{t1m}} + {{t2m}} = {{t}}$", "$v_{\\text{śr}} = \\frac{ {{s:n}} }{ {{t:n}} }\\,\\mathrm{m/s} {{v:r}}$"] },
+    { "id": "kin-1-4-o2", "typ": "obliczenia",
+      "losuj": { "v1": { "z": [12, 15, 18, 20], "j": "km/h" }, "v2": { "z": [30, 36, 40, 45], "j": "km/h" } },
+      "oblicz": { "v": { "=": "2*v1*v2/(v1+v2)", "j": "km/h" } }, "realizm": { "v": "rower.v" },
+      "tresc": "Kolarka wjeżdża na przełęcz ze stałą szybkością {{v1}}, zawraca i zjeżdża tą samą drogą ze stałą szybkością {{v2}}. Oblicz jej szybkość średnią na całej trasie.",
+      "kroki": [
+        { "rodzaj": "wybor", "pytanie": "Długość podjazdu oznacz przez $s$. Jaki jest cały czas?", "opcje": [{ "t": "$t = \\frac{s}{v_1}+\\frac{s}{v_2}$", "ok": true }, { "t": "$t = \\frac{2s}{v_1+v_2}$", "blad": "wzor", "wsk": "Czasy etapów są różne. Policz każdy osobno i dodaj." }, { "t": "$t = \\frac{s}{v_1+v_2}$", "blad": "wzor", "wsk": "Każdy etap ma własny czas: droga przez szybkość." }] },
+        { "rodzaj": "liczba", "szukane": "v", "symbol": "v_{\\text{śr}}", "pytanie": "Oblicz szybkość średnią. Możesz ją podać w km/h.", "kontrola": true, "bledy": [{ "w": "(v1+v2)/2", "blad": "wzor", "wsk": "To średnia arytmetyczna. Podjazd trwa dłużej niż zjazd." }, { "w": "v1*v2/(v1+v2)", "blad": "wzor", "wsk": "Cała droga to 2s, w górę i w dół." }] }],
+      "rozwiazanie": ["Cała droga: $2s$. Cały czas: $\\frac{s}{v_1}+\\frac{s}{v_2}$. Długość $s$ się skraca:", "$v_{\\text{śr}} = \\frac{2 v_1 v_2}{v_1+v_2} = \\frac{2\\cdot {{v1:n}}\\cdot {{v2:n}} }{ {{v1:n}}+{{v2:n}} }\\,\\mathrm{km/h} {{v:r}}$", "Przemieszczenie wynosi zero, więc prędkość średnia jako wektor też jest równa zeru."] },
+    { "id": "kin-1-4-b1", "typ": "blad",
+      "losuj": { "v1": { "z": [40, 50, 60], "j": "km/h" }, "t1": { "z": [1, 1.5, 2], "j": "h" }, "v2": { "z": [80, 90, 100], "j": "km/h" }, "t2": { "z": [0.5, 1], "j": "h" } },
+      "oblicz": { "s1": { "=": "v1*t1", "j": "km" }, "s2": { "=": "v2*t2", "j": "km" }, "vz": { "=": "(v1+v2)/2", "j": "km/h" }, "v": { "=": "(s1+s2)/(t1+t2)", "j": "km/h" } }, "wynik": "v",
+      "warunki": ["abs(vz-v) > 4"], "realizm": { "v": "auto.v" },
+      "tresc": "Auto jedzie {{t1}} z szybkością {{v1}}, a potem {{t2}} z szybkością {{v2}}. Ktoś liczy szybkość średnią. Wskaż pierwszą błędną linię.",
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["$s_1 = {{v1:n}}\\cdot {{t1:n}} = {{s1}}$", "$s_2 = {{v2:n}}\\cdot {{t2:n}} = {{s2}}$", "$v_{\\text{śr}} = \\frac{ {{v1:n}}+{{v2:n}} }{2}\\,\\mathrm{km/h} = {{vz}}$"], "bledna": 2, "domyslny": "wzor" },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "$v_{\\text{śr}} = \\frac{ {{s1:n}}+{{s2:n}} }{ {{t1:n}}+{{t2:n}} }\\,\\mathrm{km/h} {{v:r}}$", "ok": true }, { "t": "$v_{\\text{śr}} = \\frac{ {{s1:n}}+{{s2:n}} }{2}\\,\\mathrm{km/h}$", "blad": "wzor", "wsk": "Dzielimy przez cały czas, a nie przez liczbę etapów." }, { "t": "$v_{\\text{śr}} = {{v1:n}}+{{v2:n}}$", "blad": "wzor", "wsk": "Średnia nie może być większa od obu szybkości." }] }],
+      "rozwiazanie": ["Etapy trwają różny czas, więc średnia arytmetyczna nie działa.", "$v_{\\text{śr}} = \\frac{ {{s1:n}}+{{s2:n}} }{ {{t1:n}}+{{t2:n}} }\\,\\mathrm{km/h} {{v:r}}$"] }
+  ]
+}

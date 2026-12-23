@@ -1,0 +1,358 @@
+/* Rozpęd. Papier milimetrowy, granatowy tusz, pomarańczowa skorupa Macha.
+   Pomarańcz oznacza „tu jesteś” i drugi wektor; do ozdoby go nie używamy. */
+
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../vendor/barlow/barlow-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113 }
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../vendor/barlow/barlow-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215 }
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(../vendor/barlow/barlow-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113 }
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(../vendor/barlow/barlow-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215 }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(../vendor/barlow/barlow-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113 }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(../vendor/barlow/barlow-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215 }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(../vendor/barlow/barlow-condensed-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(../vendor/barlow/barlow-condensed-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2212 }
+
+:root {
+  color-scheme: light dark;
+  --papier: #fff;
+  --papier-2: #f3f5fa;
+  --tusz: #14213d;
+  --tusz-2: #4c5975;
+  --linia: #c9d0de;
+  --kratka-1: #fdeee5;
+  --kratka-2: #f8d5c2;
+  --akcent: #d2420e;
+  --skorupa: #ef7a3c;
+  --cialo: #f3cf9a;
+  --dobrze: #1a7a48;
+  --dobrze-tlo: #e6f5ec;
+  --blad: #8a5200;
+  --blad-tlo: #fff2d8;
+  --blad-linia: #e2a63c;
+  --na-tuszu: #fff;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #101a30;
+    --papier-2: #19253f;
+    --tusz: #e9edf7;
+    --tusz-2: #a7b2cb;
+    --linia: #3a486a;
+    --kratka-1: #16223c;
+    --kratka-2: #22325a;
+    --akcent: #ff9160;
+    --skorupa: #f0824a;
+    --cialo: #d9b27c;
+    --dobrze: #6fd59d;
+    --dobrze-tlo: #14352b;
+    --blad: #f5c56a;
+    --blad-tlo: #362a12;
+    --blad-linia: #a87a24;
+    --na-tuszu: #101a30;
+  }
+}
+
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100%; scroll-padding: 80px 0 110px }
+body { margin: 0; background: var(--papier); color: var(--tusz); font: 400 17px/1.5 Barlow, system-ui, sans-serif; overflow-wrap: break-word }
+body:not(.w-sesji) {
+  background-image:
+    linear-gradient(var(--kratka-2) 1px, transparent 1px), linear-gradient(90deg, var(--kratka-2) 1px, transparent 1px),
+    linear-gradient(var(--kratka-1) 1px, transparent 1px), linear-gradient(90deg, var(--kratka-1) 1px, transparent 1px);
+  background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+}
+h1, h2, h3 { font-family: "Barlow Condensed", Barlow, sans-serif; font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance }
+h1 { font-size: 31px }
+h2 { font-size: 26px }
+h3 { font-size: 21px }
+p { margin: 0 }
+a { color: inherit }
+strong { font-weight: 600 }
+ul, ol, dl, dd { margin: 0; padding: 0; list-style: none }
+[hidden] { display: none !important }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer }
+button:disabled { cursor: default }
+:focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px }
+main:focus { outline: none }
+.cicho { color: var(--tusz-2); font-size: 15.5px }
+.ukryty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border: 0; padding: 0; margin: 0 }
+.start { padding: 40vh 20px 0; text-align: center; color: var(--tusz-2) }
+.ikona { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.katex { font-size: 1.08em }
+.razem { white-space: nowrap }
+.wzor-blok { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0 }
+.wzor-blok .katex-display { margin: 0; text-align: left }
+.wzor-blok .katex-display > .katex { text-align: left }
+
+/* przyciski */
+.guzik { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 9px 20px; border: 2px solid var(--tusz); border-radius: var(--r); background: var(--tusz); color: var(--na-tuszu); font-weight: 600; line-height: 1.2; text-decoration: none; text-align: center }
+.guzik:hover { background: color-mix(in srgb, var(--tusz) 86%, var(--papier)) }
+.guzik-lekki { background: var(--papier); color: var(--tusz) }
+.guzik-lekki:hover { background: var(--papier-2) }
+.guzik:active { transform: translateY(1px) }
+.przyciski { display: flex; flex-wrap: wrap; gap: 10px }
+.ikonowy { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: var(--r); background: none; color: var(--tusz-2) }
+.ikonowy:hover { background: var(--papier-2); color: var(--tusz) }
+.klawisze { display: flex; flex-wrap: wrap; gap: 7px }
+.klawisz { min-width: 44px; min-height: 44px; padding: 4px 11px; border: 1.5px solid var(--linia); border-radius: var(--r); background: var(--papier); font-weight: 500 }
+.klawisz:hover:not(:disabled) { border-color: var(--tusz-2) }
+.klawisz[aria-pressed="true"] { background: var(--tusz); border-color: var(--tusz); color: var(--na-tuszu) }
+.klawisz-dzialanie { background: var(--papier-2) }
+
+/* Mach */
+.mach-svg { display: block; width: 76px; flex: none }
+.mach-maly { width: 54px }
+.mach-duzy { width: 132px }
+.mach-cialo { fill: var(--cialo) }
+.mach-skorupa { fill: var(--skorupa) }
+.mach-spirala { fill: none; stroke: #7e2c08; stroke-width: 2.6; stroke-linecap: round }
+.mach-czulek { fill: none; stroke: var(--cialo); stroke-width: 3; stroke-linecap: round }
+.mach-galka { fill: #fff; stroke: #cfa566; stroke-width: 1.1 }
+.mach-oko { fill: #14213d }
+.mach-usta { fill: none; stroke: #14213d; stroke-width: 1.6; stroke-linecap: round }
+
+/* nawigacja */
+.nawigacja { display: flex; align-items: center; justify-content: space-between; max-width: 1080px; margin: 0 auto; padding: 12px 20px }
+.marka { display: flex; align-items: center; gap: 8px; font: 600 25px/1 "Barlow Condensed", Barlow, sans-serif; text-decoration: none }
+.marka .mach-svg { width: 44px }
+.zakladki { display: flex; gap: 4px }
+.zakladki a { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 12px; border-radius: var(--r); text-decoration: none; font-weight: 500; color: var(--tusz-2) }
+.zakladki a[aria-current] { color: var(--tusz); background: var(--papier-2) }
+@media (max-width: 640px) {
+  body:not(.w-sesji) { padding-bottom: calc(68px + env(safe-area-inset-bottom)) }
+  .zakladki { position: fixed; z-index: 5; inset: auto 0 0; justify-content: space-around; gap: 0; padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); background: var(--papier); border-top: 1.5px solid var(--linia) }
+  .zakladki a { flex: 1; flex-direction: column; justify-content: center; gap: 1px; font-size: 13.5px; background: none !important; min-height: 54px }
+  .zakladki a[aria-current] { box-shadow: inset 0 3px 0 var(--akcent); border-radius: 0 }
+}
+
+/* mapa */
+.mapa, .postepy, .awaria { max-width: 1080px; margin: 0 auto; padding: 10px 20px 48px }
+.mapa > section + section { margin-top: 44px }
+.dzis > * + * { margin-top: 12px }
+.dzis-opis { max-width: 60ch }
+.dzis .przyciski { margin-top: 18px }
+.slad { display: block; width: 100%; max-width: 760px; height: auto; margin-top: 6px }
+.dzial > .cicho, .dzialy > .cicho { margin-top: 6px; max-width: 64ch }
+.tematy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 34px 26px; margin-top: 24px }
+.tor { position: relative; margin-top: 8px }
+.tor-linia { position: absolute; inset: 0 auto auto 0; overflow: visible }
+.tor-linia path { stroke: var(--linia); stroke-width: 3; stroke-linecap: round }
+.tor-linia path.przebyta { stroke: var(--tusz) }
+.tor li { position: absolute; right: 0 }
+.stacja { display: flex; align-items: center; gap: 12px; height: 52px; text-decoration: none; border-radius: var(--r) }
+.wezel { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin: 0 6px; flex: none; border-radius: 50%; border: 2.5px solid var(--linia); background: var(--papier); font: 600 17px/1 "Barlow Condensed", Barlow, sans-serif; color: var(--tusz-2) }
+.stacja:hover .wezel { border-color: var(--tusz) }
+.zrobiona .wezel { background: var(--tusz); border-color: var(--tusz); color: var(--na-tuszu) }
+.polecana .wezel { width: 52px; height: 52px; margin: 0; border-color: var(--akcent) }
+.polecana .mach-svg { width: 40px }
+.stacja-opis { display: grid; gap: 4px; min-width: 0; padding: 2px 6px 2px 2px; background: var(--papier) }
+.stacja-tytul { font-weight: 500; line-height: 1.2 }
+.polecana .stacja-tytul { font-weight: 600 }
+.stacja:hover .stacja-tytul { text-decoration: underline; text-underline-offset: 3px }
+.kratki { display: flex; gap: 3px }
+.kratki span { width: 11px; height: 11px; border: 1.5px solid var(--linia); background: var(--papier) }
+.kratki .pelna { background: var(--tusz); border-color: var(--tusz) }
+.kratki .pol { border-color: var(--tusz); background: linear-gradient(135deg, var(--tusz) 50%, var(--papier) 50%) }
+.kratki .slaba { border-color: var(--blad-linia); background: var(--blad-tlo) }
+.zamkniete-tematy { display: flex; gap: 9px; margin-top: 26px; color: var(--tusz-2) }
+.dzialy ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 2px 26px; margin-top: 16px }
+.dzialy li { display: flex; gap: 10px; padding: 9px 0; color: var(--tusz-2) }
+.dzialy li > div { display: grid; align-content: start }
+.dzial-nazwa { font-weight: 500; line-height: 1.25 }
+.dzialy li .cicho { font-size: 14.5px; line-height: 1.3 }
+
+/* sesja */
+.sesja { display: flex; flex-direction: column; min-height: 100dvh }
+.sesja-gora { position: sticky; z-index: 4; top: 0; display: flex; align-items: center; gap: 8px; padding: 6px max(8px, calc(50% - 350px)); background: var(--papier); border-bottom: 1.5px solid var(--linia) }
+.postep { display: flex; flex: 1; gap: 4px }
+.postep span { flex: 1; height: 10px; border-radius: 2px; background: var(--papier-2); box-shadow: inset 0 0 0 1.5px var(--linia) }
+.postep .zrobiona { background: var(--tusz); box-shadow: none }
+.postep .biezaca { box-shadow: inset 0 0 0 2px var(--akcent) }
+.licznik { font-size: 15px; color: var(--tusz-2); white-space: nowrap; font-variant-numeric: tabular-nums }
+.sesja-tresc { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 22px 20px 28px }
+.sesja-dol { position: sticky; z-index: 4; bottom: 0; padding: 10px max(20px, calc(50% - 320px)) calc(12px + env(safe-area-inset-bottom)); background: var(--papier); border-top: 1.5px solid var(--linia) }
+.sesja-dol .przyciski { flex-wrap: nowrap }
+.sesja-dol .guzik { flex: 1 }
+.sesja-dol .guzik-lekki { flex: 0 1 auto }
+.wstep > * + * { margin-top: 14px }
+.wstep h1 { color: var(--tusz-2); font-size: 22px }
+.wstep h2 { font-size: 30px }
+.polecenie { font-size: 19px; line-height: 1.45 }
+.polecenie p + p { margin-top: 8px }
+.figura { margin: 16px 0 0 }
+.figura figcaption { margin-top: 4px; color: var(--tusz-2); font-size: 15.5px }
+.krok { position: relative; margin-top: 24px }
+.pytanie { display: flex; gap: 8px; margin-bottom: 12px; font: 600 18px/1.35 Barlow, sans-serif; text-wrap: pretty }
+.nr-kroku { color: var(--tusz-2) }
+.zamkniety { margin-top: 18px }
+.zamkniety .pytanie { margin-bottom: 6px; font-weight: 500; color: var(--tusz-2) }
+.odpowiedz:not(:empty) { margin-top: 14px }
+.komunikat { padding: 12px 14px; border-radius: var(--r); background: var(--papier-2) }
+.komunikat p + p { margin-top: 6px }
+.komunikat.blad { display: flex; gap: 12px; align-items: flex-start; background: var(--blad-tlo) }
+.komunikat .rodzaj { color: var(--blad) }
+.komunikat .rodzaj::after { content: "." }
+.naglowek { font-weight: 600; font-size: 18px }
+.wynik { margin-top: 24px; padding: 14px 16px; border-radius: var(--r); background: var(--dobrze-tlo) }
+.wynik .naglowek { color: var(--dobrze) }
+.wynik-slaby { background: var(--papier-2) }
+.wynik-slaby .naglowek { color: var(--tusz) }
+.wynik-gora { display: flex; gap: 14px; align-items: center }
+.wynik details { margin-top: 10px }
+.wynik summary { min-height: 40px; display: flex; align-items: center; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+.rozwiazanie { margin-top: 10px; overflow-x: auto }
+.rozwiazanie p + p { margin-top: 8px }
+
+/* odpowiedzi */
+.opcje { display: grid; gap: 9px }
+.opcja { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 9px 14px; border: 1.5px solid var(--linia); border-radius: var(--r); cursor: pointer }
+.opcja:hover { border-color: var(--tusz-2) }
+.opcja input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--tusz) }
+.opcja-tresc { min-width: 0; flex: 1; line-height: 1.4; overflow-x: auto; overflow-y: hidden; padding: 2px 0 }
+.opcja:has(:checked) { border-color: var(--tusz); box-shadow: inset 0 0 0 1px var(--tusz) }
+.opcja:has(:focus-visible) { outline: 3px solid var(--akcent); outline-offset: 2px }
+.opcja input:focus-visible { outline: none }
+.opcja.zla { border-color: var(--blad-linia); background: var(--blad-tlo); box-shadow: none }
+.gotowe .opcja { cursor: default }
+.opcja.dobra .ikona { color: var(--dobrze) }
+.opcja.dobra { border-color: var(--dobrze); background: var(--dobrze-tlo); box-shadow: none }
+.opcje-wykresy { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) }
+.opcje-wykresy .opcja { flex-direction: column; align-items: stretch; gap: 0; padding: 10px }
+.opcje-rzad { grid-auto-flow: column; grid-auto-columns: 1fr }
+.opcje-rzad .opcja { justify-content: center; font: 600 20px/1 "Barlow Condensed", Barlow, sans-serif; gap: 8px; padding: 9px 6px }
+.opcje-rzad .opcja-tresc { flex: 0 1 auto }
+.zeszyt { gap: 0; border: 1.5px solid var(--linia); border-radius: var(--r); overflow: hidden }
+.zeszyt .opcja { border: 0; border-radius: 0; box-shadow: none }
+.zeszyt .opcja + .opcja { border-top: 1.5px solid var(--linia) }
+.zeszyt .opcja:has(:checked) { background: var(--papier-2) }
+.zeszyt .opcja.zla { background: var(--blad-tlo) }
+.zeszyt .opcja.skreslona { background: var(--blad-tlo); box-shadow: inset 4px 0 0 var(--blad-linia) }
+.rownanie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 18px }
+input[type=text] { min-height: 48px; padding: 6px 12px; border: 1.5px solid var(--tusz-2); border-radius: var(--r); background: var(--papier); font-size: 19px }
+input::placeholder { color: var(--tusz-2); opacity: .75; font-size: 16px }
+input.zla, .zla input[type=text] { border-color: var(--blad-linia); background: var(--blad-tlo) }
+input.dobra, .dobra input[type=text] { border-color: var(--dobrze); background: var(--dobrze-tlo); color: inherit; opacity: 1 }
+.pole-liczba { width: 122px }
+.pole-jednostka { width: 118px }
+.pole-wzor { flex: 1; min-width: 150px }
+.minus { padding: 0; font-size: 20px }
+.jednostka { min-width: 40px }
+.liczba-krok, .wyrazenie, .dane, .rysuj, .wektory { display: grid; gap: 12px }
+.wiersz-danych { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px }
+.gotowe .minus { display: none }
+.podglad { min-height: 62px; display: flex; align-items: center; padding: 4px 14px; border-radius: var(--r); background: var(--papier-2); overflow-x: auto }
+.podglad .wzor-blok { margin: 0 }
+.gotowy-wynik { font-size: 19px }
+.zaliczony .gotowy-wynik, .zaliczony > .wyrazenie > .wzor-blok { color: var(--dobrze) }
+.wiersz-wektora { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 5px 0 5px 12px; border-left: 5px solid var(--tusz) }
+.wiersz-wektora.wektor-1 { border-color: var(--akcent) }
+.wiersz-wektora.zla { background: var(--blad-tlo) }
+.kierunki { display: flex; gap: 7px }
+.kierunki .klawisz { min-width: 52px; font-size: 19px }
+.gotowe .kierunki .klawisz[aria-pressed="false"] { opacity: .35 }
+.stopnie { display: flex; flex-wrap: wrap; gap: 10px 20px }
+.stopien { display: flex; align-items: center; gap: 7px; border-radius: var(--r) }
+.stopien.zla { background: var(--blad-tlo) }
+.stopien.dobra .wartosc { color: var(--dobrze) }
+.numer-stopnia { min-width: 24px; font: 600 18px/1 "Barlow Condensed", Barlow, sans-serif }
+.stopien-szeroki .numer-stopnia { min-width: 62px }
+.wartosc { min-width: 38px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums }
+.wartosc-szeroka { min-width: 82px }
+
+/* rysunki */
+.rysunek { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; font-family: Barlow, sans-serif; user-select: none; -webkit-user-select: none }
+.rysunek-dotyk, .rysunek-wektory { touch-action: none; cursor: grab }
+.rysunek.gotowe { cursor: default; touch-action: auto }
+.siatka-mala { stroke: var(--kratka-1); stroke-width: 1 }
+.siatka-duza { stroke: var(--kratka-2); stroke-width: 1.2 }
+.os { fill: none; stroke: var(--tusz); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.rysunek text { fill: var(--tusz); font-size: 13px }
+.rysunek .liczba { fill: var(--tusz-2); font-size: 12.5px }
+.rysunek .opis-osi { font-size: 13.5px; font-weight: 500 }
+.rysunek .nazwa { font-size: 15px; font-weight: 600 }
+.rysunek .nazwa-b { fill: var(--akcent) }
+.rysunek .numer { font: 600 15px/1 "Barlow Condensed", Barlow, sans-serif; fill: var(--tusz-2) }
+.krzywa { fill: none; stroke: var(--tusz); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.krzywa-b { stroke: var(--akcent) }
+.krzywa.wybrana { stroke: var(--akcent); stroke-width: 5 }
+/* Trzy miniatury obok siebie są o połowę mniejsze niż wykres na telefonie. */
+@media (min-width: 641px) { .opcje-wykresy .opis-osi { font-size: 25px } .opcje-wykresy .krzywa { stroke-width: 5 } }
+.skok { fill: none; stroke: var(--tusz-2); stroke-width: 1.2; stroke-dasharray: 3 3 }
+.granica { stroke: var(--linia); stroke-width: 1.2 }
+.chwila { stroke: var(--akcent); stroke-width: 2; stroke-dasharray: 6 4 }
+.pole { fill: var(--skorupa); opacity: .24 }
+.pole-klik { fill: transparent; cursor: pointer }
+.punkt { fill: var(--tusz) }
+.klatka { fill: var(--akcent) }
+.niepewnosc { stroke: var(--tusz); stroke-width: 1.5; fill: none }
+.uchwyt { fill: var(--akcent); stroke: var(--papier); stroke-width: 2 }
+.gotowe .uchwyt { display: none }
+.przemieszczenie { fill: none; stroke: var(--akcent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+.cialo { fill: var(--papier-2); stroke: var(--tusz-2); stroke-width: 2; stroke-linejoin: round }
+.wektor path { stroke: var(--tusz); stroke-width: 3.6; stroke-linecap: round }
+.wektor .grot { fill: var(--tusz); stroke: none }
+.wektor .zero { fill: var(--tusz) }
+.rysunek .wektor text { font: italic 600 17px/1 Barlow, serif }
+.wektor-1 path { stroke: var(--akcent) }
+.wektor-1 .grot, .wektor-1 .zero, .rysunek .wektor-1 text { fill: var(--akcent) }
+.nieustawiony circle { fill: var(--papier); stroke: var(--tusz); stroke-width: 2; stroke-dasharray: 3 2.5 }
+.nieustawiony.wektor-1 circle { stroke: var(--akcent) }
+.tabela { overflow-x: auto }
+table { border-collapse: collapse }
+.tabela th, .tabela td { padding: 8px 13px; border: 1.5px solid var(--linia); text-align: right; font-variant-numeric: tabular-nums }
+.tabela th { text-align: left; font-weight: 600; background: var(--papier-2); white-space: nowrap }
+
+/* podsumowanie i postępy */
+.podsumowanie > * + * { margin-top: 18px }
+.podsumowanie section > * + * { margin-top: 10px }
+.liczby { display: flex; flex-wrap: wrap; gap: 14px 34px }
+.liczby div { display: grid }
+.liczby dd { font: 600 30px/1.05 "Barlow Condensed", Barlow, sans-serif }
+.liczby dt { color: var(--tusz-2); font-size: 15.5px }
+.lista-bledow { max-width: 340px }
+.lista-bledow li { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1.5px solid var(--linia) }
+.postepy { max-width: 760px }
+.postepy > * + * { margin-top: 16px }
+.postepy section { margin-top: 38px; padding: 18px; background: var(--papier); border: 1.5px solid var(--linia); border-radius: var(--r) }
+.postepy section > * + * { margin-top: 14px }
+.slupki { display: grid; gap: 12px }
+.slupki li { display: grid; grid-template-columns: 190px 1fr 74px; align-items: center; gap: 12px }
+.slupek-nazwa { font-weight: 600; line-height: 1.2 }
+.slupek-nazwa small { display: block; font-weight: 400; font-size: 14px; color: var(--tusz-2) }
+.slupek-tlo { height: 18px }
+.slupek { display: block; height: 100%; min-width: 0; background: var(--tusz-2); border-radius: 0 3px 3px 0 }
+.najwiekszy .slupek { background: var(--akcent) }
+.slupek-liczba { text-align: right; font-variant-numeric: tabular-nums }
+@media (max-width: 560px) {
+  .slupki li { grid-template-columns: 1fr 74px; gap: 3px 12px }
+  .slupek-tlo { grid-column: 1; grid-row: 2; height: 13px }
+  .slupek-liczba { grid-row: 2; grid-column: 2; line-height: 1 }
+  .slupek-nazwa { grid-column: 1 / -1 }
+  .slupek-nazwa small { display: inline; margin-left: 7px }
+}
+.slabe a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; min-height: 48px; align-items: center; text-decoration: none; border-bottom: 1.5px solid var(--linia) }
+.slabe a:hover strong { text-decoration: underline; text-underline-offset: 3px }
+.wynik-importu:empty { display: none }
+.awaria { padding-top: 12vh }
+.awaria > * + * { margin-top: 16px }
+
+/* okna */
+.okno { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); overflow: auto; padding: 20px; border: 2px solid var(--tusz); border-radius: var(--r); background: var(--papier); color: var(--tusz) }
+.okno::backdrop { background: rgb(10 18 38 / .55) }
+.okno > * + * { margin-top: 12px }
+.okno-pytanie .przyciski { margin-top: 20px }
+.okno-gora { display: flex; justify-content: space-between; align-items: center }
+.karta { width: 100% }
+.karta th { padding: 10px 14px 10px 0; text-align: left; font-weight: 400; line-height: 1.3 }
+.karta td { padding: 10px 0; white-space: nowrap }
+.karta tr + tr > * { border-top: 1.5px solid var(--linia) }
+.nowa-wersja { position: fixed; z-index: 9; inset: auto 12px calc(80px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 460px; margin: 0 auto; padding: 10px 12px 10px 18px; border: 2px solid var(--tusz); border-radius: var(--r); background: var(--papier) }
+
+@media (min-width: 900px) {
+  body { font-size: 18px }
+  h1 { font-size: 36px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .krok, .wynik, .komunikat { animation: wejscie .18s ease-out }
+  @keyframes wejscie { from { opacity: 0 } }
+}

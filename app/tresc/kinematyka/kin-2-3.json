@@ -1,0 +1,70 @@
+{
+  "id": "kin-2-3", "temat": "kin-2", "nr": "2.3", "tytul": "Droga w ruchu zmiennym",
+  "wymagania": ["II.4"], "najpierw": ["kin-2-2"],
+  "wprowadzenie": [
+    { "tytul": "Droga przy stałym przyspieszeniu", "tekst": "$$s = v_0 t + \\frac{1}{2} a t^2$$\nPierwszy wyraz to droga, którą ciało przebyłoby bez przyspieszania. Drugi to dodatek od przyspieszenia.\nPrzy starcie z postoju $v_0 = 0$ i zostaje $s = \\frac{1}{2} a t^2$: dwa razy dłuższy czas daje **cztery** razy dłuższą drogę.",
+      "rysunek": { "typ": "strobo", "n": 5, "ruch": { "x0": 0, "v0": 0, "odcinki": [{ "t": 4, "a": 2 }] }, "podpis": "Start z postoju. Kolejne odstępy mają się jak 1 : 3 : 5 : 7." } }
+  ],
+  "cwiczenia": [
+    { "id": "kin-2-3-p1", "typ": "pojeciowe", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Ciało rusza z postoju ze stałym przyspieszeniem. Jak zmieni się przebyta droga, gdy czas ruchu wydłuży się **dwa razy**?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Wzrośnie 4 razy.", "ok": true }, { "t": "Wzrośnie 2 razy.", "wsk": "Tak byłoby przy stałej prędkości. Tu ciało w drugiej połowie czasu jedzie szybciej." }, { "t": "Wzrośnie 8 razy.", "blad": "wzor", "wsk": "Sprawdź potęgę przy t we wzorze na drogę." }] }],
+          "rozwiazanie": ["$s = \\frac{1}{2} a t^2$, więc $\\frac{1}{2} a (2t)^2 = 4\\cdot\\frac{1}{2} a t^2$."] },
+        { "tresc": "Ciało rusza z postoju ze stałym przyspieszeniem. Jak zmieni się przebyta droga, gdy czas ruchu wydłuży się **trzy razy**?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Wzrośnie 9 razy.", "ok": true }, { "t": "Wzrośnie 3 razy.", "wsk": "Tak byłoby przy stałej prędkości. Tu ciało cały czas się rozpędza." }, { "t": "Wzrośnie 6 razy.", "blad": "wzor", "wsk": "Czas występuje we wzorze w kwadracie. Ile to jest 3²?" }] }],
+          "rozwiazanie": ["$s = \\frac{1}{2} a t^2$, więc $\\frac{1}{2} a (3t)^2 = 9\\cdot\\frac{1}{2} a t^2$."] }
+      ] },
+    { "id": "kin-2-3-w1", "typ": "wzor", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Auto rusza spod świateł ze stałym przyspieszeniem. Znasz $a$ i $t$. Szukasz drogi.",
+          "kroki": [
+            { "rodzaj": "wybor", "pytanie": "Wybierz wzór.", "opcje": [{ "t": "$s = \\frac{1}{2} a t^2$", "ok": true }, { "t": "$s = v t$", "blad": "wzor", "wsk": "Prędkość się zmienia, więc nie ma jednej wartości v." }, { "t": "$s = a t^2$", "blad": "wzor", "wsk": "Tyle wyszłoby, gdyby auto od początku miało prędkość końcową." }] },
+            { "rodzaj": "wybor", "pytanie": "Dlaczego ten?", "opcje": [{ "t": "$v_0 = 0$, więc z $s = v_0 t + \\frac{1}{2} a t^2$ zostaje drugi wyraz.", "ok": true }, { "t": "Prędkość jest stała.", "wsk": "Auto rusza, więc jego prędkość rośnie." }, { "t": "Bo droga jest proporcjonalna do czasu.", "wsk": "Czas występuje w kwadracie." }] }],
+          "rozwiazanie": ["Auto rusza z postoju, więc $v_0 t = 0$ i $s = \\frac{1}{2} a t^2$."] },
+        { "tresc": "Auto jadące z prędkością $v_0$ zaczyna jednostajnie przyspieszać. Znasz $v_0$, $a$ i $t$. Szukasz drogi.",
+          "kroki": [
+            { "rodzaj": "wybor", "pytanie": "Wybierz wzór.", "opcje": [{ "t": "$s = v_0 t + \\frac{1}{2} a t^2$", "ok": true }, { "t": "$s = \\frac{1}{2} a t^2$", "blad": "wzor", "wsk": "Ten wzór zakłada start z postoju." }, { "t": "$s = (v_0 + a t)\\, t$", "blad": "wzor", "wsk": "To droga przy prędkości końcowej przez cały czas. Auto ma ją dopiero na końcu." }] },
+            { "rodzaj": "wybor", "pytanie": "Co oznacza wyraz $v_0 t$?", "opcje": [{ "t": "Drogę, którą auto przejechałoby bez przyspieszania.", "ok": true }, { "t": "Drogę przebytą, zanim auto zaczęło przyspieszać.", "wsk": "Czas t liczy się od początku przyspieszania." }, { "t": "Zmianę prędkości w czasie t.", "wsk": "Sprawdź jednostkę: m/s razy s." }] }],
+          "rozwiazanie": ["Do drogi bez przyspieszania $v_0 t$ dochodzi dodatek $\\frac{1}{2} a t^2$."] }
+      ] },
+    { "id": "kin-2-3-x1", "typ": "przeksztalcenie", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Z wzoru $s = \\frac{1}{2} a t^2$ wyznacz przyspieszenie.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "a", "symbole": ["s", "t"], "wzor": "2*s/t^2", "z": "s = a*t^2/2", "bledy": [{ "w": "s/(2*t^2)", "blad": "wzor", "wsk": "Dzielenie przez ½ to mnożenie przez 2." }, { "w": "s/t^2", "blad": "wzor", "wsk": "Zniknął współczynnik ½." }, { "w": "2*s/t", "blad": "wzor", "wsk": "Czas jest w kwadracie." }] }],
+          "rozwiazanie": ["Pomnóż przez 2: $2s = a t^2$.", "Podziel przez $t^2$: $a = \\frac{2s}{t^2}$."] },
+        { "tresc": "Z wzoru $s = \\frac{1}{2} a t^2$ wyznacz czas. Pierwiastek zapisz jako √( ) albo sqrt( ).",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "t", "symbole": ["s", "a"], "wzor": "sqrt(2*s/a)", "z": "s = a*t^2/2", "bledy": [{ "w": "2*s/a", "blad": "wzor", "wsk": "To jest t². Zostało jeszcze jedno działanie." }, { "w": "sqrt(s/(2*a))", "blad": "wzor", "wsk": "Dzielenie przez ½ to mnożenie przez 2." }, { "w": "sqrt(s/a)", "blad": "wzor", "wsk": "Zniknął współczynnik ½." }] }],
+          "rozwiazanie": ["Pomnóż przez 2 i podziel przez $a$: $t^2 = \\frac{2s}{a}$.", "Wyciągnij pierwiastek; czas jest dodatni: $t = \\sqrt{\\frac{2s}{a}}$."] },
+        { "tresc": "Z wzoru $s = v_0 t + \\frac{1}{2} a t^2$ wyznacz prędkość początkową.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "v0", "symbole": ["s", "a", "t"], "wzor": "s/t-a*t/2", "z": "s = v0*t + a*t^2/2", "bledy": [{ "w": "s/t+a*t/2", "blad": "znak", "wsk": "Przy przenoszeniu wyrazu z a zmienia się znak." }, { "w": "s-a*t^2/2", "blad": "wzor", "wsk": "To jest v0·t. Podziel jeszcze przez t." }, { "w": "s/t-a*t^2/2", "blad": "wzor", "wsk": "Przez t trzeba podzielić oba wyrazy." }] }],
+          "rozwiazanie": ["Odejmij $\\frac{1}{2} a t^2$: $v_0 t = s - \\frac{1}{2} a t^2$.", "Podziel przez $t$: $v_0 = \\frac{s}{t} - \\frac{1}{2} a t$."] }
+      ] },
+    { "id": "kin-2-3-g1", "typ": "wykres",
+      "losuj": { "v": { "z": [4, 6, 8, 10, 12], "j": "m/s" }, "t": { "z": [4, 5, 6, 8], "j": "s" } },
+      "oblicz": { "a": { "=": "v/t", "j": "m/s^2" }, "s": { "=": "v*t/2", "j": "m" } }, "realizm": { "v": "rower.v", "a": "auto.a" },
+      "tresc": "Skuter elektryczny rusza z postoju. Wykres pokazuje jego prędkość.",
+      "rysunek": { "typ": "wykres", "os": "v", "ruch": { "v0": 0, "odcinki": [{ "t": "t", "a": "a" }] } },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "a", "pytanie": "Oblicz przyspieszenie skutera.", "domyslny": "odczyt", "bledy": [{ "w": "t/v", "blad": "wzor", "wsk": "Podziel zmianę prędkości przez czas, a nie odwrotnie." }] },
+        { "rodzaj": "liczba", "szukane": "s", "pytanie": "Oblicz przebytą drogę.", "bledy": [{ "w": "v*t", "blad": "wzor", "wsk": "Tyle przejechałby, mając prędkość końcową od początku." }, { "w": "v/2", "blad": "wzor", "wsk": "To szybkość średnia. Pomnóż ją przez czas." }] }],
+      "rozwiazanie": ["$a = \\frac{ {{v:n}} }{ {{t:n}} }\\,\\mathrm{m/s^2} {{a:r}}$", "$s = \\frac{1}{2} a t^2 = \\frac{1}{2} v t = \\frac{1}{2}\\cdot {{v:n}}\\cdot {{t:n}} = {{s}}$"] },
+    { "id": "kin-2-3-o1", "typ": "obliczenia",
+      "losuj": { "v0k": { "z": [36, 54, 72], "j": "km/h" }, "a": { "z": [1, 1.5, 2, 2.5], "j": "m/s^2" }, "t": { "z": [4, 5, 6, 8], "j": "s" } },
+      "oblicz": { "v0": { "=": "v0k/3.6", "j": "m/s" }, "v": { "=": "v0+a*t", "j": "m/s" }, "s": { "=": "v0*t+a*t^2/2", "j": "m" } }, "granice": { "v": [10, 36] }, "realizm": { "v": "auto.v", "a": "auto.a" },
+      "tresc": "Auto jedzie z prędkością {{v0k}} i zaczyna wyprzedzać. Przez {{t}} porusza się z przyspieszeniem {{a}}. Oblicz drogę przebytą w tym czasie.",
+      "kroki": [
+        { "rodzaj": "dane", "pytanie": "Zapisz dane w SI.", "pola": [{ "s": "v0", "opis": "prędkość początkowa" }, { "s": "a", "opis": "przyspieszenie" }, { "s": "t", "opis": "czas" }] },
+        { "rodzaj": "wybor", "pytanie": "Który wzór pasuje?", "opcje": [{ "t": "$s = v_0 t + \\frac{1}{2} a t^2$", "ok": true }, { "t": "$s = v_0 t$", "blad": "wzor", "wsk": "Prędkość rośnie, więc droga będzie dłuższa." }, { "t": "$s = v_0 t + a t^2$", "blad": "wzor", "wsk": "Sprawdź współczynnik przy a·t²." }] },
+        { "rodzaj": "liczba", "szukane": "s", "kontrola": true, "bledy": [{ "w": "v0*t+a*t^2", "blad": "wzor", "wsk": "Zniknął współczynnik ½." }, { "w": "v0*t", "blad": "wzor", "wsk": "Brakuje wyrazu z przyspieszeniem." }, { "w": "a*t^2/2", "blad": "wzor", "wsk": "Auto nie rusza z postoju. Brakuje wyrazu v₀·t." }, { "w": "v0k*t+a*t^2/2", "blad": "jednostka", "wsk": "Prędkość jest podstawiona w km/h." }, { "w": "v0*t-a*t^2/2", "blad": "znak", "wsk": "Auto przyspiesza, więc drugi wyraz dodajesz." }, { "w": "v0*t+a*t/2", "blad": "rachunek", "wsk": "Czas w drugim wyrazie jest w kwadracie." }] }],
+      "rozwiazanie": ["$v_0 = {{v0}}$", "$s = v_0 t + \\frac{1}{2} a t^2 = {{v0:n}}\\cdot {{t:n}} + \\frac{1}{2}\\cdot {{a:n}}\\cdot {{t:n}}^2 = {{s}}$"] },
+    { "id": "kin-2-3-b1", "typ": "blad",
+      "losuj": { "a": { "z": [1.5, 2, 3], "j": "m/s^2" }, "t": { "z": [5, 6, 8, 10], "j": "s" } },
+      "oblicz": { "kz": { "=": "2*t", "j": "" }, "kw": { "=": "t^2", "j": "" }, "sz": { "=": "a*kz/2", "j": "m" }, "s": { "=": "a*t^2/2", "j": "m" } }, "wynik": "s", "realizm": { "a": "auto.a" },
+      "tresc": "Auto rusza z postoju z przyspieszeniem {{a}}. Ktoś liczy drogę po {{t}}. Wskaż pierwszą błędną linię.",
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["$v_0 = 0$, więc $s = \\frac{1}{2} a t^2$", "$t^2 = ({{t:n}}\\,\\mathrm{s})^2 = {{kz:n}}\\,\\mathrm{s^2}$", "$s = \\frac{1}{2}\\cdot {{a:n}}\\cdot {{kz:n}} = {{sz}}$"], "bledna": 1, "domyslny": "rachunek" },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "$t^2 = {{kw:n}}\\,\\mathrm{s^2}$", "ok": true }, { "t": "$t^2 = {{kw:n}}\\,\\mathrm{s}$", "blad": "jednostka", "wsk": "Kwadrat dotyczy też jednostki." }, { "t": "$t^2 = {{t:n}}\\,\\mathrm{s^2}$", "blad": "rachunek", "wsk": "Podnieś do kwadratu także liczbę." }] }],
+      "rozwiazanie": ["Kwadrat to $t\\cdot t$, a nie $2t$: ${{t:n}}^2 = {{kw:n}}$.", "$s = \\frac{1}{2}\\cdot {{a:n}}\\cdot {{kw:n}} = {{s}}$"] }
+  ]
+}

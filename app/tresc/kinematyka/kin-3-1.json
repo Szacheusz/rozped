@@ -1,0 +1,64 @@
+{
+  "id": "kin-3-1", "temat": "kin-3", "nr": "3.1", "tytul": "Wykres x(t): nachylenie to prędkość",
+  "wymagania": ["II.5", "I.9"], "najpierw": ["kin-1-3"],
+  "wprowadzenie": [
+    { "tytul": "Czytanie wykresu położenia", "tekst": "Nachylenie wykresu $x(t)$ to prędkość:\n$$v = \\frac{\\Delta x}{\\Delta t}$$\n**Stromo w górę**: szybko, zgodnie z osią. **Poziomo**: postój. **W dół**: ruch przeciwny do osi.\nWykres nie jest rysunkiem trasy. Linia idąca w górę nie oznacza jazdy pod górę.",
+      "rysunek": { "typ": "wykres", "os": "x", "numery": true, "ruch": { "x0": 0, "odcinki": [{ "t": 2, "v": 20 }, { "t": 2, "v": 0 }, { "t": 2, "v": -10 }] }, "podpis": "I: 20 m/s, II: postój, III: −10 m/s" } }
+  ],
+  "cwiczenia": [
+    { "id": "kin-3-1-p1", "typ": "pojeciowe", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Wykres $x(t)$ jest linią poziomą powyżej osi czasu. Co robi ciało?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Stoi w miejscu.", "ok": true }, { "t": "Jedzie ze stałą prędkością po poziomej drodze.", "wsk": "Wykres nie jest rysunkiem trasy. Co dzieje się z położeniem x?" }, { "t": "Jedzie ze stałym przyspieszeniem.", "wsk": "Położenie się nie zmienia. Jaka jest więc prędkość?" }] }],
+          "rozwiazanie": ["Położenie jest cały czas takie samo, więc $\\Delta x = 0$ i $v = 0$."] },
+        { "tresc": "Wykres $x(t)$ jest prostą opadającą. Co robi ciało?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Porusza się ze stałą prędkością przeciwnie do osi.", "ok": true }, { "t": "Hamuje.", "wsk": "Nachylenie prostej jest wszędzie takie samo. Co to mówi o prędkości?" }, { "t": "Zjeżdża z góry.", "wsk": "Wykres nie jest rysunkiem trasy. Oś pionowa to położenie, a nie wysokość." }] }],
+          "rozwiazanie": ["Stałe nachylenie to stała prędkość, a ujemne nachylenie to ruch przeciwny do osi."] }
+      ] },
+    { "id": "kin-3-1-w1", "typ": "wzor", "tresc": "Masz wykres $x(t)$ ruchu jednostajnego i szukasz prędkości.",
+      "kroki": [
+        { "rodzaj": "wybor", "pytanie": "Co policzysz?", "opcje": [{ "t": "$\\frac{x_2-x_1}{t_2-t_1}$ dla dwóch punktów prostej", "ok": true }, { "t": "$\\frac{x}{t}$ dla jednego punktu", "blad": "wzor", "wsk": "To działa tylko wtedy, gdy prosta przechodzi przez początek układu." }, { "t": "Pole pod wykresem", "blad": "wzor", "wsk": "Jednostką tego pola byłby m·s, a nie m/s." }] },
+        { "rodzaj": "wybor", "pytanie": "Dlaczego?", "opcje": [{ "t": "Prędkość to zmiana położenia podzielona przez czas tej zmiany.", "ok": true }, { "t": "Prędkość to położenie podzielone przez czas.", "blad": "wzor", "wsk": "Ciało może startować daleko od zera osi." }, { "t": "Każde pole pod wykresem to prędkość.", "wsk": "Znaczenie pola zależy od tego, co jest na osiach." }] }],
+      "rozwiazanie": ["Nachylenie prostej $x(t)$ ma jednostkę m/s i jest prędkością."] },
+    { "id": "kin-3-1-g1", "typ": "wykres", "tresc": "Wykres pokazuje położenie autobusu na prostej ulicy.", "kroki": [],
+      "losuj": { "va": { "z": [5, 10] }, "vb": { "z": [20, 30] }, "vc": { "z": [10, 15] } },
+      "warianty": [
+        { "rysunek": { "typ": "wykres", "os": "x", "numery": true, "ruch": { "x0": 0, "odcinki": [{ "t": 2, "v": "va" }, { "t": 2, "v": 0 }, { "t": 2, "v": "vb" }, { "t": 2, "v": "-vc" }] } },
+          "kroki": [{ "rodzaj": "odcinek", "pytanie": "Na którym odcinku autobus jedzie najszybciej?", "dobry": 2, "kryterium": "najszybciej", "wsk": { "0": "Porównaj, jak stromy jest każdy odcinek.", "1": "Tu położenie się nie zmienia, więc autobus stoi.", "3": "Porównaj, jak stromy jest każdy odcinek." } }],
+          "rozwiazanie": ["Najszybciej tam, gdzie wykres jest najbardziej stromy: odcinek III."] },
+        { "rysunek": { "typ": "wykres", "os": "x", "numery": true, "ruch": { "x0": 40, "odcinki": [{ "t": 2, "v": "va" }, { "t": 2, "v": "-vc" }, { "t": 2, "v": 0 }, { "t": 2, "v": "vb" }] } },
+          "kroki": [{ "rodzaj": "odcinek", "pytanie": "Na którym odcinku autobus jedzie przeciwnie do zwrotu osi?", "dobry": 1, "kryterium": "wstecz", "wsk": { "0": "Tu położenie rośnie.", "2": "Tu autobus stoi.", "3": "Tu położenie rośnie." } }],
+          "rozwiazanie": ["Położenie maleje tylko na odcinku II, więc tam prędkość jest ujemna."] },
+        { "rysunek": { "typ": "wykres", "os": "x", "numery": true, "ruch": { "x0": 20, "odcinki": [{ "t": 2, "v": "vb" }, { "t": 2, "v": "-va" }, { "t": 2, "v": 0 }, { "t": 2, "v": "vc" }] } },
+          "kroki": [{ "rodzaj": "odcinek", "pytanie": "Na którym odcinku autobus stoi na przystanku?", "dobry": 2, "kryterium": "stoi", "wsk": { "0": "Tu położenie szybko rośnie.", "1": "Tu położenie maleje, więc autobus się cofa.", "3": "Tu położenie rośnie." } }],
+          "rozwiazanie": ["Autobus stoi tam, gdzie położenie się nie zmienia: odcinek III."] }
+      ] },
+    { "id": "kin-3-1-g2", "typ": "wykres",
+      "losuj": { "x0": { "z": [20, 40], "j": "m" }, "t1": { "z": [2, 3], "j": "s" }, "t2": { "z": [4, 6], "j": "s" }, "v": { "z": [5, 10], "j": "m/s" } },
+      "oblicz": { "tk": { "=": "t1+t2", "j": "s" }, "xk": { "=": "x0+v*t2", "j": "m" }, "dx": { "=": "v*t2", "j": "m" } }, "realizm": { "v": "auto.v" },
+      "tresc": "Dostawca stoi przed sklepem, a potem odjeżdża. Wykres pokazuje jego położenie.",
+      "rysunek": { "typ": "wykres", "os": "x", "ruch": { "x0": "x0", "odcinki": [{ "t": "t1", "v": 0 }, { "t": "t2", "v": "v" }] } },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "t1", "pytanie": "Jak długo dostawca stał?", "domyslny": "odczyt", "bledy": [{ "w": "tk", "blad": "odczyt", "wsk": "To koniec wykresu. Do kiedy linia jest pozioma?" }] },
+        { "rodzaj": "liczba", "szukane": "v", "pytanie": "Z jaką prędkością odjechał?", "domyslny": "odczyt", "bledy": [{ "w": "xk/tk", "blad": "wzor", "wsk": "Podziel zmianę położenia przez czas samej jazdy." }, { "w": "dx/tk", "blad": "odczyt", "wsk": "Do czasu jazdy nie wliczaj postoju." }, { "w": "xk/t2", "blad": "wzor", "wsk": "Od położenia końcowego odejmij początkowe." }] }],
+      "rozwiazanie": ["Linia jest pozioma do $t = {{t1}}$.", "$v = \\frac{\\Delta x}{\\Delta t} = \\frac{ {{xk:n}}-{{x0:n}} }{ {{tk:n}}-{{t1:n}} }\\,\\mathrm{m/s} = {{v}}$"] },
+    { "id": "kin-3-1-o1", "typ": "obliczenia",
+      "losuj": { "x0": { "z": [50, 120, 200], "j": "m" }, "v": { "z": [8, 12, 15, 20], "j": "m/s" }, "d": { "z": [5, 10], "j": "s" } },
+      "oblicz": { "d2": { "=": "2*d", "j": "s" }, "d3": { "=": "3*d", "j": "s" }, "x1": { "=": "x0+v*d", "j": "m" }, "x2": { "=": "x0+2*v*d", "j": "m" }, "x3": { "=": "x0+3*v*d", "j": "m" }, "t": { "=": "8*d", "j": "s" }, "x": { "=": "x0+v*t", "j": "m" } }, "realizm": { "v": "pociag.v" },
+      "tresc": "Tabela pokazuje położenie pociągu jadącego ze stałą prędkością.",
+      "rysunek": { "typ": "tabela", "wiersze": [["t [s]", "0", "{{d:n}}", "{{d2:n}}", "{{d3:n}}"], ["x [m]", "{{x0:n}}", "{{x1:n}}", "{{x2:n}}", "{{x3:n}}"]] },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "v", "pytanie": "Oblicz prędkość pociągu.", "domyslny": "odczyt", "bledy": [{ "w": "x3/d3", "blad": "wzor", "wsk": "Pociąg nie startuje z x = 0. Podziel zmianę położenia przez czas." }, { "w": "(x3-x0)/d", "blad": "odczyt", "wsk": "Zmiana położenia i czas muszą dotyczyć tych samych dwóch kolumn." }] },
+        { "rodzaj": "liczba", "szukane": "x", "pytanie": "Gdzie będzie pociąg w chwili {{t}}?", "kontrola": true, "bledy": [{ "w": "v*t", "blad": "wzor", "wsk": "To przemieszczenie. Dodaj położenie początkowe." }] }],
+      "rozwiazanie": ["$v = \\frac{ {{x1:n}}-{{x0:n}} }{ {{d:n}} }\\,\\mathrm{m/s} = {{v}}$", "$x = x_0 + v t = {{x0:n}} + {{v:n}}\\cdot {{t:n}} = {{x}}$"] },
+    { "id": "kin-3-1-b1", "typ": "blad",
+      "losuj": { "x1": { "z": [10, 20], "j": "m" }, "t1": { "z": [2, 3], "j": "s" }, "dt": { "z": [4, 6], "j": "s" }, "v": { "z": [5, 10], "j": "m/s" } },
+      "oblicz": { "x2": { "=": "x1+v*dt", "j": "m" }, "t2": { "=": "t1+dt", "j": "s" }, "dx": { "=": "v*dt", "j": "m" }, "vz": { "=": "dx/t2", "j": "m/s" } }, "wynik": "v", "realizm": { "v": "auto.v" },
+      "tresc": "Ktoś liczy prędkość na ukośnym odcinku wykresu, od $t_1 = {{t1}}$ do $t_2 = {{t2}}$. Wskaż pierwszą błędną linię.",
+      "rysunek": { "typ": "wykres", "os": "x", "ruch": { "x0": "x1", "odcinki": [{ "t": "t1", "v": 0 }, { "t": "dt", "v": "v" }] } },
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["$\\Delta x = {{x2:n}} - {{x1:n}} = {{dx}}$", "$\\Delta t = {{t2}}$", "$v = \\frac{ {{dx:n}} }{ {{t2:n}} }\\,\\mathrm{m/s} {{vz:r}}$"], "bledna": 1, "domyslny": "odczyt" },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "$\\Delta t = {{t2:n}} - {{t1:n}} = {{dt}}$", "ok": true }, { "t": "$\\Delta t = {{t2:n}} + {{t1:n}}$", "blad": "rachunek", "wsk": "Czas trwania to różnica dwóch chwil." }, { "t": "$\\Delta t = {{t1}}$", "blad": "odczyt", "wsk": "To chwila początkowa ruchu, a nie czas jego trwania." }] }],
+      "rozwiazanie": ["Czas trwania ruchu: $\\Delta t = {{t2:n}} - {{t1:n}} = {{dt}}$.", "$v = \\frac{ {{dx:n}} }{ {{dt:n}} }\\,\\mathrm{m/s} = {{v}}$"] }
+  ]
+}

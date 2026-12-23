@@ -1,0 +1,14 @@
+{
+  "name": "rozped",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rozpęd: nauka fizyki do matury rozszerzonej w krótkich lekcjach",
+  "scripts": {
+    "test": "node --test \"testy/jednostkowe/*.test.mjs\" && npm run zadania && npm run kontrola",
+    "zadania": "python3 narzedzia/sprawdz_zadania.py",
+    "kontrola": "python3 testy/test_kontroli.py",
+    "zasoby": "node narzedzia/zasoby.mjs",
+    "przegladarka": "node testy/przegladarka/scenariusz.mjs"
+  }
+}

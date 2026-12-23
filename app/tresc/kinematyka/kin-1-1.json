@@ -1,0 +1,72 @@
+{
+  "id": "kin-1-1", "temat": "kin-1", "nr": "1.1", "tytul": "Położenie, przemieszczenie, droga",
+  "wymagania": ["II.2", "II.3"], "najpierw": [],
+  "wprowadzenie": [
+    { "tytul": "Trzy różne wielkości", "tekst": "**Położenie** $x$ to współrzędna na osi.\n**Przemieszczenie** $\\Delta x = x_{\\text{końc}} - x_{\\text{pocz}}$ zależy tylko od początku i końca ruchu. Może być ujemne albo równe zero.\n**Droga** $s$ to długość całego przebytego toru. Nigdy nie maleje.",
+      "rysunek": { "typ": "tor", "punkty": [{ "n": "start", "x": 0 }, { "n": "koniec", "x": 4 }, { "n": "zawracanie", "x": 10 }], "strzalki": [{ "z": 0, "do": 10 }, { "z": 10, "do": 4 }], "podpis": "Droga: 10 m + 6 m = 16 m. Przemieszczenie: 4 m." } }
+  ],
+  "cwiczenia": [
+    { "id": "kin-1-1-p1", "typ": "pojeciowe",
+      "losuj": { "co": { "z": ["Biegaczka przebiega jedno pełne okrążenie stadionu", "Winda jedzie z parteru na piąte piętro i wraca na parter", "Pływak przepływa długość basenu i wraca do miejsca startu"] } },
+      "tresc": "{{co}}. Co wiadomo o drodze i przemieszczeniu w całym ruchu?",
+      "kroki": [{ "rodzaj": "wybor", "opcje": [
+        { "t": "Droga jest większa od zera, a przemieszczenie wynosi zero.", "ok": true },
+        { "t": "Droga i przemieszczenie są równe i większe od zera.", "wsk": "Przemieszczenie łączy punkt początkowy z końcowym. Gdzie są te punkty?" },
+        { "t": "Droga i przemieszczenie wynoszą zero.", "wsk": "Droga to długość całego toru. Czy ciało się poruszało?" }] }],
+      "rozwiazanie": ["Ruch kończy się tam, gdzie się zaczął, więc $\\Delta x = 0$.", "Tor ma niezerową długość, więc $s > 0$."] },
+    { "id": "kin-1-1-p2", "typ": "pojeciowe", "tresc": "",
+      "warianty": [
+        { "tresc": "Kiedy wartość przemieszczenia jest równa drodze?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [
+            { "t": "Gdy ciało porusza się po prostej i nie zawraca.", "ok": true },
+            { "t": "Zawsze, gdy tor jest linią prostą.", "wsk": "Co się stanie, jeśli ciało zawróci na tej prostej?" },
+            { "t": "Zawsze, gdy prędkość ma stałą wartość.", "wsk": "Na okrążeniu stadionu wartość prędkości może być stała. Czy przemieszczenie równa się wtedy drodze?" }] }],
+          "rozwiazanie": ["Droga i przemieszczenie mają tę samą wartość tylko wtedy, gdy tor jest odcinkiem przebytym w jedną stronę."] },
+        { "tresc": "Czy droga może być mniejsza od wartości przemieszczenia?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [
+            { "t": "Nie, bo odcinek prosty jest najkrótszym torem między dwoma punktami.", "ok": true },
+            { "t": "Tak, gdy ciało zawraca.", "wsk": "Zawracanie wydłuża drogę. Co robi z przemieszczeniem?" },
+            { "t": "Tak, gdy przemieszczenie jest ujemne.", "wsk": "Porównujemy wartości, czyli liczby bez znaku." }] }],
+          "rozwiazanie": ["Wartość przemieszczenia to długość odcinka od początku do końca ruchu. Żaden tor między tymi punktami nie jest krótszy, więc zawsze $s \\ge |\\Delta x|$."] }
+      ], "kroki": [] },
+    { "id": "kin-1-1-v1", "typ": "wektory",
+      "tresc": "Piłka toczy się z punktu A do ściany w punkcie B, odbija się i zatrzymuje w punkcie C. Wskaż kierunek przemieszczenia w całym ruchu i kierunek prędkości tuż po odbiciu.",
+      "warianty": [
+        { "rysunek": { "typ": "tor", "punkty": [{ "n": "A", "x": 0 }, { "n": "C", "x": 4 }, { "n": "B", "x": 10 }] },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "pilka", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "dx", "opis": "przemieszczenie", "dobry": "prawo" }, { "s": "v", "opis": "prędkość po odbiciu", "dobry": "lewo" }], "bledy": [{ "s": "dx", "wsk": "Przemieszczenie prowadzi od A do C. Odbicie po drodze nie ma znaczenia." }, { "s": "v", "blad": "znak", "wsk": "Po odbiciu piłka oddala się od ściany B." }] }] },
+        { "rysunek": { "typ": "tor", "punkty": [{ "n": "B", "x": 0 }, { "n": "C", "x": 6 }, { "n": "A", "x": 10 }] },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "pilka", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "dx", "opis": "przemieszczenie", "dobry": "lewo" }, { "s": "v", "opis": "prędkość po odbiciu", "dobry": "prawo" }], "bledy": [{ "s": "dx", "wsk": "Przemieszczenie prowadzi od A do C. Odbicie po drodze nie ma znaczenia." }, { "s": "v", "blad": "znak", "wsk": "Po odbiciu piłka oddala się od ściany B." }] }] },
+        { "rysunek": { "typ": "tor", "punkty": [{ "n": "C", "x": 0 }, { "n": "A", "x": 4 }, { "n": "B", "x": 10 }] },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "pilka", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "dx", "opis": "przemieszczenie", "dobry": "lewo" }, { "s": "v", "opis": "prędkość po odbiciu", "dobry": "lewo" }], "bledy": [{ "s": "dx", "wsk": "Przemieszczenie prowadzi od A do C. Porównaj położenie tych dwóch punktów." }, { "s": "v", "blad": "znak", "wsk": "Po odbiciu piłka oddala się od ściany B." }] }] }
+      ], "kroki": [],
+      "rozwiazanie": ["Przemieszczenie to strzałka od A (początek) do C (koniec).", "Prędkość pokazuje kierunek ruchu w danej chwili. Po odbiciu piłka ucieka od ściany B."] },
+    { "id": "kin-1-1-g1", "typ": "wykres",
+      "losuj": { "x0": { "z": [0, 10, 20], "j": "m" }, "x1": { "z": [50, 60, 70], "j": "m" }, "x2": { "z": [20, 30, 40], "j": "m" }, "t1": { "z": [5, 6, 8], "j": "s" }, "t2": { "z": [4, 5, 6], "j": "s" } },
+      "oblicz": { "dx": { "=": "x2-x0", "j": "m" }, "s": { "=": "(x1-x0)+(x1-x2)", "j": "m" }, "v1": { "=": "(x1-x0)/t1", "j": "m/s" }, "v2": { "=": "(x2-x1)/t2", "j": "m/s" } },
+      "warunki": ["x2 > x0"], "granice": { "v1": [3, 12], "v2": [-12, -2] },
+      "tresc": "Wykres pokazuje położenie psa biegającego wzdłuż ścieżki.",
+      "rysunek": { "typ": "wykres", "os": "x", "ruch": { "x0": "x0", "odcinki": [{ "t": "t1", "v": "(x1-x0)/t1" }, { "t": "t2", "v": "(x2-x1)/t2" }] } },
+      "realizm": { "v1": "pies.v", "v2": "pies.v" },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "dx", "pytanie": "Odczytaj przemieszczenie psa w całym ruchu.", "domyslny": "odczyt", "bledy": [{ "w": "s", "blad": "pojecie", "wsk": "To jest droga. Przemieszczenie zależy tylko od początku i końca." }, { "w": "x1-x0", "blad": "odczyt", "wsk": "Sprawdź, gdzie pies jest na końcu ruchu, a nie w najdalszym punkcie." }] },
+        { "rodzaj": "liczba", "szukane": "s", "pytanie": "Jaką drogę przebiegł pies?", "domyslny": "odczyt", "bledy": [{ "w": "dx", "blad": "pojecie", "wsk": "To przemieszczenie. Dodaj długości obu etapów." }, { "w": "x1-x0", "blad": "odczyt", "wsk": "Policzony jest tylko pierwszy etap." }] }],
+      "rozwiazanie": ["$\\Delta x = {{x2:n}} - {{x0:n}} = {{dx}}$", "Droga to suma obu etapów: $s = ({{x1:n}}-{{x0:n}}) + ({{x1:n}}-{{x2:n}}) = {{s}}$"] },
+    { "id": "kin-1-1-o1", "typ": "obliczenia",
+      "losuj": { "s1k": { "z": [1.2, 1.5, 1.8, 2.4], "j": "km" }, "s2": { "z": [600, 700, 800, 900], "j": "m" } },
+      "oblicz": { "s1": { "=": "1000*s1k", "j": "m" }, "dx": { "=": "s1-s2", "j": "m" } }, "granice": { "dx": [200, 2000] },
+      "tresc": "Rowerzystka jedzie {{s1k}} na wschód, a potem zawraca i jedzie {{s2}} na zachód. Oś $x$ jest skierowana na wschód. Oblicz przemieszczenie w całym ruchu.",
+      "kroki": [
+        { "rodzaj": "dane", "pytanie": "Zapisz dane w metrach.", "pola": [{ "s": "s1", "opis": "droga na wschód" }, { "s": "s2", "opis": "droga na zachód" }] },
+        { "rodzaj": "wybor", "pytanie": "Który wzór daje przemieszczenie?", "opcje": [{ "t": "$\\Delta x = s_1 - s_2$", "ok": true }, { "t": "$\\Delta x = s_1 + s_2$", "blad": "wzor", "wsk": "Suma daje drogę. Na zachód jedzie się przeciwnie do osi." }, { "t": "$\\Delta x = s_2 - s_1$", "blad": "znak", "wsk": "Ruch na wschód jest zgodny z osią, więc ma znak plus." }] },
+        { "rodzaj": "liczba", "szukane": "dx", "kontrola": true, "bledy": [{ "w": "s1+s2", "blad": "wzor", "wsk": "To droga, a nie przemieszczenie." }, { "w": "s1k-s2", "blad": "jednostka", "wsk": "Jedna z dróg nadal jest w kilometrach." }] }],
+      "rozwiazanie": ["${{s1k}} = {{s1}}$", "$\\Delta x = s_1 - s_2 = {{s1:n}} - {{s2:n}} = {{dx}}$", "Wynik jest dodatni: koniec ruchu leży na wschód od startu."] },
+    { "id": "kin-1-1-b1", "typ": "blad",
+      "losuj": { "h1": { "z": [3, 6], "j": "m" }, "h2": { "z": [18, 21, 24], "j": "m" }, "h3": { "z": [9, 12, 15], "j": "m" } },
+      "oblicz": { "gora": { "=": "h2-h1", "j": "m" }, "dol": { "=": "h2-h3", "j": "m" }, "ujemna": { "=": "h3-h2", "j": "m" }, "zla": { "=": "gora+ujemna", "j": "m" }, "s": { "=": "gora+dol", "j": "m" } }, "wynik": "s",
+      "tresc": "Winda rusza z wysokości {{h1}}, wjeżdża na {{h2}} i zjeżdża na {{h3}}. Ktoś policzył w zeszycie całą drogę windy. Wskaż pierwszą błędną linię.",
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["Droga w górę: ${{h2:n}}-{{h1:n}} = {{gora}}$", "Droga w dół: ${{h3:n}}-{{h2:n}} = {{ujemna}}$", "Cała droga: ${{gora:n}} + {{ujemna:z}} = {{zla}}$"], "bledna": 1 },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "Droga w dół: ${{h2:n}}-{{h3:n}} = {{dol}}$", "ok": true }, { "t": "Droga w dół: $0$, bo winda wraca", "wsk": "Winda w tym czasie jedzie, więc droga rośnie." }, { "t": "Droga w dół: ${{h3}}$", "blad": "odczyt", "wsk": "To wysokość, na której winda się zatrzymała, a nie długość zjazdu." }] }],
+      "rozwiazanie": ["Droga nigdy nie jest ujemna. Zjazd ma długość ${{h2:n}}-{{h3:n}} = {{dol}}$.", "Cała droga: ${{gora:n}} + {{dol:n}} = {{s}}$. Zapis z zeszytu dał przemieszczenie, a nie drogę."] }
+  ]
+}

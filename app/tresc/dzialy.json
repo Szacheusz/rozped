@@ -1,0 +1,26 @@
+{
+  "wersja": 1,
+  "dzialy": [
+    { "id": "wielkosci", "nr": 1, "nazwa": "Wielkości i pomiary", "wymagania": "I.1–I.19", "najpierw": [], "matematyka": ["przekształcanie wzorów", "potęgi"], "status": "zablokowany" },
+    { "id": "kinematyka", "nr": 2, "nazwa": "Kinematyka", "wymagania": "II.1–II.9, II.11", "najpierw": ["wielkosci"], "matematyka": ["funkcja liniowa"], "status": "otwarty",
+      "tematy": [
+        { "id": "kin-1", "nazwa": "Ruch jednostajny", "tor": "jednostajny", "lekcje": ["kin-1-1", "kin-1-2", "kin-1-3", "kin-1-4", "kin-1-5"] },
+        { "id": "kin-2", "nazwa": "Ruch jednostajnie zmienny", "tor": "przyspieszony", "lekcje": ["kin-2-1", "kin-2-2", "kin-2-3", "kin-2-4", "kin-2-5"] },
+        { "id": "kin-3", "nazwa": "Wykresy ruchu", "tor": "wykres", "lekcje": ["kin-3-1", "kin-3-2", "kin-3-3", "kin-3-4", "kin-3-5"] }
+      ],
+      "wkrotce": ["Względność ruchu", "Rzut poziomy", "Ruch po okręgu"] },
+    { "id": "dynamika", "nr": 3, "nazwa": "Dynamika", "wymagania": "II.10, II.12, II.13, II.17–II.19, II.23", "najpierw": ["kinematyka"], "matematyka": ["wektory", "sinus i cosinus"], "status": "zablokowany" },
+    { "id": "energia", "nr": 4, "nazwa": "Energia i pęd", "wymagania": "II.14–II.16, II.20–II.22", "najpierw": ["dynamika"], "matematyka": ["równanie kwadratowe", "wektory"], "status": "zablokowany" },
+    { "id": "bryla", "nr": 5, "nazwa": "Bryła sztywna", "wymagania": "III.1–III.8", "najpierw": ["dynamika", "energia"], "matematyka": ["sinus i cosinus", "radiany"], "status": "zablokowany" },
+    { "id": "hydrostatyka", "nr": 6, "nazwa": "Hydrostatyka", "wymagania": "II.24, II.25", "najpierw": ["dynamika"], "matematyka": ["przekształcanie wzorów"], "status": "zablokowany" },
+    { "id": "grawitacja", "nr": 7, "nazwa": "Grawitacja i astronomia", "wymagania": "IV.1–IV.10", "najpierw": ["dynamika", "energia"], "matematyka": ["potęgi"], "status": "zablokowany" },
+    { "id": "drgania", "nr": 8, "nazwa": "Drgania", "wymagania": "V.1–V.8", "najpierw": ["dynamika", "energia"], "matematyka": ["radiany", "wykresy sinusa i cosinusa"], "status": "zablokowany" },
+    { "id": "fale", "nr": 9, "nazwa": "Fale i optyka", "wymagania": "X.1–X.18", "najpierw": ["drgania"], "matematyka": ["sinus i cosinus"], "status": "zablokowany" },
+    { "id": "termodynamika", "nr": 10, "nazwa": "Termodynamika", "wymagania": "VI.1–VI.17", "najpierw": ["energia", "hydrostatyka"], "matematyka": ["funkcja liniowa"], "status": "zablokowany" },
+    { "id": "elektrostatyka", "nr": 11, "nazwa": "Elektrostatyka", "wymagania": "VII.1–VII.12", "najpierw": ["energia", "grawitacja"], "matematyka": ["potęgi", "wektory"], "status": "zablokowany" },
+    { "id": "prad", "nr": 12, "nazwa": "Prąd elektryczny", "wymagania": "VIII.1–VIII.15", "najpierw": ["elektrostatyka"], "matematyka": ["funkcja liniowa", "układy równań"], "status": "zablokowany" },
+    { "id": "magnetyzm", "nr": 13, "nazwa": "Magnetyzm i indukcja", "wymagania": "IX.1–IX.15", "najpierw": ["prad"], "matematyka": ["wektory", "sinus i cosinus"], "status": "zablokowany" },
+    { "id": "atomowa", "nr": 14, "nazwa": "Fizyka atomowa", "wymagania": "XI.1–XI.8", "najpierw": ["energia", "fale", "elektrostatyka"], "matematyka": ["potęgi"], "status": "zablokowany" },
+    { "id": "jadrowa", "nr": 15, "nazwa": "Relatywistyka i fizyka jądrowa", "wymagania": "XII.1–XII.19", "najpierw": ["energia", "atomowa"], "matematyka": ["funkcja wykładnicza"], "status": "zablokowany" }
+  ]
+}
