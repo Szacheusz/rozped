@@ -6,11 +6,22 @@ import { ekranSesji } from './ui/sesja.js';
 import { ekranPostepow } from './ui/postepy.js';
 import { wczytajKatalog } from './dane/katalog.js';
 import * as dziennik from './dane/dziennik.js';
+import { niePrzygaszaj } from './ui/telefon.js';
 
 const korzen = document.getElementById('aplikacja');
 let katalog;
 
-const idz = (h_) => { if (location.hash === h_) pokaz(); else location.hash = h_; };
+// Wyjście z lekcji cofa historię, żeby systemowe „Wstecz” na mapie zamykało aplikację,
+// a nie otwierało lekcji od nowa.
+let poprzedni = null; // adres, z którego weszliśmy na obecny ekran
+let zamiana = false;
+function idz(cel) {
+  if (location.hash === cel) { pokaz(); return; }
+  if (cel === '#/' && (poprzedni === '' || poprzedni === '#/')) { history.back(); return; }
+  zamiana = true;
+  location.replace(cel);
+}
+addEventListener('hashchange', (e) => { if (!zamiana) poprzedni = new URL(e.oldURL).hash; zamiana = false; });
 
 function nawigacja(tu) {
   return h('nav', { class: 'nawigacja', 'aria-label': 'Główne' },
@@ -20,7 +31,10 @@ function nawigacja(tu) {
 
 function pokaz(komunikat) {
   const [, trasa = '', id] = location.hash.split('/');
-  document.body.classList.toggle('w-sesji', trasa === 'lekcja' || trasa === 'powtorka');
+  const wSesji = trasa === 'lekcja' || trasa === 'powtorka';
+  document.documentElement.classList.toggle('w-sesji', wSesji);
+  document.body.classList.toggle('w-sesji', wSesji);
+  niePrzygaszaj(wSesji);
   if (trasa === 'lekcja' && katalog.lekcja(id)) { document.title = `${katalog.lekcja(id).tytul} – Rozpęd`; podmien(korzen, ekranSesji({ katalog, lekcjaId: id, idz })); return; }
   if (trasa === 'powtorka') { document.title = 'Powtórka – Rozpęd'; podmien(korzen, ekranSesji({ katalog, idz })); return; }
   const postepy = trasa === 'postepy';
@@ -43,6 +57,13 @@ async function pracaOffline() {
       document.body.append(pasek);
       navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
     };
+    // Zainstalowana aplikacja bywa otwarta przez wiele dni, więc pyta o nową wersję po powrocie na ekran.
+    let ostatnio = Date.now();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || Date.now() - ostatnio < 3600e3) return;
+      ostatnio = Date.now();
+      rej.update().catch(() => {});
+    });
     if (rej.waiting) nowa(rej.waiting);
     rej.addEventListener('updatefound', () => { const sw = rej.installing; sw.addEventListener('statechange', () => { if (sw.state === 'installed') nowa(sw); }); });
   } catch { /* bez pracy offline reszta działa normalnie */ }

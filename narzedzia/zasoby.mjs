@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const APP = new URL('../app/', import.meta.url);
-const POMIN = /^(sw\.js|zasoby\.js)$|LICENSE|\.map$|(^|\/)\./;
+const POMIN = /^(sw\.js|zasoby\.js)$|LICENSE|\.map$|(^|\/)\.|^ekrany\//;
 
 const pliki = readdirSync(APP, { recursive: true, withFileTypes: true })
   .filter((d) => d.isFile())

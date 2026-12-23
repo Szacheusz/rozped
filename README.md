@@ -17,6 +17,9 @@ w repozytorium.
 Na telefonie z Androidem otwórz adres w Chrome i wybierz z menu **Zainstaluj aplikację** albo **Dodaj do ekranu głównego**.
 Po pierwszym uruchomieniu działa bez sieci. Postęp zostaje na urządzeniu, nic nie jest wysyłane.
 
+Na telefonie wzory układa się na własnej klawiaturze aplikacji. Można w trakcie zadania przejść do kalkulatora: po powrocie
+lekcja jest w tym samym miejscu, także gdy Android zamknie aplikację w tle.
+
 ## Uruchomienie na komputerze
 
 ```bash
@@ -25,7 +28,7 @@ Po pierwszym uruchomieniu działa bez sieci. Postęp zostaje na urządzeniu, nic
 ```
 
 Postęp jest zapisany w przeglądarce (IndexedDB) i należy do adresu. Inny port albo inna przeglądarka to osobna, pusta
-baza. Przeniesienie: **Postępy → Zapisz kopię**, a na drugim urządzeniu **Wczytaj kopię**. Import dokłada brakujące wpisy
+baza. Przeniesienie: **Postępy → Wyślij kopię** (na telefonie) albo **Zapisz kopię**, a na drugim urządzeniu **Wczytaj kopię**. Import dokłada brakujące wpisy
 i niczego nie kasuje.
 
 Podgląd przez Wi-Fi nie pozwala na instalację ani pracę bez sieci, bo Chrome wymaga do nich HTTPS. Do tego służy adres
@@ -51,6 +54,8 @@ npm run zasoby
 
 Polecenie odświeża listę plików do pracy offline i jej wersję. Bez tego zainstalowana aplikacja nie zauważy zmiany.
 Zapomnienie wykryje `npm test`.
+
+`node narzedzia/ikony.mjs` rysuje ikony, a `node narzedzia/ekrany.mjs` zrzuty do okna instalacji.
 
 ## Publikacja
 

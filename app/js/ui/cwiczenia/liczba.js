@@ -15,7 +15,8 @@ export default function liczba(k) {
   return {
     el,
     odp: () => ({ liczba: wl.value, jednostka: wj.value }),
-    fokus: () => wl.focus(),
+    ustaw: (o) => { wl.value = o.liczba; wj.value = o.jednostka; },
+    fokus: () => wl.focus({ preventScroll: true }),
     // Dobra liczba ze złą jednostką: do poprawy zostaje tylko jednostka.
     popraw: (oc) => {
       wl.classList.toggle('zla', !oc.liczbaOk);

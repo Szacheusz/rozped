@@ -18,6 +18,7 @@ ${['klucz', 'wpisz', 'guzik', 'guziki', 'przejdz'].map((n) => { const s = U[n].t
 return F[nazwa](...a); }`;
 
 let port = 9500 + (process.pid % 300);
+const DOTYK = { 'ui.primaryPointerCapabilities': 1, 'ui.allPointerCapabilities': 1 };
 async function przegladarka(nazwa, { szer = 390, wys = 844, prefs = {} } = {}) {
   const s = await serwer(0);
   const pobrane = `${KAT}/${nazwa}-pobrane`;
@@ -44,6 +45,12 @@ async function przegladarka(nazwa, { szer = 390, wys = 844, prefs = {} } = {}) {
     tekst: (sel) => f.eval('(s) => document.querySelector(s)?.innerText ?? null', sel),
     zdjecie: async (n, origin) => { if (!ZRZUTY) return; await f.eval('async () => { await document.fonts.ready; }'); await f.screenshot(`${ZRZUTY}/${n}.png`, origin); },
     dni: async (n) => { await f.eval('(n) => localStorage.setItem("test-dni", n)', n); await f.reload(); await p.czekaj(() => !!document.querySelector('.mapa, .postepy, .sesja')); },
+    // Jedno wybrane zadanie w środku lekcji.
+    jedno: async (id) => {
+      await f.eval(`(id) => { localStorage.setItem('rozped-sesja', JSON.stringify({ klucz: id.slice(0, 7), dzien: new Date().toLocaleDateString('sv'), plan: [0, 1, 2].map(() => ({ id, lekcja: id.slice(0, 7), obce: false, ziarno: 1 })), nr: 1, wyniki: [] })); location.hash = '#/'; }`, id);
+      await spij(100);
+      await p.idz(`#/lekcja/${id.slice(0, 7)}`);
+    },
     sprawdzCzysto: () => {
       assert.deepEqual(bledy, [], 'błędy w konsoli');
       const obce = zadania.filter((u) => /^https?:/.test(u) && !u.startsWith(s.adres));
@@ -56,9 +63,9 @@ async function przegladarka(nazwa, { szer = 390, wys = 844, prefs = {} } = {}) {
 const CZESCI = {};
 
 // Trzy tematy: wszystkie lekcje od wprowadzenia do podsumowania, bez serwera.
-for (const [i, szer] of [[1, 390], [2, 360], [3, 1280]]) {
-  CZESCI[`temat ${i}, offline, ${szer} px`] = async () => {
-    const p = await przegladarka(`temat${i}`, { szer });
+for (const [i, szer] of [[1, 390], [2, 360], [3, 360], [3, 1280]]) {
+  CZESCI[`temat ${i}, offline, ${szer} px${szer < 500 ? ', dotyk' : ''}`] = async () => {
+    const p = await przegladarka(`temat${i}-${szer}`, { szer, wys: szer === 360 ? 640 : 844, prefs: szer < 500 ? DOTYK : {} });
     try {
       await p.otworz();
       await p.offline();
@@ -79,7 +86,7 @@ for (const [i, szer] of [[1, 390], [2, 360], [3, 1280]]) {
       await p.idz('#/');
       assert.equal(await p.f.eval('() => document.querySelectorAll(".stacja.zrobiona").length'), 5);
       assert.match(await p.tekst('.dzis-opis'), new RegExp(`${razem * 15} XP`));
-      await p.zdjecie(`mapa-po-temacie-${i}`);
+      await p.zdjecie(`mapa-po-temacie-${i}-${szer}`);
       p.sprawdzCzysto();
       return `${razem} zadań, ${kontrole} pytań kontrolnych`;
     } finally { await p.f.close(); }
@@ -179,16 +186,11 @@ CZESCI['kopia i scalanie'] = async () => {
 CZESCI['klawiatura, przeciąganie, tryb ciemny'] = async () => {
   const p = await przegladarka('inne', { prefs: { 'layout.css.prefers-color-scheme.content-override': 0, 'ui.prefersReducedMotion': 1 } });
   const klawisze = (...k) => p.f.send('input.performActions', { context: p.f.context, actions: [{ type: 'key', id: 'k', actions: k.flatMap((x) => [{ type: 'keyDown', value: x }, { type: 'keyUp', value: x }]) }] });
-  const jedno = async (id) => {
-    await p.f.eval(`(id) => { localStorage.setItem('rozped-sesja', JSON.stringify({ klucz: id.slice(0, 7), dzien: new Date().toLocaleDateString('sv'), plan: [0, 1, 2].map(() => ({ id, lekcja: id.slice(0, 7), obce: false, ziarno: 1 })), nr: 1, wyniki: [] })); location.hash = '#/'; }`, id);
-    await spij(100);
-    await p.idz(`#/lekcja/${id.slice(0, 7)}`);
-  };
   try {
     await p.otworz();
     await p.zdjecie('mapa-ciemna');
     // Pusta odpowiedź nie zużywa próby, a przecinek i jednostka z klawiatury wystarczą.
-    await jedno('kin-2-2-g1');
+    await p.jedno('kin-2-2-g1');
     await p.uczen('guzik', 'Sprawdź');
     assert.match(await p.tekst('.odpowiedz'), /Wpisz liczbę/);
     const k = await p.uczen('klucz', p.s.adres);
@@ -205,7 +207,7 @@ CZESCI['klawiatura, przeciąganie, tryb ciemny'] = async () => {
     await p.zdjecie('jednostka-ciemna');
 
     // Przeciąganie wektora palcem.
-    await jedno('kin-2-5-v1');
+    await p.jedno('kin-2-5-v1');
     const ramka = await p.f.eval('() => { const r = document.querySelector(".rysunek-wektory").getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }');
     const palec = (x0, y0, x1, y1) => p.f.send('input.performActions', { context: p.f.context, actions: [{ type: 'pointer', id: 'p', parameters: { pointerType: 'touch' }, actions: [{ type: 'pointerMove', x: Math.round(x0), y: Math.round(y0) }, { type: 'pointerDown', button: 0 }, { type: 'pointerMove', x: Math.round(x1), y: Math.round(y1), duration: 60 }, { type: 'pointerUp', button: 0 }] }] });
     const [l, t, w, h] = ramka;
@@ -214,7 +216,7 @@ CZESCI['klawiatura, przeciąganie, tryb ciemny'] = async () => {
     await p.zdjecie('wektory-ciemne');
 
     // Przeciąganie poziomu na rysowanym wykresie.
-    await jedno('kin-3-4-g2');
+    await p.jedno('kin-3-4-g2');
     const r = await p.f.eval('() => { const e = document.querySelector(".rysunek-dotyk"); e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }');
     await palec(r[0] + r[2] * 0.25, r[1] + r[3] * 0.5, r[0] + r[2] * 0.25, r[1] + r[3] * 0.2);
     const ust = await p.tekst('.stopien output');
@@ -249,6 +251,115 @@ CZESCI['nowa wersja'] = async () => {
     assert.deepEqual(await p.f.eval('async () => (await caches.keys())'), ['rozped-nowa'], 'stary komplet znika');
     p.sprawdzCzysto();
     return 'stara wersja działa do kliknięcia „Odśwież”';
+  } finally { await p.f.close(); p.s.stop(); }
+};
+
+CZESCI['telefon'] = async () => {
+  const p = await przegladarka('telefon', { szer: 360, wys: 640, prefs: DOTYK });
+  const klik = (sel, t) => p.f.eval('(s, t) => { const b = [...document.querySelectorAll(s)].find((x) => (x.getAttribute("aria-label") ?? x.textContent).startsWith(t)); if (!b) throw new Error("brak: " + t); b.click(); }', sel, t);
+  const ekran = (jaki) => p.f.eval('(j) => { Object.defineProperty(document, "visibilityState", { value: j, configurable: true }); document.dispatchEvent(new Event("visibilitychange")); }', jaki);
+  try {
+    await p.otworz();
+    // Przycisk instalacji pojawia się dopiero, gdy przeglądarka na to pozwala.
+    const widac = () => p.f.eval('() => { const e = document.querySelector(".instalacja"); return !!e && !e.hidden; }');
+    assert.equal(await widac(), false);
+    await p.f.eval('() => { const e = new Event("beforeinstallprompt"); e.prompt = async () => { window.pytano = true; }; dispatchEvent(e); }');
+    assert.equal(await widac(), true);
+    await p.zdjecie('tel-instalacja', 'viewport');
+    await klik('.instalacja button', 'Zainstaluj');
+    await spij(50);
+    assert.equal(await p.f.eval('() => window.pytano'), true);
+    assert.equal(await widac(), false);
+
+    // Ekran nie gaśnie w lekcji, a po wyjściu może.
+    await p.f.eval('() => { window.blokady = { wziete: 0, oddane: 0 }; Object.defineProperty(navigator, "wakeLock", { configurable: true, value: { request: async () => { blokady.wziete++; return { released: false, release: async () => { blokady.oddane++; } }; } } }); }');
+    await p.jedno('kin-2-4-o1');
+    assert.deepEqual(await p.f.eval('() => window.blokady'), { wziete: 1, oddane: 0 });
+
+    // Otwarta klawiatura zostawia ok. 330 px: pole nie chowa się pod paskiem.
+    await p.f.viewport(360, 330);
+    for (const i of [0, 1]) {
+      const o = await p.f.eval('(i) => { const x = document.querySelectorAll(".pole-liczba")[i]; x.focus(); x.scrollIntoView({ block: "nearest" }); const r = x.getBoundingClientRect(); const g = document.querySelector(".sesja-gora").getBoundingClientRect(); return { pole: [r.top, r.bottom], gora: g.bottom, dol: document.querySelector(".sesja-dol").getBoundingClientRect().top }; }', i);
+      assert.ok(o.pole[1] <= o.dol && o.pole[0] >= Math.max(0, o.gora), `pole ${i} zasłonięte: ${JSON.stringify(o)}`);
+    }
+    await p.zdjecie('tel-klawiatura', 'viewport');
+    await p.f.viewport(360, 640);
+
+    // Enter prowadzi do następnego pustego pola, a ostatni wysyła.
+    let k = await p.uczen('klucz', p.s.adres);
+    const wpisane = (i, t) => p.f.eval('(i, t) => { const x = document.querySelectorAll(".pole-liczba")[i]; x.focus(); x.value = t; }', i, t);
+    const enter = () => p.f.send('input.performActions', { context: p.f.context, actions: [{ type: 'key', id: 'k', actions: [{ type: 'keyDown', value: '\uE007' }, { type: 'keyUp', value: '\uE007' }] }] });
+    await wpisane(0, String(k.krok.pola[0].klucz));
+    await enter();
+    assert.equal(await p.f.eval('() => [...document.querySelectorAll(".pole-liczba")].indexOf(document.activeElement)'), 1);
+    await wpisane(1, String(k.krok.pola[1].klucz));
+    await enter();
+    await spij(60);
+    k = await p.uczen('klucz', p.s.adres);
+    assert.equal(k.nr, 1);
+    await p.uczen('wpisz', k.krok, false);
+    await p.uczen('guzik', 'Sprawdź');
+    await spij(60);
+
+    // Wzór v0^2/(2*a) z własnej klawiatury, z jedną poprawką.
+    assert.equal(await p.f.eval('() => document.querySelector(".pole-wzor").inputMode'), 'none');
+    for (const t of ['Wstaw v0', 'do kwadratu', 'podzielić', 'nawias otwierający', '2', '9', 'usuń znak', 'razy', 'Wstaw a', 'nawias zamykający']) await klik('.wyrazenie button', t);
+    assert.equal(await p.f.eval('() => document.querySelector(".pole-wzor").value'), 'v0^2/(2*a)');
+    await spij(600); // płynne przewijanie do kroku trwa ok. 0,4 s
+    const schowane = await p.f.eval('() => { const d = document.querySelector(".sesja-dol").getBoundingClientRect().top; const g = document.querySelector(".sesja-gora").getBoundingClientRect().bottom; return [".pole-wzor", ".podglad", ".klawiatura"].filter((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top < g || r.bottom > d; }); }');
+    assert.deepEqual(schowane, [], 'pole, podgląd i klawiatura mieszczą się naraz na 360×640');
+    await p.zdjecie('tel-wzor', 'viewport');
+    await p.uczen('guzik', 'Sprawdź');
+    await spij(60);
+    k = await p.uczen('klucz', p.s.adres);
+    assert.equal(k.nr, 3);
+
+    // Błąd, potem niewysłana poprawka i system zamyka aplikację w tle.
+    await p.uczen('wpisz', k.krok, true);
+    await p.uczen('guzik', 'Sprawdź');
+    await p.uczen('guzik', 'Ma sens');
+    await spij(60);
+    assert.ok(await p.tekst('.komunikat.blad'));
+    await p.f.eval('() => { const x = document.querySelector(".liczba-krok .pole-liczba"); x.value = "36,4"; }');
+    await ekran('hidden');
+    await p.f.navigate('about:blank');
+    await p.otworz();
+    assert.match(await p.tekst('.dzis .przyciski'), /Dokończ lekcję 2\.4 \(zostały 2 zadania\)/);
+    await p.zdjecie('tel-dokoncz', 'viewport');
+    await klik('.dzis a', 'Dokończ');
+    await spij(200);
+    assert.equal(await p.f.eval('() => document.querySelectorAll(".krok").length'), 4);
+    assert.equal(await p.f.eval('() => document.querySelector(".liczba-krok:not(.gotowe) .pole-liczba").value'), '36,4');
+    assert.deepEqual(await p.uczen('guziki'), ['Sprawdź jeszcze raz']);
+    await p.uczen('wpisz', k.krok, false);
+    await p.uczen('guzik', 'Sprawdź');
+    await p.uczen('guzik', 'Ma sens');
+    await spij(150);
+    assert.match(await p.tekst('.wynik'), /Dobrze po poprawce/, 'pierwszy błąd został zapamiętany');
+
+    // Wyjście z lekcji cofa historię: „Wstecz” na mapie nie otwiera lekcji.
+    await p.f.eval('() => document.querySelector(".sesja-gora .ikonowy").click()');
+    await spij(100);
+    await p.uczen('guzik', 'Przerwij');
+    await spij(200);
+    assert.ok(await p.tekst('.mapa'));
+    await p.idz('#/postepy');
+    await p.f.eval('() => history.back()');
+    await spij(150);
+    assert.ok(await p.tekst('.mapa'));
+    assert.doesNotMatch(await p.f.eval('() => location.hash'), /lekcja/);
+
+    // Wysłanie kopii przez systemowe „Udostępnij”.
+    await p.f.eval('() => { navigator.canShare = () => true; navigator.share = async (d) => { window.wyslane = { nazwa: d.files[0].name, typ: d.files[0].type, tresc: await d.files[0].text() }; }; }');
+    await p.idz('#/postepy');
+    await p.zdjecie('tel-postepy');
+    await klik('.postepy button', 'Wyślij kopię');
+    await spij(100);
+    const w = await p.f.eval('() => window.wyslane');
+    assert.match(w.nazwa, /^rozped-\d{4}-\d\d-\d\d\.txt$/);
+    assert.equal(JSON.parse(w.tresc).zdarzenia.length, 1);
+    p.sprawdzCzysto();
+    return 'wzór z własnej klawiatury, powrót po zamknięciu, wstecz, wysłanie kopii';
   } finally { await p.f.close(); p.s.stop(); }
 };
 

@@ -12,6 +12,7 @@ import prosta from './prosta.js';
  * Każdy krok zwraca:
  *   el      – element z polami odpowiedzi,
  *   odp()   – odpowiedź w postaci dla rdzen/ocena.js,
+ *   ustaw(odp) – wpisanie odpowiedzi po powrocie do przerwanego zadania,
  *   popraw(ocena) – oznaczenie błędów przed drugą próbą,
  *   koniec(ocena) – poprawna odpowiedź i blokada pól,
  *   fokus() – opcjonalnie: pierwsze pole.

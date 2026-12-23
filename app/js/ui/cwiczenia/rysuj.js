@@ -44,6 +44,7 @@ export default function rysuj(k) {
   return {
     el,
     odp: () => [...w],
+    ustaw: (o) => o.forEach((x, i) => ustaw(i, x)),
     popraw: (oc) => wiersze.forEach((x, i) => x.classList.toggle('zla', !oc.pola[i])),
     koniec: () => { k.klucz.forEach((x, i) => { w[i] = x; }); pokaz(); wiersze.forEach((x) => { x.classList.remove('zla'); x.classList.add('dobra'); }); svg.classList.add('gotowe'); zablokuj(el); },
   };

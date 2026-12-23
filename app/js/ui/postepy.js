@@ -8,6 +8,7 @@ import { xpZa } from '../rdzen/przebieg.js';
 import { liczbaPL } from '../rdzen/zapis.js';
 import { kopia, czytajKopie } from '../rdzen/dziennik.js';
 import * as dziennik from '../dane/dziennik.js';
+import { instalacja } from './telefon.js';
 
 const CO_ZNACZY = {
   wzor: 'zły wzór albo zgubiony współczynnik', znak: 'zły znak lub zwrot', jednostka: 'zła jednostka albo brak zamiany',
@@ -31,8 +32,13 @@ function zdanieTygodnia(t) {
   return `${teraz}, w poprzednim ${liczbaPL(Math.round(t.przed * 10) / 10)}. ${Math.abs(r) < 0.5 ? 'Prawie bez zmian.' : r < 0 ? 'Błędów jest mniej.' : 'Błędów jest więcej.'}`;
 }
 
+const trescKopii = () => JSON.stringify(kopia(dziennik.pobierzZdarzenia()), null, 1);
+// Android udostępnia pliki .txt, a .json odrzuca. Zawartość jest ta sama.
+const plikDoWyslania = () => new File([trescKopii()], `rozped-${dziennik.dzis()}.txt`, { type: 'text/plain' });
+const moznaWyslac = () => { try { return !!navigator.canShare?.({ files: [plikDoWyslania()] }); } catch { return false; } };
+
 function zapiszKopie() {
-  const adres = URL.createObjectURL(new Blob([JSON.stringify(kopia(dziennik.pobierzZdarzenia()), null, 1)], { type: 'application/json' }));
+  const adres = URL.createObjectURL(new Blob([trescKopii()], { type: 'application/json' }));
   h('a', { href: adres, download: `rozped-${dziennik.dzis()}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(adres), 10000);
 }
@@ -49,7 +55,7 @@ export function ekranPostepow({ katalog, odswiez }) {
   const slabe = najslabsze(stan, katalog);
   const wynikImportu = h('p', { class: 'wynik-importu', role: 'status' });
   const plik = h('input', {
-    type: 'file', accept: 'application/json,.json', class: 'ukryty', id: 'plik-kopii', onchange: async () => {
+    type: 'file', accept: 'application/json,text/plain,.json,.txt', class: 'ukryty', id: 'plik-kopii', onchange: async () => {
       const f = plik.files[0];
       if (!f) return;
       const k = czytajKopie(await f.text());
@@ -60,6 +66,11 @@ export function ekranPostepow({ katalog, odswiez }) {
       odswiez(ile ? `Dodano ${ile} ${liczebnik(ile, 'wpis', 'wpisy', 'wpisów')} z kopii. Dotychczasowy postęp został.` : 'Wszystkie wpisy z tej kopii już tu są.');
     },
   });
+  const wyslijKopie = async () => {
+    try { await navigator.share({ files: [plikDoWyslania()], title: 'Kopia postępu z Rozpędu' }); } catch (e) {
+      if (e.name !== 'AbortError') wynikImportu.textContent = 'Nie udało się wysłać pliku. Użyj przycisku „Zapisz kopię”.';
+    }
+  };
   const cw = stan.wyniki.length;
   return h('main', { class: 'postepy' },
     h('h1', null, 'Postępy'),
@@ -72,9 +83,11 @@ export function ekranPostepow({ katalog, odswiez }) {
     slabe.length > 0 && h('section', null, h('h2', null, 'Do poćwiczenia'),
       h('ul', { class: 'slabe' }, slabe.map((x) => h('li', null, h('a', { href: `#/lekcja/${x.id}` }, h('strong', null, `${x.nr} ${x.tytul}`), h('span', { class: 'cicho' }, `${x.zaPierwszym} z ${x.razem} za pierwszym razem`)))))),
     h('section', null, h('h2', null, 'Kopia postępu'),
-      h('p', null, 'Postęp jest zapisany tylko w tej przeglądarce. Plik kopii przenosi go na telefon lub komputer. Wczytanie dokłada brakujące wpisy i niczego nie kasuje.'),
+      h('p', null, 'Postęp jest zapisany tylko w tej przeglądarce. Plik kopii przenosi go na drugie urządzenie, np. przez Dysk Google albo wiadomość do siebie. Wczytanie dokłada brakujące wpisy i niczego nie kasuje.'),
       h('div', { class: 'przyciski' },
+        moznaWyslac() && h('button', { type: 'button', class: 'guzik guzik-lekki', onclick: wyslijKopie }, ikona('wyslij'), 'Wyślij kopię'),
         h('button', { type: 'button', class: 'guzik guzik-lekki', onclick: zapiszKopie }, ikona('plik'), 'Zapisz kopię'),
         h('button', { type: 'button', class: 'guzik guzik-lekki', onclick: () => plik.click() }, ikona('wczytaj'), 'Wczytaj kopię'), plik),
-      wynikImportu));
+      wynikImportu),
+    instalacja({ zInstrukcja: true }));
 }
