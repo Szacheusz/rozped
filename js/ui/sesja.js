@@ -16,8 +16,9 @@ import { porownaj } from '../rdzen/porownania.js';
 import { lekcja as planLekcji, powtorka as planPowtorki } from '../rdzen/sesja.js';
 import { dodajDni, seria } from '../rdzen/dni.js';
 import * as dziennik from '../dane/dziennik.js';
+import { przerwana, zapamietaj, zapomnij } from '../dane/przerwana.js';
+import { dotyk } from './telefon.js';
 
-const PAMIEC = 'rozped-sesja';
 const RADY = {
   wzor: 'Przed liczeniem zapisz, co się w ruchu nie zmienia: prędkość czy przyspieszenie. To wskazuje wzór.',
   znak: 'Na początku zadania narysuj oś i zaznacz jej zwrot. Każda wielkość przeciwna do osi dostaje minus.',
@@ -27,22 +28,16 @@ const RADY = {
   pojecie: 'Wróć do wprowadzenia lekcji i powiedz własnymi słowami, co znaczy każda wielkość.',
 };
 
-function wczytajPrzerwana(klucz) {
-  try {
-    const s = JSON.parse(localStorage.getItem(PAMIEC));
-    return s && s.klucz === klucz && s.dzien === dziennik.dzis() && s.nr > 0 && s.nr < s.plan.length ? s : null;
-  } catch { return null; }
-}
-const zapamietaj = (s) => { try { localStorage.setItem(PAMIEC, JSON.stringify(s)); } catch { /* bez pamięci sesji też działa */ } };
-const zapomnij = () => { try { localStorage.removeItem(PAMIEC); } catch { /* jw. */ } };
-
 export function ekranSesji({ katalog, lekcjaId = null, idz }) {
   const lek = lekcjaId && katalog.lekcja(lekcjaId);
   const klucz = lekcjaId ?? 'powtorka';
-  const stara = wczytajPrzerwana(klucz);
+  const stara = przerwana(katalog, klucz);
   const plan = stara?.plan ?? (lek ? planLekcji(katalog, lekcjaId, dziennik.pobierzStan(), dziennik.dzis()) : planPowtorki(katalog, dziennik.pobierzStan(), dziennik.dzis()));
   const wyniki = stara?.wyniki ?? [];
   let nr = stara?.nr ?? 0;
+  let odpowiedzi = stara?.odpowiedzi ?? []; // z bieżącego zadania, w kolejności wysyłania
+  let pobierzSzkic = () => null;
+  const zapisz = (szkic = null) => zapamietaj({ klucz, plan, nr, wyniki, odpowiedzi, szkic });
   const seriaPrzed = seria(dziennik.pobierzStan().dni, dziennik.dzis());
 
   const kratki = plan.map(() => h('span'));
@@ -69,7 +64,7 @@ export function ekranSesji({ katalog, lekcjaId = null, idz }) {
     el.querySelector('.postep').setAttribute('aria-valuenow', nr);
   };
   const przyciski = (...b) => podmien(dol, h('div', { class: 'przyciski' }, b));
-  const guzik = (t, f, lekki = false) => h('button', { type: 'button', class: ['guzik', lekki && 'guzik-lekki'], onclick: f }, t);
+  const guzik = (t, f, lekki = false) => h('button', { type: 'button', class: ['guzik', lekki && 'guzik-lekki'], onclick: () => f() }, t);
   const naGore = () => { scrollTo({ top: 0 }); tresc.focus({ preventScroll: true }); };
   const pokaz = (x) => x.scrollIntoView({ behavior: spokojnie() ? 'auto' : 'smooth', block: 'nearest' });
 
@@ -89,12 +84,17 @@ export function ekranSesji({ katalog, lekcjaId = null, idz }) {
 
   // --- ćwiczenie ---
 
-  function cwiczenie() {
+  /** @param szkic niewysłana odpowiedź po powrocie do przerwanego zadania */
+  function cwiczenie(szkic = null) {
+    const doOdtworzenia = odpowiedzi;
+    odpowiedzi = [];
     odswiezPostep();
     const poz = plan[nr];
     const zadanie = przygotuj(katalog.cwiczenie(poz.id), poz.ziarno);
     const p = nowyPrzebieg(zadanie);
     let aktywny = null;
+    let wyslijTeraz = null;
+    let czekaDalej = false;
     const figura = zadanie.rysunek && rysunekEl(zadanie.rysunek, zadanie.kroki.some((k) => k.rodzaj === 'odcinek') ? { wybierz: (i) => aktywny?.naWykresie?.(i) } : {});
     const kroki = h('div', { class: 'kroki' });
     const art = h('article', { class: 'zadanie', 'data-id': zadanie.id, 'data-ziarno': poz.ziarno }, h('div', { class: 'polecenie' }, akapity(zadanie.tresc)), figura, kroki);
@@ -106,19 +106,34 @@ export function ekranSesji({ katalog, lekcjaId = null, idz }) {
       const odpowiedz = h('div', { class: 'odpowiedz', 'aria-live': 'polite' });
       aktywny = KROKI[k.rodzaj](k, { zadanie, rysunek: () => figura });
       const pytanie = k.pytanie ?? PYTANIA[k.rodzaj];
-      const sek = h('form', { class: 'krok', novalidate: true, onsubmit: (e) => { e.preventDefault(); sprawdz(); } },
+      const sek = h('form', { class: 'krok', novalidate: true, onsubmit: (e) => { e.preventDefault(); enter(); } },
         pytanie && h('h2', { class: 'pytanie' }, wiele && h('span', { class: 'nr-kroku' }, `${p.krok + 1}.`), h('span', null, linia(pytanie))),
         aktywny.el, odpowiedz, h('button', { type: 'submit', class: 'ukryty', tabindex: '-1', 'aria-hidden': 'true' }));
       kroki.append(sek);
+      wyslijTeraz = wyslij;
+      czekaDalej = false;
       doSprawdzenia();
       if (p.krok > 0) pokaz(sek);
-      if (matchMedia('(pointer: fine)').matches) aktywny.fokus?.();
+      if (!dotyk() || aktywny.bezKlawiatury) aktywny.fokus?.();
+
+      /** Enter przechodzi do następnego pustego pola, a z ostatniego wysyła odpowiedź. */
+      function enter() {
+        const pola = [...sek.querySelectorAll('input[type=text]:not([readonly])')];
+        const tu = document.activeElement;
+        const puste = pola.find((x) => x !== tu && !x.value.trim());
+        if (pola.includes(tu) && tu.value.trim() && !/[a-z]/i.test(tu.value) && puste) {
+          if (dotyk() && puste.classList.contains('pole-jednostka')) tu.blur(); else puste.focus(); // jednostkę wygodniej wybrać przyciskiem
+          return;
+        }
+        sprawdz();
+      }
 
       function doSprawdzenia() { przyciski(guzik(p.proba > 1 ? 'Sprawdź jeszcze raz' : 'Sprawdź', sprawdz)); }
 
       function sprawdz() {
         if (sek.classList.contains('zamkniety')) return;
         const odp = aktywny.odp();
+        if (dotyk()) document.activeElement?.blur?.(); // chowa klawiaturę, która zasłoniłaby wskazówkę
         // Kontrola przed wysłaniem dotyczy wpisanego wyniku, więc nie zdradza klucza.
         if (k.kontrola && czytajLiczbe(odp.liczba).ok && !sek.dataset.zgoda) { pytanieKontrolne(odp); return; }
         delete sek.dataset.zgoda;
@@ -134,6 +149,7 @@ export function ekranSesji({ katalog, lekcjaId = null, idz }) {
 
       function wyslij(odp) {
         const { stan, ocena } = zglos(p, odp);
+        if (stan !== 'uwaga') { odpowiedzi.push(odp); zapisz(); }
         if (stan === 'uwaga') { podmien(odpowiedz, h('div', { class: 'komunikat uwaga' }, h('p', null, linia(ocena.uwaga)))); doSprawdzenia(); pokaz(odpowiedz); return; }
         if (stan === 'sprobuj') {
           aktywny.popraw(ocena);
@@ -151,7 +167,7 @@ export function ekranSesji({ katalog, lekcjaId = null, idz }) {
           if (jest) krok(); else koniec();
         } else {
           podmien(odpowiedz, opisBledow(ocena, true));
-          if (jest) { przyciski(guzik('Dalej', krok)); pokaz(sek); } else koniec();
+          if (jest) { czekaDalej = true; przyciski(guzik('Dalej', krok)); pokaz(sek); } else koniec();
         }
       }
     }
@@ -177,7 +193,9 @@ export function ekranSesji({ katalog, lekcjaId = null, idz }) {
       const zapis = dziennik.zapisz({ typ: 'cwiczenie', cw: zadanie.id, q, bledy });
       wyniki.push({ q, bledy });
       nr++;
-      zapamietaj({ klucz, dzien: dziennik.dzis(), plan, nr, wyniki });
+      odpowiedzi = [];
+      pobierzSzkic = () => null;
+      zapisz();
       kratki[nr - 1].setAttribute('class', 'zrobiona');
       const dalejGuzik = guzik(nr < plan.length ? 'Następne zadanie' : 'Zakończ', () => (nr < plan.length ? cwiczenie() : podsumowanie()));
       przyciski(dalejGuzik);
@@ -187,9 +205,16 @@ export function ekranSesji({ katalog, lekcjaId = null, idz }) {
       if (dziennik.bladZapisu()) panel.append(h('p', { class: 'komunikat uwaga' }, `Postęp nie został zapisany: ${dziennik.bladZapisu()}`));
     }
 
+    pobierzSzkic = () => (czekaDalej ? null : aktywny.odp());
     krok();
-    naGore();
-    if (matchMedia('(pointer: fine)').matches) aktywny.fokus?.();
+    for (const o of doOdtworzenia) {
+      if (czekaDalej) krok();
+      aktywny.ustaw(o);
+      wyslijTeraz(o);
+    }
+    if (szkic !== null && !czekaDalej) aktywny.ustaw(szkic);
+    if (doOdtworzenia.length) pokaz(kroki.lastElementChild); else naGore();
+    if (!dotyk() || aktywny.bezKlawiatury) aktywny.fokus?.();
   }
 
   // --- podsumowanie ---
@@ -222,11 +247,18 @@ export function ekranSesji({ katalog, lekcjaId = null, idz }) {
     naGore();
   }
 
+  // Przejście do innej aplikacji: zapisujemy także to, co jest wpisane, ale niewysłane.
+  const naBok = () => {
+    if (!el.isConnected) { document.removeEventListener('visibilitychange', naBok); return; }
+    if (document.visibilityState === 'hidden' && nr < plan.length && tresc.querySelector('.zadanie')) zapisz(pobierzSzkic());
+  };
+  document.addEventListener('visibilitychange', naBok);
+
   odswiezPostep();
   if (!plan.length) {
     podmien(tresc, h('article', { class: 'podsumowanie' }, mach('mysli', 'mach-duzy'), h('h1', null, 'Nie ma jeszcze czego powtarzać'), h('p', null, 'Zadania trafiają do powtórki po pierwszej lekcji.')));
     przyciski(guzik('Wróć do mapy', () => idz('#/')));
   } else if (lek && !stara) wstep(0);
-  else cwiczenie();
+  else cwiczenie(stara?.szkic ?? null);
   return el;
 }

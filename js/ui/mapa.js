@@ -11,6 +11,8 @@ import { seria } from '../rdzen/dni.js';
 import { ileZaleglych } from '../rdzen/sesja.js';
 import { xpZa } from '../rdzen/przebieg.js';
 import * as dziennik from '../dane/dziennik.js';
+import { przerwana } from '../dane/przerwana.js';
+import { instalacja } from './telefon.js';
 
 const TORY = {
   jednostajny: { y: [0, 74, 148, 222, 296], x: [0, 0, 0, 0, 0] },
@@ -54,7 +56,11 @@ export function ekranMapy({ katalog }) {
   const s = seria(stan.dni, dzis);
   const kin = katalog.dzialy.find((d) => d.status === 'otwarty');
   const nazwa = (id) => katalog.dzialy.find((d) => d.id === id).nazwa;
-  const powtorka = stan.karty.size > 0 && h('a', { class: ['guzik', polecana && zalegle < 8 && 'guzik-lekki'], href: '#/powtorka' }, zalegle ? `Powtórka: ${zalegle} ${liczebnik(zalegle, 'zadanie', 'zadania', 'zadań')}` : 'Powtórka na zapas');
+  const trwa = przerwana(katalog);
+  const zostalo = trwa && trwa.plan.length - trwa.nr;
+  const dokoncz = trwa && h('a', { class: 'guzik', href: trwa.klucz === 'powtorka' ? '#/powtorka' : `#/lekcja/${trwa.klucz}` },
+    `Dokończ ${trwa.klucz === 'powtorka' ? 'powtórkę' : `lekcję ${katalog.lekcja(trwa.klucz).nr}`} (${liczebnik(zostalo, 'zostało', 'zostały', 'zostało')} ${zostalo} ${liczebnik(zostalo, 'zadanie', 'zadania', 'zadań')})`);
+  const powtorka = stan.karty.size > 0 && trwa?.klucz !== 'powtorka' && h('a', { class: ['guzik', (trwa || (polecana && zalegle < 8)) && 'guzik-lekki'], href: '#/powtorka' }, zalegle ? `Powtórka: ${zalegle} ${liczebnik(zalegle, 'zadanie', 'zadania', 'zadań')}` : 'Powtórka na zapas');
   return h('main', { class: 'mapa' },
     h('section', { class: 'dzis' },
       h('h1', null, stan.xp ? 'Twój ruch w ostatnich 14 dniach' : 'Mach czeka na start'),
@@ -63,8 +69,10 @@ export function ekranMapy({ katalog }) {
         ? [h('strong', null, `${s} ${liczebnik(s, 'dzień', 'dni', 'dni')}`), ' serii, ', h('strong', null, `${stan.xp} XP`), '. Im więcej nauki danego dnia, tym dłuższy odstęp między śladami.']
         : 'Każdy dzień nauki zostawi ślad na osi, jak klatka na zdjęciu stroboskopowym. Lekcja trwa 5–10 minut.'),
       h('div', { class: 'przyciski' },
-        polecana && h('a', { class: ['guzik', zalegle >= 8 && 'guzik-lekki'], href: `#/lekcja/${polecana.id}` }, `Lekcja ${polecana.nr}: ${polecana.tytul}`),
+        dokoncz,
+        polecana && trwa?.klucz !== polecana.id && h('a', { class: ['guzik', (trwa || zalegle >= 8) && 'guzik-lekki'], href: `#/lekcja/${polecana.id}` }, `Lekcja ${polecana.nr}: ${polecana.tytul}`),
         powtorka)),
+    instalacja(),
     h('section', { class: 'dzial' },
       h('h2', null, kin.nazwa),
       h('p', { class: 'cicho' }, 'Kolejność jest zalecana, ale każdą lekcję można otworzyć od razu. Kratki pokazują opanowane zadania.'),

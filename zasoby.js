@@ -1,6 +1,6 @@
 // Plik tworzony przez narzedzia/zasoby.mjs. Nie edytuj ręcznie.
 self.ZASOBY = {
- "wersja": "5050977dfb4c",
+ "wersja": "6388cae6d4db",
  "pliki": [
   "css/app.css",
   "ikony/ikona-192.png",
@@ -11,6 +11,7 @@ self.ZASOBY = {
   "js/dane/baza.js",
   "js/dane/dziennik.js",
   "js/dane/katalog.js",
+  "js/dane/przerwana.js",
   "js/main.js",
   "js/rdzen/cwiczenie.js",
   "js/rdzen/dni.js",
@@ -51,6 +52,7 @@ self.ZASOBY = {
   "js/ui/sesja.js",
   "js/ui/slad.js",
   "js/ui/tekst.js",
+  "js/ui/telefon.js",
   "manifest.webmanifest",
   "tresc/dzialy.json",
   "tresc/kinematyka/kin-1-1.json",

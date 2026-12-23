@@ -8,6 +8,7 @@ export default function wybor(k) {
   return {
     el: l.el,
     odp: l.wybrana,
+    ustaw: l.ustaw,
     popraw: () => l.zaznacz(l.wybrana(), 'zla'),
     koniec: () => l.zostaw(k.opcje.findIndex((o) => o.ok)),
   };

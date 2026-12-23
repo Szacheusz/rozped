@@ -72,6 +72,11 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none }
 button, input { font: inherit; color: inherit }
 button { cursor: pointer }
 button:disabled { cursor: default }
+/* Szybkie stukanie w klawisze nie zaznacza napisów i nie powiększa strony. */
+button, .guzik, .opcja { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button, .guzik { user-select: none; -webkit-user-select: none }
+/* Pociągnięcie w dół w trakcie lekcji nie przeładowuje strony. */
+html.w-sesji { overscroll-behavior-y: contain }
 :focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px }
 main:focus { outline: none }
 .cicho { color: var(--tusz-2); font-size: 15.5px }
@@ -98,6 +103,11 @@ main:focus { outline: none }
 .klawisz:hover:not(:disabled) { border-color: var(--tusz-2) }
 .klawisz[aria-pressed="true"] { background: var(--tusz); border-color: var(--tusz); color: var(--na-tuszu) }
 .klawisz-dzialanie { background: var(--papier-2) }
+.klawiatura { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px }
+.klawiatura .klawisz { min-width: 0; padding: 4px 2px; font-size: 18px }
+.klawiatura .szeroki { grid-column: span 2 }
+.klawiatura-symbole { display: flex; gap: 6px }
+.klawiatura-symbole .klawisz { flex: 1; font-size: 19px }
 
 /* Mach */
 .mach-svg { display: block; width: 76px; flex: none }
@@ -160,6 +170,11 @@ main:focus { outline: none }
 .dzialy li > div { display: grid; align-content: start }
 .dzial-nazwa { font-weight: 500; line-height: 1.25 }
 .dzialy li .cicho { font-size: 14.5px; line-height: 1.3 }
+
+/* instalacja */
+.instalacja { max-width: 560px }
+.instalacja > * + * { margin-top: 10px }
+.mapa .instalacja { padding: 16px; border: 1.5px solid var(--linia); border-radius: var(--r); background: var(--papier) }
 
 /* sesja */
 .sesja { display: flex; flex-direction: column; min-height: 100dvh }
@@ -240,7 +255,7 @@ input.dobra, .dobra input[type=text] { border-color: var(--dobrze); background: 
 .liczba-krok, .wyrazenie, .dane, .rysuj, .wektory { display: grid; gap: 12px }
 .wiersz-danych { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px }
 .gotowe .minus { display: none }
-.podglad { min-height: 62px; display: flex; align-items: center; padding: 4px 14px; border-radius: var(--r); background: var(--papier-2); overflow-x: auto }
+.podglad { min-height: 70px; display: flex; align-items: center; padding: 4px 14px; border-radius: var(--r); background: var(--papier-2); overflow-x: auto }
 .podglad .wzor-blok { margin: 0 }
 .gotowy-wynik { font-size: 19px }
 .zaliczony .gotowy-wynik, .zaliczony > .wyrazenie > .wzor-blok { color: var(--dobrze) }
@@ -262,6 +277,7 @@ input.dobra, .dobra input[type=text] { border-color: var(--dobrze); background: 
 /* rysunki */
 .rysunek { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; font-family: Barlow, sans-serif; user-select: none; -webkit-user-select: none }
 .rysunek-dotyk, .rysunek-wektory { touch-action: none; cursor: grab }
+.rysunek-wektory.poziomo { touch-action: pan-y }
 .rysunek.gotowe { cursor: default; touch-action: auto }
 .siatka-mala { stroke: var(--kratka-1); stroke-width: 1 }
 .siatka-duza { stroke: var(--kratka-2); stroke-width: 1.2 }
@@ -348,6 +364,14 @@ table { border-collapse: collapse }
 .karta tr + tr > * { border-top: 1.5px solid var(--linia) }
 .nowa-wersja { position: fixed; z-index: 9; inset: auto 12px calc(80px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 460px; margin: 0 auto; padding: 10px 12px 10px 18px; border: 2px solid var(--tusz); border-radius: var(--r); background: var(--papier) }
 
+/* Otwarta klawiatura albo telefon poziomo: miejsce jest dla zadania. */
+@media (max-height: 460px) {
+  html { scroll-padding: 12px 0 76px }
+  .sesja-gora { position: static }
+  .sesja-tresc { padding-top: 14px }
+  .sesja-dol { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)) }
+  .sesja-dol .guzik { min-height: 44px; padding-block: 5px }
+}
 @media (min-width: 900px) {
   body { font-size: 18px }
   h1 { font-size: 36px }

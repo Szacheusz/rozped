@@ -37,6 +37,7 @@ export default function prosta(k) {
   return {
     el,
     odp: () => [...y],
+    ustaw: (o) => o.forEach((x, i) => ustaw(i, x)),
     popraw: () => {},
     koniec: (oc) => {
       // Dobra prosta ucznia zostaje; po dwóch próbach pojawia się wyliczona.

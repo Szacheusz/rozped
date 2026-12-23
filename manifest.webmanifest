@@ -15,5 +15,14 @@
     { "src": "ikony/ikona-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "ikony/ikona-maska-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "ikony/ikona.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Powtórka", "url": "./#/powtorka" },
+    { "name": "Postępy", "url": "./#/postepy" }
+  ],
+  "screenshots": [
+    { "src": "ekrany/mapa.png", "sizes": "780x1600", "type": "image/png", "form_factor": "narrow", "label": "Mapa lekcji" },
+    { "src": "ekrany/zadanie.png", "sizes": "780x1600", "type": "image/png", "form_factor": "narrow", "label": "Zadanie z wykresem" },
+    { "src": "ekrany/wzor.png", "sizes": "780x1600", "type": "image/png", "form_factor": "narrow", "label": "Przekształcanie wzoru" }
   ]
 }

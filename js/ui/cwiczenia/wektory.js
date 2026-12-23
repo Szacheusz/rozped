@@ -34,10 +34,12 @@ export default function wektory(k) {
     ustaw(aktywny, Math.abs(d) < 22 ? 'zero' : pion ? (d < 0 ? 'gora' : 'dol') : d < 0 ? 'lewo' : 'prawo');
   });
   r.odswiez(ust);
+  if (!pion) r.svg.classList.add('poziomo'); // w pionie palec przewija wtedy stronę
   const el = h('div', { class: 'wektory' }, r.svg, wiersze);
   return {
     el,
     odp: () => ({ ...ust }),
+    ustaw: (o) => { for (const [s, d] of Object.entries(o)) ustaw(s, d); },
     popraw: (oc) => wiersze.forEach((w, i) => w.classList.toggle('zla', !oc.pola[i])),
     koniec: () => { k.wektory.forEach((w) => ustaw(w.s, w.dobry)); wiersze.forEach((w) => w.classList.add('dobra')); r.svg.classList.add('gotowe'); zablokuj(el); },
   };
