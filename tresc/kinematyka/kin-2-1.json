@@ -1,0 +1,66 @@
+{
+  "id": "kin-2-1", "temat": "kin-2", "nr": "2.1", "tytul": "Przyspieszenie: znak i kierunek",
+  "wymagania": ["II.3"], "najpierw": ["kin-1-2"],
+  "wprowadzenie": [
+    { "tytul": "Zmiana prędkości w czasie", "tekst": "$$a = \\frac{\\Delta v}{\\Delta t} = \\frac{v - v_0}{t}$$\nPrzyspieszenie 2 m/s² oznacza: w każdej sekundzie prędkość zmienia się o 2 m/s." },
+    { "tytul": "Co mówi znak", "tekst": "$a$ i $v$ w tę samą stronę: ciało **przyspiesza**.\n$a$ i $v$ w przeciwne strony: ciało **hamuje**.\nSam znak minus przy $a$ nie wystarczy, żeby stwierdzić hamowanie. Trzeba go porównać ze znakiem prędkości." }
+  ],
+  "cwiczenia": [
+    { "id": "kin-2-1-p1", "typ": "pojeciowe", "tresc": "Oś jest skierowana w prawo. Przyspieszenie ciała jest **ujemne**. Co wiadomo na pewno?",
+      "kroki": [{ "rodzaj": "wybor", "opcje": [
+        { "t": "Przyspieszenie jest skierowane w lewo.", "ok": true },
+        { "t": "Ciało hamuje.", "wsk": "A jeśli ciało jedzie w lewo? Wtedy przyspieszenie w lewo je rozpędza." },
+        { "t": "Ciało porusza się w lewo.", "wsk": "O kierunku ruchu mówi znak prędkości, a nie przyspieszenia." }] }],
+      "rozwiazanie": ["Znak $a$ mówi tylko o kierunku przyspieszenia. Ciało jadące w prawo wtedy hamuje, a jadące w lewo przyspiesza."] },
+    { "id": "kin-2-1-p2", "typ": "pojeciowe", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Samolot leci po prostej z bardzo dużą, stałą prędkością. Jakie jest jego przyspieszenie?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Równe zero.", "ok": true }, { "t": "Bardzo duże, bo leci bardzo szybko.", "wsk": "Przyspieszenie mówi o zmianie prędkości, a nie o jej wartości." }, { "t": "Małe, bo prawie osiągnął prędkość największą.", "wsk": "O ile zmienia się jego prędkość w ciągu sekundy?" }] }],
+          "rozwiazanie": ["Prędkość się nie zmienia, więc $\\Delta v = 0$ i $a = 0$. Duża prędkość nie oznacza dużego przyspieszenia."] },
+        { "tresc": "Czy ciało, którego prędkość w pewnej chwili wynosi zero, może mieć w tej chwili przyspieszenie różne od zera?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Tak, np. w chwili zawracania.", "ok": true }, { "t": "Nie, bo ciało stoi.", "wsk": "Gdyby a było zerem, prędkość zostałaby zerem. Czy tak jest przy zawracaniu?" }, { "t": "Nie, bo $a = v/t$, a $v = 0$.", "blad": "wzor", "wsk": "Przyspieszenie to zmiana prędkości przez czas, a nie sama prędkość przez czas." }] }],
+          "rozwiazanie": ["Przy zawracaniu prędkość przechodzi przez zero, ale wciąż się zmienia, więc $a \\ne 0$."] }
+      ] },
+    { "id": "kin-2-1-v1", "typ": "wektory", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Auto jedzie w prawo i hamuje przed światłami. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "auto", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "prawo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "lewo" }], "bledy": [{ "s": "v", "wsk": "Prędkość pokazuje, w którą stronę auto jedzie." }, { "s": "a", "gdy": "zero", "wsk": "Prędkość się zmienia, więc przyspieszenie nie jest zerem." }, { "s": "a", "blad": "znak", "wsk": "Prędkość maleje. W którą stronę skierowana jest jej zmiana?" }] }] },
+        { "tresc": "Auto jedzie w lewo i hamuje przed światłami. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "auto", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "lewo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "prawo" }], "bledy": [{ "s": "v", "wsk": "Prędkość pokazuje, w którą stronę auto jedzie." }, { "s": "a", "gdy": "zero", "wsk": "Prędkość się zmienia, więc przyspieszenie nie jest zerem." }, { "s": "a", "blad": "znak", "wsk": "Prędkość maleje. W którą stronę skierowana jest jej zmiana?" }] }] },
+        { "tresc": "Auto jedzie w lewo i przyspiesza na pustej drodze. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "auto", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "lewo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "lewo" }], "bledy": [{ "s": "v", "wsk": "Prędkość pokazuje, w którą stronę auto jedzie." }, { "s": "a", "gdy": "zero", "wsk": "Prędkość się zmienia, więc przyspieszenie nie jest zerem." }, { "s": "a", "blad": "znak", "wsk": "Prędkość rośnie. Jej zmiana ma ten sam kierunek co ona." }] }] },
+        { "tresc": "Auto jedzie w prawo ze stałą prędkością. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "auto", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "prawo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "zero" }], "bledy": [{ "s": "v", "wsk": "Prędkość pokazuje, w którą stronę auto jedzie." }, { "s": "a", "wsk": "O ile zmienia się prędkość w ciągu sekundy?" }] }] }
+      ],
+      "rozwiazanie": ["Prędkość ma kierunek ruchu.", "Przyspieszenie ma kierunek zmiany prędkości: zgodny z $v$, gdy ciało się rozpędza, przeciwny, gdy hamuje, i zero, gdy prędkość jest stała."] },
+    { "id": "kin-2-1-v2", "typ": "wektory", "tresc": "Zdjęcie stroboskopowe pokazuje wózek w równych odstępach czasu. Numery rosną z czasem. Wskaż kierunki prędkości i przyspieszenia.",
+      "warianty": [
+        { "rysunek": { "typ": "strobo", "ruch": { "x0": 0, "v0": 1, "odcinki": [{ "t": 5, "a": 1 }] } },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "wozek", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "prawo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "prawo" }], "bledy": [{ "s": "v", "wsk": "Prześledź numery po kolei." }, { "s": "a", "blad": "znak", "wsk": "Porównaj kolejne odstępy. Rosną czy maleją?" }] }] },
+        { "rysunek": { "typ": "strobo", "ruch": { "x0": 0, "v0": 6, "odcinki": [{ "t": 5, "a": -1 }] } },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "wozek", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "prawo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "lewo" }], "bledy": [{ "s": "v", "wsk": "Prześledź numery po kolei." }, { "s": "a", "blad": "znak", "wsk": "Porównaj kolejne odstępy. Rosną czy maleją?" }] }] },
+        { "rysunek": { "typ": "strobo", "ruch": { "x0": 18, "v0": -1, "odcinki": [{ "t": 5, "a": -1 }] } },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "wozek", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "lewo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "lewo" }], "bledy": [{ "s": "v", "wsk": "Prześledź numery po kolei." }, { "s": "a", "blad": "znak", "wsk": "Odstępy rosną. Jaki kierunek ma wtedy przyspieszenie względem prędkości?" }] }] },
+        { "rysunek": { "typ": "strobo", "ruch": { "x0": 18, "v0": -6, "odcinki": [{ "t": 5, "a": 1 }] } },
+          "kroki": [{ "rodzaj": "wektory", "cialo": "wozek", "kierunki": ["lewo", "zero", "prawo"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "lewo" }, { "s": "a", "opis": "przyspieszenie", "dobry": "prawo" }], "bledy": [{ "s": "v", "wsk": "Prześledź numery po kolei." }, { "s": "a", "blad": "znak", "wsk": "Odstępy maleją. Jaki kierunek ma wtedy przyspieszenie względem prędkości?" }] }] }
+      ], "kroki": [],
+      "rozwiazanie": ["Kolejne numery pokazują kierunek prędkości.", "Rosnące odstępy oznaczają rozpędzanie, więc $a$ jest zgodne z $v$. Malejące odstępy oznaczają hamowanie, więc $a$ jest przeciwne do $v$."] },
+    { "id": "kin-2-1-o1", "typ": "obliczenia",
+      "losuj": { "v0k": { "z": [18, 36, 54], "j": "km/h" }, "vk": { "z": [72, 90, 108], "j": "km/h" }, "t": { "z": [4, 5, 6, 8, 10], "j": "s" } },
+      "oblicz": { "v0": { "=": "v0k/3.6", "j": "m/s" }, "v": { "=": "vk/3.6", "j": "m/s" }, "a": { "=": "(v-v0)/t", "j": "m/s^2" } }, "granice": { "a": [0.8, 5] }, "realizm": { "v": "auto.v", "a": "auto.a" },
+      "tresc": "Auto na wjeździe na autostradę zwiększa prędkość z {{v0k}} do {{vk}} w {{t}}. Oblicz jego przyspieszenie.",
+      "kroki": [
+        { "rodzaj": "dane", "pytanie": "Zapisz dane w SI.", "pola": [{ "s": "v0", "opis": "prędkość początkowa" }, { "s": "v", "opis": "prędkość końcowa" }, { "s": "t", "opis": "czas" }] },
+        { "rodzaj": "wybor", "pytanie": "Który wzór pasuje?", "opcje": [{ "t": "$a = \\frac{v-v_0}{t}$", "ok": true }, { "t": "$a = \\frac{v}{t}$", "blad": "wzor", "wsk": "Auto nie rusza z postoju. Liczy się zmiana prędkości." }, { "t": "$a = \\frac{v_0-v}{t}$", "blad": "znak", "wsk": "Zmiana to wartość końcowa minus początkowa." }] },
+        { "rodzaj": "liczba", "szukane": "a", "kontrola": true, "bledy": [{ "w": "(vk-v0k)/t", "blad": "jednostka", "wsk": "Prędkości są podstawione w km/h." }, { "w": "v/t", "blad": "wzor", "wsk": "Podziel zmianę prędkości, a nie prędkość końcową." }] }],
+      "rozwiazanie": ["$v_0 = {{v0}}$, $v = {{v}}$", "$a = \\frac{v-v_0}{t} = \\frac{ {{v:n}}-{{v0:n}} }{ {{t:n}} }\\,\\mathrm{m/s^2} {{a:r}}$"] },
+    { "id": "kin-2-1-b1", "typ": "blad",
+      "losuj": { "v0": { "z": [8, 9, 10], "j": "m/s" }, "v": { "z": [2, 3, 4], "j": "m/s" }, "t": { "z": [2, 4, 5], "j": "s" } },
+      "oblicz": { "dz": { "=": "v0-v", "j": "m/s" }, "az": { "=": "dz/t", "j": "m/s^2" }, "dv": { "=": "v-v0", "j": "m/s" }, "a": { "=": "dv/t", "j": "m/s^2" } }, "wynik": "a", "realizm": { "v0": "rower.v", "a": "auto.hamowanie" },
+      "tresc": "Rower zwalnia od {{v0}} do {{v}} w {{t}}. Oś jest zgodna z kierunkiem jazdy. Ktoś liczy przyspieszenie. Wskaż pierwszą błędną linię.",
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["$\\Delta v = {{v0:n}} - {{v:n}} = {{dz}}$", "$a = \\frac{\\Delta v}{t} = \\frac{ {{dz:n}} }{ {{t:n}} }\\,\\mathrm{m/s^2} {{az:r}}$", "Rower hamuje, a $a > 0$, więc oś jest skierowana do tyłu."], "bledna": 0, "domyslny": "znak" },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "$\\Delta v = {{v:n}} - {{v0:n}} = {{dv}}$", "ok": true }, { "t": "$\\Delta v = {{v:n}} + {{v0:n}}$", "blad": "znak", "wsk": "Zmiana to różnica, a nie suma." }, { "t": "$\\Delta v = {{v}}$", "blad": "odczyt", "wsk": "To prędkość końcowa, a nie jej zmiana." }] }],
+      "rozwiazanie": ["Zmiana to wartość końcowa minus początkowa: $\\Delta v = {{dv}}$.", "$a = \\frac{ {{dv:n}} }{ {{t:n}} }\\,\\mathrm{m/s^2} {{a:r}}$. Minus oznacza przyspieszenie przeciwne do ruchu, czyli hamowanie."] }
+  ]
+}

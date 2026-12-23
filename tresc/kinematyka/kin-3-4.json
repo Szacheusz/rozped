@@ -1,0 +1,76 @@
+{
+  "id": "kin-3-4", "temat": "kin-3", "nr": "3.4", "tytul": "Zamiana wykresów",
+  "wymagania": ["II.5"], "najpierw": ["kin-2-3", "kin-3-3"],
+  "wprowadzenie": [
+    { "tytul": "Trzy wykresy jednego ruchu", "tekst": "Od $x(t)$ przez $v(t)$ do $a(t)$ przechodzisz przez **nachylenie**.\nW drugą stronę, od $a(t)$ do $v(t)$ i $x(t)$, przez **pole**. Pole daje zmianę, więc dodajesz jeszcze wartość początkową." },
+    { "tytul": "Kształty, które warto znać", "tekst": "$a = 0$: $v(t)$ jest poziome, a $x(t)$ jest prostą.\n$a$ stałe i różne od zera: $v(t)$ jest prostą ukośną, a $x(t)$ parabolą.\nKształt wykresu zmienia się przy każdym przejściu. Przerysowanie tego samego kształtu to najczęstszy błąd." }
+  ],
+  "cwiczenia": [
+    { "id": "kin-3-4-p1", "typ": "pojeciowe", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Wykres $x(t)$ jest parabolą o ramionach w górę, a ciało rusza z postoju. Jaki jest wykres $v(t)$?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Prosta ukośna przez początek układu.", "ok": true }, { "t": "Taka sama parabola.", "wsk": "Prędkość to nachylenie x(t). Jak zmienia się ono w czasie?" }, { "t": "Prosta pozioma.", "wsk": "Pozioma prosta oznacza stałą prędkość, a wtedy x(t) byłoby prostą." }] }],
+          "rozwiazanie": ["Parabola $x = \\frac{1}{2} a t^2$ to ruch jednostajnie przyspieszony, więc $v = a t$: prosta przez początek układu."] },
+        { "tresc": "Wykres $x(t)$ jest prostą ukośną. Jaki jest wykres $v(t)$?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Prosta pozioma.", "ok": true }, { "t": "Taka sama prosta ukośna.", "wsk": "Prędkość to nachylenie x(t). Czy zmienia się ono w czasie?" }, { "t": "Parabola.", "wsk": "Nachylenie prostej jest wszędzie jednakowe." }] }],
+          "rozwiazanie": ["Prosta ma stałe nachylenie, więc prędkość jest stała, a jej wykres poziomy."] }
+      ] },
+    { "id": "kin-3-4-g1", "typ": "wykres", "tresc": "Wykres pokazuje prędkość wózka, który startuje z $x = 0$.",
+      "warianty": [
+        { "rysunek": { "typ": "wykres", "os": "v", "bezLiczb": true, "ruch": { "v0": 0, "odcinki": [{ "t": 3, "a": 2 }, { "t": 3, "a": 0 }] } },
+          "kroki": [{ "rodzaj": "wybor", "pytanie": "Który wykres $x(t)$ opisuje ten sam ruch?", "kryterium": "ten_sam_ruch", "opcje": [
+            { "wykres": { "os": "x", "ruch": { "v0": 0, "odcinki": [{ "t": 3, "a": 2 }, { "t": 3, "a": 0 }] } }, "ok": true },
+            { "wykres": { "os": "x", "ruch": { "odcinki": [{ "t": 3, "v": 3 }, { "t": 3, "v": 0 }] } }, "wsk": "To przerysowany kształt v(t). Poziomy odcinek x(t) oznaczałby postój." },
+            { "wykres": { "os": "x", "ruch": { "v0": 0, "odcinki": [{ "t": 3, "a": 2 }, { "t": 3, "v": 0, "a": 0 }] } }, "wsk": "Pierwsza część się zgadza. W drugiej wózek jedzie, więc x nadal rośnie." }] }],
+          "rozwiazanie": ["Najpierw prędkość rośnie, więc $x(t)$ jest parabolą. Potem prędkość jest stała, więc $x(t)$ jest prostą, bez załamania w miejscu połączenia."] },
+        { "rysunek": { "typ": "wykres", "os": "v", "bezLiczb": true, "ruch": { "v0": 6, "odcinki": [{ "t": 3, "a": 0 }, { "t": 3, "a": -2 }] } },
+          "kroki": [{ "rodzaj": "wybor", "pytanie": "Który wykres $x(t)$ opisuje ten sam ruch?", "kryterium": "ten_sam_ruch", "opcje": [
+            { "wykres": { "os": "x", "ruch": { "v0": 6, "odcinki": [{ "t": 3, "a": 0 }, { "t": 3, "a": -2 }] } }, "ok": true },
+            { "wykres": { "os": "x", "ruch": { "x0": 6, "odcinki": [{ "t": 3, "v": 0 }, { "t": 3, "v": -2 }] } }, "wsk": "To przerysowany kształt v(t). Opadanie x(t) oznaczałoby powrót." },
+            { "wykres": { "os": "x", "ruch": { "odcinki": [{ "t": 3, "v": 6 }, { "t": 3, "v": -3 }] } }, "wsk": "Prędkość maleje do zera, ale nie staje się ujemna. Wózek nie zawraca." }] }],
+          "rozwiazanie": ["Najpierw stała prędkość, czyli prosta. Potem prędkość maleje do zera, więc $x(t)$ rośnie coraz wolniej i się wypłaszcza."] },
+        { "rysunek": { "typ": "wykres", "os": "v", "bezLiczb": true, "ruch": { "v0": 2, "odcinki": [{ "t": 3, "a": 0 }, { "t": 3, "a": 2 }] } },
+          "kroki": [{ "rodzaj": "wybor", "pytanie": "Który wykres $x(t)$ opisuje ten sam ruch?", "kryterium": "ten_sam_ruch", "opcje": [
+            { "wykres": { "os": "x", "ruch": { "v0": 2, "odcinki": [{ "t": 3, "a": 0 }, { "t": 3, "a": 2 }] } }, "ok": true },
+            { "wykres": { "os": "x", "ruch": { "x0": 2, "odcinki": [{ "t": 3, "v": 0 }, { "t": 3, "v": 2 }] } }, "wsk": "To przerysowany kształt v(t). Poziomy odcinek x(t) oznaczałby postój." },
+            { "wykres": { "os": "x", "ruch": { "odcinki": [{ "t": 3, "v": 2 }, { "t": 3, "v": 5 }] } }, "wsk": "Prędkość rośnie stopniowo, więc x(t) się zakrzywia. Załamanie oznaczałoby nagły skok prędkości." }] }],
+          "rozwiazanie": ["Najpierw stała prędkość, czyli prosta. Potem prędkość rośnie, więc $x(t)$ jest coraz bardziej stromy, bez załamania w miejscu połączenia."] },
+        { "rysunek": { "typ": "wykres", "os": "v", "bezLiczb": true, "ruch": { "v0": 6, "odcinki": [{ "t": 6, "a": -2 }] } },
+          "kroki": [{ "rodzaj": "wybor", "pytanie": "Który wykres $x(t)$ opisuje ten sam ruch?", "kryterium": "ten_sam_ruch", "opcje": [
+            { "wykres": { "os": "x", "ruch": { "v0": 6, "odcinki": [{ "t": 6, "a": -2 }] } }, "ok": true },
+            { "wykres": { "os": "x", "ruch": { "x0": 6, "odcinki": [{ "t": 6, "v": -2 }] } }, "wsk": "To przerysowany kształt v(t). Taki wózek od początku jechałby wstecz." },
+            { "wykres": { "os": "x", "ruch": { "v0": 6, "odcinki": [{ "t": 3, "a": -2 }, { "t": 3, "v": 0, "a": 0 }] } }, "wsk": "Prędkość nie zatrzymuje się na zerze. Potem jest ujemna, więc wózek wraca." }] }],
+          "rozwiazanie": ["Dopóki $v > 0$, $x$ rośnie, coraz wolniej. Gdy $v = 0$, wózek zawraca, a potem $v < 0$ i $x$ maleje. Wychodzi parabola z ramionami w dół."] }
+      ], "kroki": [] },
+    { "id": "kin-3-4-g2", "typ": "wykres",
+      "losuj": { "x0": { "z": [0, 10, 20] }, "v1": { "z": [5, 10, 15] }, "v3": { "z": [5, 10, 15] } }, "warunki": ["x0 + 2*v1 >= 2*v3"],
+      "tresc": "Wykres pokazuje położenie rowerka na prostej.",
+      "rysunek": { "typ": "wykres", "os": "x", "ruch": { "x0": "x0", "odcinki": [{ "t": 2, "v": "v1" }, { "t": 2, "v": 0 }, { "t": 2, "v": "-v3" }] } },
+      "kroki": [{ "rodzaj": "rysuj", "pytanie": "Narysuj wykres $v(t)$. Ustaw prędkość na każdym odcinku.", "os": "v", "min": -20, "max": 20, "krok": 5, "ruch": { "odcinki": [{ "t": 2, "v": "v1" }, { "t": 2, "v": 0 }, { "t": 2, "v": "-v3" }] }, "wsk": "Dla każdego odcinka policz nachylenie: zmiana położenia przez 2 s." }],
+      "rozwiazanie": ["Prędkość to nachylenie $x(t)$ na każdym odcinku.", "Gdy $x$ rośnie, $v > 0$. Gdy wykres jest poziomy, $v = 0$. Gdy $x$ maleje, $v < 0$ i jest stała."] },
+    { "id": "kin-3-4-g3", "typ": "wykres",
+      "losuj": { "a1": { "z": [1, 2, 3] }, "a3": { "z": [1, 2] } }, "oblicz": { "v0": { "=": "4" } }, "warunki": ["v0 + 2*a1 - 3*a3 >= 0"],
+      "tresc": "Wykres pokazuje prędkość roweru.",
+      "rysunek": { "typ": "wykres", "os": "v", "ruch": { "v0": "v0", "odcinki": [{ "t": 2, "a": "a1" }, { "t": 2, "a": 0 }, { "t": 3, "a": "-a3" }] } },
+      "kroki": [{ "rodzaj": "rysuj", "pytanie": "Narysuj wykres $a(t)$. Ustaw przyspieszenie na każdym odcinku.", "os": "a", "min": -4, "max": 4, "krok": 1, "ruch": { "odcinki": [{ "t": 2, "a": "a1" }, { "t": 2, "a": 0 }, { "t": 3, "a": "-a3" }] }, "wsk": "Dla każdego odcinka policz: zmiana prędkości przez czas trwania odcinka." }],
+      "rozwiazanie": ["Przyspieszenie to nachylenie $v(t)$ na każdym odcinku.", "Tam, gdzie prędkość jest stała, $a = 0$. Tam, gdzie maleje, $a < 0$."] },
+    { "id": "kin-3-4-o1", "typ": "obliczenia",
+      "losuj": { "v0": { "z": [2, 4, 5], "j": "m/s" }, "a1": { "z": [2, 3], "j": "m/s^2" }, "a2": { "z": [1, 2], "j": "m/s^2" }, "t1": { "z": [3, 4], "j": "s" }, "t2": { "z": [2, 3], "j": "s" } },
+      "oblicz": { "w": { "=": "v0+a1*t1", "j": "m/s" }, "v": { "=": "w-a2*t2", "j": "m/s" } }, "realizm": { "w": "auto.v", "a1": "auto.a" },
+      "tresc": "Gokart jedzie z prędkością początkową {{v0}}. Wykres pokazuje jego przyspieszenie.",
+      "rysunek": { "typ": "wykres", "os": "a", "ruch": { "v0": "v0", "odcinki": [{ "t": "t1", "a": "a1" }, { "t": "t2", "a": "-a2" }] } },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "w", "symbol": "v_1", "pytanie": "Jaką prędkość ma gokart w chwili {{t1}}?", "bledy": [{ "w": "a1*t1", "blad": "wzor", "wsk": "To zmiana prędkości. Dodaj prędkość początkową." }, { "w": "v0+a1", "blad": "odczyt", "wsk": "Przyspieszenie działa przez cały odcinek. Policz pole." }] },
+        { "rodzaj": "liczba", "szukane": "v", "symbol": "v_2", "pytanie": "A na końcu ruchu?", "bledy": [{ "w": "w+a2*t2", "blad": "znak", "wsk": "Na drugim odcinku przyspieszenie jest ujemne." }, { "w": "v0-a2*t2", "blad": "odczyt", "wsk": "Drugi etap zaczyna się od prędkości z końca pierwszego." }] }],
+      "rozwiazanie": ["Pole pod $a(t)$ to zmiana prędkości.", "$v_1 = {{v0:n}} + {{a1:n}}\\cdot {{t1:n}} = {{w}}$", "$v_2 = {{w:n}} - {{a2:n}}\\cdot {{t2:n}} = {{v}}$"] },
+    { "id": "kin-3-4-b1", "typ": "blad",
+      "losuj": { "x0": { "z": [0, 10, 20], "j": "m" }, "v1": { "z": [10, 15], "j": "m/s" }, "v3m": { "z": [5, 10], "j": "m/s" } },
+      "oblicz": { "v3": { "=": "-v3m", "j": "m/s" } }, "wynik": "v3", "realizm": { "v1": "auto.v" },
+      "tresc": "Ktoś opisuje ruch na podstawie wykresu $x(t)$. Wskaż pierwszą błędną linię.",
+      "rysunek": { "typ": "wykres", "os": "x", "numery": true, "ruch": { "x0": "x0", "odcinki": [{ "t": 2, "v": "v1" }, { "t": 2, "v": 0 }, { "t": 2, "v": "v3" }] } },
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["Odcinek I: $v = {{v1}}$", "Odcinek II: wykres poziomy, więc $v = 0$", "Odcinek III: wykres opada, więc ciało hamuje i jego prędkość maleje do zera"], "bledna": 2 },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "Odcinek III: ciało wraca ze stałą prędkością ${{v3}}$", "ok": true }, { "t": "Odcinek III: ciało zjeżdża z góry i przyspiesza", "wsk": "Wykres nie jest rysunkiem trasy. Nachylenie jest stałe." }, { "t": "Odcinek III: ciało jedzie ze stałą prędkością ${{v3m}}$", "blad": "znak", "wsk": "Położenie maleje. Jaki znak ma wtedy prędkość?" }] }],
+      "rozwiazanie": ["Prosta opadająca ma stałe, ujemne nachylenie: $v = {{v3}}$.", "Hamowanie na wykresie $x(t)$ wygląda inaczej: to krzywa, która się wypłaszcza."] }
+  ]
+}

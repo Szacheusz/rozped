@@ -1,0 +1,87 @@
+{
+  "id": "kin-3-5", "temat": "kin-3", "nr": "3.5", "tytul": "Dane z pomiarów",
+  "wymagania": ["I.8", "I.9", "I.13", "I.14", "II.6"], "najpierw": ["kin-3-3"],
+  "wprowadzenie": [
+    { "tytul": "Prosta najlepszego dopasowania", "tekst": "Każdy punkt pomiarowy ma odcinek niepewności. Rysujesz **jedną prostą**, która przechodzi przez te odcinki, a nie łamaną od punktu do punktu.\nProsta nie musi trafiać w środki punktów." },
+    { "tytul": "Odczyt i zapis", "tekst": "Nachylenie liczysz z dwóch odległych punktów **prostej**, a nie z punktów pomiarowych.\nWynik zapisujesz z niepewnością, z tą samą liczbą miejsc po przecinku: $a = (2{,}44 \\pm 0{,}08)\\,\\mathrm{m/s^2}$." }
+  ],
+  "cwiczenia": [
+    { "id": "kin-3-5-g1", "typ": "wykres", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Który wykres przedstawia proporcjonalność prostą?",
+          "kroki": [{ "rodzaj": "wybor", "kryterium": "proporcjonalnosc", "opcje": [
+            { "wykres": { "os": "x", "ruch": { "v0": 5, "odcinki": [{ "t": 5 }] } }, "ok": true },
+            { "wykres": { "os": "x", "ruch": { "x0": 10, "v0": 4, "odcinki": [{ "t": 5 }] } }, "wsk": "To zależność liniowa, ale dla t = 0 wartość nie jest zerem." },
+            { "wykres": { "os": "x", "ruch": { "v0": 0, "odcinki": [{ "t": 5, "a": 2 }] } }, "wsk": "Dwa razy większy czas daje tu cztery razy większą wartość." }] }],
+          "rozwiazanie": ["Proporcjonalność prosta to prosta przechodząca przez początek układu: dwa razy większe $t$ daje dwa razy większe $x$."] },
+        { "tresc": "Który wykres przedstawia zależność liniową, która **nie jest** proporcjonalnością prostą?",
+          "kroki": [{ "rodzaj": "wybor", "kryterium": "liniowa", "opcje": [
+            { "wykres": { "os": "x", "ruch": { "x0": 10, "v0": 4, "odcinki": [{ "t": 5 }] } }, "ok": true },
+            { "wykres": { "os": "x", "ruch": { "v0": 5, "odcinki": [{ "t": 5 }] } }, "wsk": "Ta prosta przechodzi przez początek układu, więc jest proporcjonalnością." },
+            { "wykres": { "os": "x", "ruch": { "v0": 0, "odcinki": [{ "t": 5, "a": 2 }] } }, "wsk": "To krzywa, więc zależność nie jest liniowa." }] }],
+          "rozwiazanie": ["Zależność liniowa ma wykres w postaci prostej. Gdy prosta nie przechodzi przez początek układu, nie ma proporcjonalności."] },
+        { "tresc": "Który wykres przedstawia proporcjonalność prostą?",
+          "kroki": [{ "rodzaj": "wybor", "kryterium": "proporcjonalnosc", "opcje": [
+            { "wykres": { "os": "x", "ruch": { "v0": 3, "odcinki": [{ "t": 5 }] } }, "ok": true },
+            { "wykres": { "os": "x", "ruch": { "x0": 20, "v0": -3, "odcinki": [{ "t": 5 }] } }, "wsk": "To zależność liniowa, ale malejąca i dla t = 0 wartość nie jest zerem." },
+            { "wykres": { "os": "x", "ruch": { "v0": 10, "odcinki": [{ "t": 5, "a": -2 }] } }, "wsk": "Zaczyna się w zerze, ale to krzywa: dwa razy większy czas nie daje dwa razy większej wartości." }] }],
+          "rozwiazanie": ["Proporcjonalność prosta wymaga dwóch rzeczy naraz: prostej i początku układu. Wtedy $x/t$ jest stałe."] },
+        { "tresc": "Który wykres przedstawia zależność liniową, która **nie jest** proporcjonalnością prostą?",
+          "kroki": [{ "rodzaj": "wybor", "kryterium": "liniowa", "opcje": [
+            { "wykres": { "os": "x", "ruch": { "x0": 20, "v0": -3, "odcinki": [{ "t": 5 }] } }, "ok": true },
+            { "wykres": { "os": "x", "ruch": { "v0": 4, "odcinki": [{ "t": 5 }] } }, "wsk": "Ta prosta przechodzi przez początek układu, więc jest proporcjonalnością." },
+            { "wykres": { "os": "x", "ruch": { "v0": 10, "odcinki": [{ "t": 5, "a": -2 }] } }, "wsk": "To krzywa, więc zależność nie jest liniowa." }] }],
+          "rozwiazanie": ["Prosta malejąca też jest wykresem zależności liniowej. Nie przechodzi przez początek układu, więc $x$ nie jest proporcjonalne do $t$."] }
+      ] },
+    { "id": "kin-3-5-g2", "typ": "wykres",
+      "losuj": { "v0": { "z": [2, 3, 4], "j": "m/s" }, "a": { "z": [1, 2, 3], "j": "m/s^2" }, "T": { "z": [4, 5], "j": "s" } },
+      "oblicz": { "v": { "=": "v0+a*T", "j": "m/s" } }, "realizm": { "v": "auto.v" },
+      "tresc": "Do pomiarów prędkości wózka dopasowano prostą.",
+      "rysunek": { "typ": "wykres", "os": "v", "ruch": { "v0": "v0", "odcinki": [{ "t": "T", "a": "a" }] } },
+      "kroki": [
+        { "rodzaj": "wybor", "pytanie": "Co oznacza punkt, w którym prosta przecina oś pionową?", "opcje": [{ "t": "Prędkość początkową.", "ok": true }, { "t": "Położenie początkowe.", "blad": "odczyt", "wsk": "Sprawdź, jaka wielkość jest na osi pionowej." }, { "t": "Przyspieszenie.", "wsk": "Przyspieszenie to nachylenie prostej." }] },
+        { "rodzaj": "liczba", "szukane": "a", "pytanie": "Oblicz nachylenie prostej, czyli przyspieszenie wózka.", "domyslny": "odczyt", "bledy": [{ "w": "v/T", "blad": "wzor", "wsk": "Prosta nie zaczyna się w zerze. Podziel zmianę prędkości przez czas." }] }],
+      "rozwiazanie": ["Dla $t = 0$ prosta pokazuje $v_0 = {{v0}}$.", "$a = \\frac{ {{v:n}}-{{v0:n}} }{ {{T:n}} }\\,\\mathrm{m/s^2} = {{a}}$"] },
+    { "id": "kin-3-5-x1", "typ": "przeksztalcenie", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Z dwóch punktów prostej $v(t)$: $(t_1, v_1)$ i $(t_2, v_2)$ zapisz wzór na przyspieszenie.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "a", "symbole": ["v1", "v2", "t1", "t2"], "wzor": "(v2-v1)/(t2-t1)", "z": "v2 = v1 + a*(t2-t1)", "bledy": [{ "w": "(t2-t1)/(v2-v1)", "blad": "wzor", "wsk": "Zmiana prędkości jest w liczniku." }, { "w": "(v1-v2)/(t2-t1)", "blad": "znak", "wsk": "W liczniku i mianowniku zachowaj tę samą kolejność punktów." }, { "w": "v2/t2", "blad": "wzor", "wsk": "To działa tylko dla prostej przez początek układu." }] }],
+          "rozwiazanie": ["$a = \\frac{\\Delta v}{\\Delta t} = \\frac{v_2-v_1}{t_2-t_1}$"] },
+        { "tresc": "Na wykresie $s(t^2)$ ruchu z postoju punkty leżą na prostej $s = k\\cdot t^2$. Porównaj ją ze wzorem $s = \\frac{1}{2} a t^2$ i zapisz przyspieszenie za pomocą nachylenia $k$.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "a", "symbole": ["k"], "wzor": "2*k", "z": "k = a/2", "bledy": [{ "w": "k/2", "blad": "wzor", "wsk": "Nachylenie k to połowa a, więc a jest większe od k." }, { "w": "k", "blad": "wzor", "wsk": "Gdzie podział się współczynnik ½?" }] }],
+          "rozwiazanie": ["$k = \\frac{1}{2} a$, więc $a = 2k$."] }
+      ] },
+    { "id": "kin-3-5-n1", "typ": "niepewnosc",
+      "losuj": { "a": { "z": [2, 3, 4], "j": "m/s^2" }, "b": { "z": [7, 8, 9] }, "e1": { "z": [-0.2, 0, 0.2] }, "e2": { "z": [-0.2, 0, 0.2] }, "e3": { "z": [-0.2, 0, 0.2] }, "e4": { "z": [-0.2, 0, 0.2] }, "e5": { "z": [-0.2, 0, 0.2] } },
+      "tresc": "Punkty pokazują zmierzoną prędkość motocykla. Pionowe kreski to niepewność ±0,5 m/s.",
+      "kroki": [
+        { "rodzaj": "prosta", "pytanie": "Ustaw prostą najlepszego dopasowania. Przeciągnij jej końce.", "du": "0.5", "osX": "t [s]", "osY": "v [m/s]", "punkty": [[1, "b+a+e1"], [2, "b+2*a+e2"], [3, "b+3*a+e3"], [4, "b+4*a+e4"], [5, "b+5*a+e5"]] },
+        { "rodzaj": "liczba", "szukane": "a", "pytanie": "Oblicz przyspieszenie z nachylenia swojej prostej.", "tolAbs": 0.4, "domyslny": "odczyt", "bledy": [{ "w": "(b+5*a)/5", "blad": "wzor", "wsk": "Prosta nie przechodzi przez zero. Weź dwa punkty prostej i podziel różnice." }] }],
+      "rozwiazanie": ["Weź dwa odległe punkty prostej i podziel zmianę prędkości przez zmianę czasu.", "Dla tych pomiarów $a \\approx {{a}}$. Różne dobre proste dają wyniki różne o kilka dziesiątych."] },
+    { "id": "kin-3-5-n2", "typ": "niepewnosc", "tresc": "", "kroki": [],
+      "losuj": { "a": { "od": 2.137, "do": 2.737, "krok": 0.1, "j": "m/s^2" }, "u": { "z": [0.06, 0.07, 0.08, 0.09], "j": "m/s^2" } },
+      "warianty": [
+        { "oblicz": { "z": { "=": "round(100*a)/100", "j": "m/s^2" }, "p": { "=": "z+0.04", "j": "m/s^2" }, "mi": { "=": "z-u", "j": "m/s^2" }, "ma": { "=": "z+u", "j": "m/s^2" } },
+          "tresc": "Kalkulator podał średnie przyspieszenie {{a:f4}} m/s², a niepewność wynosi {{u:f2}} m/s².",
+          "kroki": [
+            { "rodzaj": "wybor", "pytanie": "Który zapis wyniku jest poprawny?", "opcje": [{ "t": "$a = ({{z:f2}} \\pm {{u:f2}})\\,\\mathrm{m/s^2}$", "ok": true }, { "t": "$a = ({{a:f4}} \\pm {{u:f2}})\\,\\mathrm{m/s^2}$", "blad": "rachunek", "wsk": "Pomiar nie pozwala podać tylu cyfr. Dopasuj liczbę miejsc do niepewności." }, { "t": "$a = ({{z:f1}} \\pm {{u:f2}})\\,\\mathrm{m/s^2}$", "blad": "rachunek", "wsk": "Wynik ma mniej miejsc po przecinku niż niepewność." }] },
+            { "rodzaj": "wybor", "pytanie": "Producent toru podaje {{p:f2}} m/s². Czy pomiar się z tym zgadza?", "opcje": [{ "t": "Tak, bo ta wartość mieści się w przedziale niepewności.", "ok": true }, { "t": "Nie, bo liczby są różne.", "wsk": "Pomiar daje przedział, a nie jedną liczbę. Policz jego końce." }, { "t": "Nie da się tego ocenić.", "wsk": "Policz wynik minus i plus niepewność." }] }],
+          "rozwiazanie": ["Niepewność ma dwa miejsca po przecinku, więc wynik też: ${{z:f2}}$.", "Przedział: od {{mi:f2}} do {{ma:f2}} m/s². Wartość {{p:f2}} m/s² do niego należy."] },
+        { "oblicz": { "z": { "=": "round(100*a)/100", "j": "m/s^2" }, "p": { "=": "z+0.21", "j": "m/s^2" }, "mi": { "=": "z-u", "j": "m/s^2" }, "ma": { "=": "z+u", "j": "m/s^2" } },
+          "tresc": "Kalkulator podał średnie przyspieszenie {{a:f4}} m/s², a niepewność wynosi {{u:f2}} m/s².",
+          "kroki": [
+            { "rodzaj": "wybor", "pytanie": "Który zapis wyniku jest poprawny?", "opcje": [{ "t": "$a = ({{z:f2}} \\pm {{u:f2}})\\,\\mathrm{m/s^2}$", "ok": true }, { "t": "$a = ({{a:f4}} \\pm {{u:f2}})\\,\\mathrm{m/s^2}$", "blad": "rachunek", "wsk": "Pomiar nie pozwala podać tylu cyfr. Dopasuj liczbę miejsc do niepewności." }, { "t": "$a = ({{z:f1}} \\pm {{u:f2}})\\,\\mathrm{m/s^2}$", "blad": "rachunek", "wsk": "Wynik ma mniej miejsc po przecinku niż niepewność." }] },
+            { "rodzaj": "wybor", "pytanie": "Producent toru podaje {{p:f2}} m/s². Czy pomiar się z tym zgadza?", "opcje": [{ "t": "Nie, bo ta wartość leży poza przedziałem niepewności.", "ok": true }, { "t": "Tak, bo różnica jest mniejsza niż 1 m/s².", "wsk": "Różnicę porównujesz z niepewnością, a nie z jednostką." }, { "t": "Tak, bo każdy pomiar ma jakiś błąd.", "wsk": "Policz końce przedziału i sprawdź, czy ta wartość się w nim mieści." }] }],
+          "rozwiazanie": ["Niepewność ma dwa miejsca po przecinku, więc wynik też: ${{z:f2}}$.", "Przedział: od {{mi:f2}} do {{ma:f2}} m/s². Wartość {{p:f2}} m/s² leży poza nim, więc trzeba szukać przyczyny różnicy."] }
+      ] },
+    { "id": "kin-3-5-n3", "typ": "niepewnosc",
+      "losuj": { "n": { "z": [5, 10] }, "T": { "z": [16, 18, 21, 24], "j": "s" }, "U": { "z": [0.2, 0.3], "j": "s" } },
+      "oblicz": { "t": { "=": "T/n", "j": "s" }, "u": { "=": "U/n", "j": "s" } },
+      "tresc": "Kolejka na makiecie przejeżdża {{n}} jednakowych okrążeń w czasie $({{T:f1}} \\pm {{U:f1}})\\,\\mathrm{s}$.",
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "t", "pytanie": "Ile trwa jedno okrążenie?", "bledy": [{ "w": "T*n", "blad": "wzor", "wsk": "Jedno okrążenie trwa krócej niż wszystkie razem." }] },
+        { "rodzaj": "liczba", "szukane": "u", "symbol": "\\Delta t", "pytanie": "Jaka jest niepewność czasu jednego okrążenia?", "bledy": [{ "w": "U", "blad": "wzor", "wsk": "Niepewność całego pomiaru rozkłada się na wszystkie okrążenia." }, { "w": "U*n", "blad": "wzor", "wsk": "Dzieląc czas, dzielisz też jego niepewność." }] },
+        { "rodzaj": "wybor", "pytanie": "Po co mierzyć wiele okrążeń naraz?", "opcje": [{ "t": "Błąd włączenia i wyłączenia stopera dzieli się przez liczbę okrążeń.", "ok": true }, { "t": "Kolejka jedzie wtedy równiej.", "wsk": "Sposób pomiaru nie zmienia ruchu kolejki." }, { "t": "Stoper dokładniej mierzy długie czasy.", "wsk": "Niepewność stopera i reakcji jest taka sama. Co dzieje się z nią przy dzieleniu?" }] }],
+      "rozwiazanie": ["$t = \\frac{ {{T:n}} }{ {{n:n}} }\\,\\mathrm{s} = {{t}}$, $\\Delta t = \\frac{ {{U:n}} }{ {{n:n}} }\\,\\mathrm{s} = {{u}}$", "Niepewność startu i zatrzymania stopera rozkłada się na {{n}} okrążeń."] }
+  ]
+}

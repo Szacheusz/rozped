@@ -1,0 +1,60 @@
+{
+  "id": "kin-1-3", "temat": "kin-1", "nr": "1.3", "tytul": "Położenie w czasie",
+  "wymagania": ["II.4"], "najpierw": ["kin-1-2"],
+  "wprowadzenie": [
+    { "tytul": "Równanie ruchu jednostajnego", "tekst": "Gdy ciało startuje z położenia $x_0$ i ma stałą prędkość $v$:\n$$x = x_0 + v t$$\nZnak $v$ mówi, w którą stronę ciało się porusza. Ujemna prędkość oznacza ruch **przeciwnie do osi**.",
+      "rysunek": { "typ": "tor", "punkty": [{ "n": "0", "x": 0 }, { "n": "x₀", "x": 3 }, { "n": "x", "x": 9 }], "strzalki": [{ "z": 3, "do": 9, "n": "v·t" }] } }
+  ],
+  "cwiczenia": [
+    { "id": "kin-1-3-p1", "typ": "pojeciowe", "losuj": { "co": { "z": ["Wózek", "Biegacz", "Tramwaj"] } },
+      "tresc": "{{co}} porusza się po prostej ze stałą, **ujemną** prędkością. Co to znaczy?",
+      "kroki": [{ "rodzaj": "wybor", "opcje": [
+        { "t": "Porusza się przeciwnie do zwrotu osi.", "ok": true },
+        { "t": "Zwalnia.", "wsk": "Prędkość jest stała, więc ruch nie zwalnia ani nie przyspiesza." },
+        { "t": "Znajduje się po ujemnej stronie osi.", "blad": "znak", "wsk": "O tym mówi znak położenia x, a nie prędkości." }] }],
+      "rozwiazanie": ["Znak prędkości opisuje kierunek ruchu względem osi. Położenie może być przy tym dodatnie albo ujemne."] },
+    { "id": "kin-1-3-w1", "typ": "wzor", "tresc": "Skuter mija słup stojący 300 m od początku drogi i jedzie dalej ze stałą prędkością. Znasz prędkość i czas. Szukasz jego położenia.",
+      "kroki": [
+        { "rodzaj": "wybor", "pytanie": "Wybierz wzór.", "opcje": [{ "t": "$x = x_0 + v t$", "ok": true }, { "t": "$x = v t$", "blad": "wzor", "wsk": "Ten wzór zakłada start z początku osi." }, { "t": "$x = x_0 + \\frac{1}{2} a t^2$", "blad": "wzor", "wsk": "Prędkość jest stała, więc przyspieszenie wynosi zero." }] },
+        { "rodzaj": "wybor", "pytanie": "Dlaczego ten?", "opcje": [{ "t": "Prędkość jest stała, a w chwili początkowej skuter jest już 300 m od zera osi.", "ok": true }, { "t": "Skuter przejechał już 300 m, więc przyspieszył.", "wsk": "Treść mówi o stałej prędkości." }, { "t": "Położenie zawsze równa się drodze.", "wsk": "To prawda tylko przy starcie z x = 0 i ruchu zgodnym z osią." }] }],
+      "rozwiazanie": ["$x_0 = 300\\,\\mathrm{m}$, a potem w każdej sekundzie dochodzi $v$ metrów: $x = x_0 + v t$."] },
+    { "id": "kin-1-3-x1", "typ": "przeksztalcenie", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Z równania $x = x_0 + v t$ wyznacz czas.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "t", "symbole": ["x", "x0", "v"], "wzor": "(x-x0)/v", "z": "x = x0 + v*t", "bledy": [{ "w": "x/v-x0", "blad": "wzor", "wsk": "Najpierw odejmij x0 od obu stron, dopiero potem dziel całość przez v." }, { "w": "(x+x0)/v", "blad": "znak", "wsk": "Przy przenoszeniu x0 na drugą stronę zmienia się znak." }, { "w": "(x0-x)/v", "blad": "znak", "wsk": "Od czego odejmujesz: od położenia końcowego czy początkowego?" }] }],
+          "rozwiazanie": ["Odejmij $x_0$: $x - x_0 = v t$.", "Podziel przez $v$: $t = \\frac{x-x_0}{v}$."] },
+        { "tresc": "Z równania $x = x_0 + v t$ wyznacz prędkość.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "v", "symbole": ["x", "x0", "t"], "wzor": "(x-x0)/t", "z": "x = x0 + v*t", "bledy": [{ "w": "x/t-x0", "blad": "wzor", "wsk": "Najpierw odejmij x0 od obu stron, dopiero potem dziel całość przez t." }, { "w": "x/t", "blad": "wzor", "wsk": "Ciało nie startuje z zera osi. Gdzie podziało się x0?" }, { "w": "(x+x0)/t", "blad": "znak", "wsk": "Przy przenoszeniu x0 na drugą stronę zmienia się znak." }] }],
+          "rozwiazanie": ["Odejmij $x_0$: $x - x_0 = v t$.", "Podziel przez $t$: $v = \\frac{x-x_0}{t}$."] },
+        { "tresc": "Z równania $x = x_0 + v t$ wyznacz położenie początkowe.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "x0", "symbole": ["x", "v", "t"], "wzor": "x-v*t", "z": "x = x0 + v*t", "bledy": [{ "w": "x+v*t", "blad": "znak", "wsk": "Przy przenoszeniu v·t na drugą stronę zmienia się znak." }, { "w": "x/(v*t)", "blad": "wzor", "wsk": "x0 jest dodane, więc trzeba odejmować, a nie dzielić." }] }],
+          "rozwiazanie": ["Odejmij $v t$ od obu stron: $x_0 = x - v t$."] }
+      ] },
+    { "id": "kin-1-3-g1", "typ": "wykres",
+      "losuj": { "x0": { "z": [10, 20, 30], "j": "m" }, "v": { "z": [2, 4, 10, -2], "j": "m/s" } },
+      "oblicz": { "T": { "=": "5", "j": "s" }, "xk": { "=": "x0+v*T", "j": "m" } }, "realizm": { "v": "rower.v" },
+      "tresc": "Wykres pokazuje położenie roweru jadącego ze stałą prędkością.",
+      "rysunek": { "typ": "wykres", "os": "x", "ruch": { "x0": "x0", "v0": "v", "odcinki": [{ "t": "T" }] } },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "x0", "pytanie": "Odczytaj położenie początkowe.", "domyslny": "odczyt", "bledy": [{ "w": "xk", "blad": "odczyt", "wsk": "To położenie końcowe. Początek ruchu to t = 0." }] },
+        { "rodzaj": "liczba", "szukane": "v", "pytanie": "Oblicz prędkość roweru. Pamiętaj o znaku.", "domyslny": "odczyt", "bledy": [{ "w": "xk/T", "blad": "wzor", "wsk": "Podziel zmianę położenia przez czas, a nie samo położenie." }] }],
+      "rozwiazanie": ["Dla $t = 0$ wykres zaczyna się w punkcie $x_0 = {{x0}}$.", "$v = \\frac{x-x_0}{t} = \\frac{ {{xk:n}} - {{x0:n}} }{ {{T:n}} }\\,\\mathrm{m/s} = {{v}}$"] },
+    { "id": "kin-1-3-o1", "typ": "obliczenia",
+      "losuj": { "x0": { "z": [400, 500, 600], "j": "m" }, "vk": { "z": [36, 54], "j": "km/h" }, "t": { "z": [10, 15, 20], "j": "s" } },
+      "oblicz": { "v": { "=": "-vk/3.6", "j": "m/s" }, "x": { "=": "x0+v*t", "j": "m" } }, "granice": { "x": [50, 550] }, "realizm": { "v": "tramwaj.v" },
+      "tresc": "Tramwaj mija przystanek o współrzędnej {{x0}} i jedzie ze stałą prędkością o wartości {{vk}} **przeciwnie do zwrotu osi**. Oblicz jego położenie po {{t}}.",
+      "kroki": [
+        { "rodzaj": "dane", "pytanie": "Zapisz dane w SI. Uwzględnij znak prędkości.", "pola": [{ "s": "x0", "opis": "położenie początkowe" }, { "s": "v", "opis": "prędkość" }, { "s": "t", "opis": "czas" }] },
+        { "rodzaj": "wybor", "pytanie": "Który wzór pasuje?", "opcje": [{ "t": "$x = x_0 + v t$", "ok": true }, { "t": "$x = v t$", "blad": "wzor", "wsk": "Tramwaj nie startuje z zera osi." }, { "t": "$x = \\frac{x_0}{t}$", "blad": "wzor", "wsk": "Iloraz metrów i sekund to prędkość, a nie położenie." }] },
+        { "rodzaj": "liczba", "szukane": "x", "kontrola": true, "bledy": [{ "w": "x0-v*t", "blad": "znak", "wsk": "Tramwaj jedzie przeciwnie do osi, więc jego współrzędna maleje." }, { "w": "v*t", "blad": "wzor", "wsk": "To samo przemieszczenie. Dodaj położenie początkowe." }, { "w": "x0-vk*t", "blad": "jednostka", "wsk": "Prędkość jest podstawiona w km/h." }] }],
+      "rozwiazanie": ["Ruch przeciwnie do osi: $v = -\\frac{ {{vk:n}} }{3{,}6}\\,\\mathrm{m/s} = {{v}}$", "$x = x_0 + v t = {{x0:n}} + {{v:z}}\\cdot {{t:n}} = {{x}}$"] },
+    { "id": "kin-1-3-b1", "typ": "blad",
+      "losuj": { "x0": { "z": [150, 200, 300], "j": "m" }, "x": { "z": [900, 1100, 1400], "j": "m" }, "v": { "z": [20, 25], "j": "m/s" } },
+      "oblicz": { "suma": { "=": "x+x0", "j": "m" }, "tz": { "=": "suma/v", "j": "s" }, "dx": { "=": "x-x0", "j": "m" }, "t": { "=": "dx/v", "j": "s" } }, "wynik": "t", "realizm": { "v": "pociag.v" },
+      "tresc": "Pociąg mija znak $x_0 = {{x0}}$ ze stałą prędkością {{v}}. Po jakim czasie minie znak $x = {{x}}$? Wskaż pierwszą błędną linię.",
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["$x = x_0 + v t$", "$v t = x + x_0 = {{suma}}$", "$t = \\frac{ {{suma:n}} }{ {{v:n}} }\\,\\mathrm{s} {{tz:r}}$"], "bledna": 1, "domyslny": "znak" },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "$v t = x - x_0 = {{dx}}$", "ok": true }, { "t": "$v t = x_0 - x = -{{dx}}$", "blad": "znak", "wsk": "Odejmujesz położenie początkowe od końcowego." }, { "t": "$v t = x = {{x}}$", "blad": "wzor", "wsk": "Pociąg nie startuje z zera osi." }] }],
+      "rozwiazanie": ["$x_0$ przechodzi na drugą stronę ze zmienionym znakiem: $v t = {{x:n}} - {{x0:n}} = {{dx}}$.", "$t = \\frac{ {{dx:n}} }{ {{v:n}} }\\,\\mathrm{s} {{t:r}}$"] }
+  ]
+}

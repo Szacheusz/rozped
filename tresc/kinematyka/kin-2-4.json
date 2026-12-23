@@ -1,0 +1,64 @@
+{
+  "id": "kin-2-4", "temat": "kin-2", "nr": "2.4", "tytul": "Hamowanie i droga bez czasu",
+  "wymagania": ["II.3", "II.4"], "najpierw": ["kin-2-3"],
+  "wprowadzenie": [
+    { "tytul": "Gdy nie znasz czasu", "tekst": "Z $v = v_0 + a t$ wyznacz $t = \\frac{v - v_0}{a}$ i podstaw do wzoru na drogę. Czas znika:\n$$v^2 = v_0^2 + 2 a s$$\nTego wzoru **nie ma na karcie CKE**, więc warto umieć go wyprowadzić." },
+    { "tytul": "Droga hamowania", "tekst": "Na końcu $v = 0$, a przyspieszenie jest przeciwne do ruchu. Gdy przez $a$ oznaczysz **wartość** opóźnienia:\n$$0 = v_0^2 - 2 a s \\quad\\Rightarrow\\quad s = \\frac{v_0^2}{2a}$$" }
+  ],
+  "cwiczenia": [
+    { "id": "kin-2-4-p1", "typ": "pojeciowe", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Auto jedzie **dwa razy** szybciej niż zwykle i hamuje z takim samym opóźnieniem. Jak zmieni się droga hamowania?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Wydłuży się 4 razy.", "ok": true }, { "t": "Wydłuży się 2 razy.", "wsk": "Dwa razy dłuższy będzie czas hamowania. Ale w tym czasie auto jedzie też szybciej." }, { "t": "Nie zmieni się, bo opóźnienie jest takie samo.", "wsk": "Auto ma do wytracenia większą prędkość." }] }],
+          "rozwiazanie": ["$s = \\frac{v_0^2}{2a}$. Prędkość jest w kwadracie, więc $2^2 = 4$ razy dłuższa droga."] },
+        { "tresc": "Auto jedzie **trzy razy** szybciej niż zwykle i hamuje z takim samym opóźnieniem. Jak zmieni się droga hamowania?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Wydłuży się 9 razy.", "ok": true }, { "t": "Wydłuży się 3 razy.", "wsk": "Trzy razy dłuższy będzie czas hamowania. Ale w tym czasie auto jedzie też szybciej." }, { "t": "Wydłuży się 6 razy.", "blad": "wzor", "wsk": "Prędkość jest w kwadracie. Ile to jest 3²?" }] }],
+          "rozwiazanie": ["$s = \\frac{v_0^2}{2a}$. Prędkość jest w kwadracie, więc $3^2 = 9$ razy dłuższa droga."] }
+      ] },
+    { "id": "kin-2-4-w1", "typ": "wzor", "tresc": "Tramwaj hamuje jednostajnie aż do zatrzymania. Znasz prędkość początkową i wartość opóźnienia $a$. Nie znasz czasu. Szukasz drogi.",
+      "kroki": [
+        { "rodzaj": "wybor", "pytanie": "Od którego równania najlepiej zacząć?", "opcje": [{ "t": "$v^2 = v_0^2 - 2 a s$", "ok": true }, { "t": "$s = v_0 t$", "blad": "wzor", "wsk": "Prędkość maleje, a czasu i tak nie znasz." }, { "t": "$v = v_0 - a t$", "blad": "wzor", "wsk": "W tym równaniu nie ma drogi." }] },
+        { "rodzaj": "wybor", "pytanie": "Dlaczego to?", "opcje": [{ "t": "Łączy prędkości, opóźnienie i drogę, a nie zawiera czasu.", "ok": true }, { "t": "Bo jest na karcie wzorów CKE.", "wsk": "Akurat tego wzoru na karcie nie ma." }, { "t": "Bo prędkość tramwaju jest stała.", "wsk": "Tramwaj hamuje." }] }],
+      "rozwiazanie": ["Wybierasz równanie, w którym są dane i szukana, a nie ma innych niewiadomych.", "Z $v = 0$ wychodzi $s = \\frac{v_0^2}{2a}$."] },
+    { "id": "kin-2-4-v1", "typ": "wektory", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Winda jedzie w górę i zwalnia przed piętrem. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "winda", "kierunki": ["gora", "zero", "dol"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "gora" }, { "s": "a", "opis": "przyspieszenie", "dobry": "dol" }], "bledy": [{ "s": "v", "wsk": "Prędkość pokazuje, w którą stronę winda jedzie." }, { "s": "a", "blad": "znak", "wsk": "Winda zwalnia, więc przyspieszenie jest przeciwne do prędkości." }] }] },
+        { "tresc": "Winda jedzie w dół i zwalnia przed parterem. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "winda", "kierunki": ["gora", "zero", "dol"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "dol" }, { "s": "a", "opis": "przyspieszenie", "dobry": "gora" }], "bledy": [{ "s": "v", "wsk": "Prędkość pokazuje, w którą stronę winda jedzie." }, { "s": "a", "blad": "znak", "wsk": "Winda zwalnia, więc przyspieszenie jest przeciwne do prędkości." }] }] },
+        { "tresc": "Winda rusza z najwyższego piętra w dół i się rozpędza. Wskaż kierunki prędkości i przyspieszenia.",
+          "kroki": [{ "rodzaj": "wektory", "cialo": "winda", "kierunki": ["gora", "zero", "dol"], "wektory": [{ "s": "v", "opis": "prędkość", "dobry": "dol" }, { "s": "a", "opis": "przyspieszenie", "dobry": "dol" }], "bledy": [{ "s": "v", "wsk": "Prędkość pokazuje, w którą stronę winda jedzie." }, { "s": "a", "blad": "znak", "wsk": "Winda się rozpędza, więc przyspieszenie jest zgodne z prędkością." }] }] }
+      ],
+      "rozwiazanie": ["Przy rozpędzaniu $a$ ma kierunek prędkości, a przy hamowaniu przeciwny. Kierunek jazdy nie ma tu znaczenia."] },
+    { "id": "kin-2-4-x1", "typ": "przeksztalcenie", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Z równania $v^2 = v_0^2 + 2 a s$ wyznacz drogę.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "s", "symbole": ["v", "v0", "a"], "wzor": "(v^2-v0^2)/(2*a)", "z": "v^2 = v0^2 + 2*a*s", "bledy": [{ "w": "(v0^2-v^2)/(2*a)", "blad": "znak", "wsk": "Od kwadratu prędkości końcowej odejmujesz kwadrat początkowej." }, { "w": "(v^2-v0^2)/a", "blad": "wzor", "wsk": "Podziel przez cały czynnik 2a." }, { "w": "(v-v0)^2/(2*a)", "blad": "wzor", "wsk": "Różnica kwadratów to nie kwadrat różnicy." }, { "w": "(v^2-v0^2)/2*a", "blad": "wzor", "wsk": "Mianownik 2a weź w nawias: /(2*a)." }] }],
+          "rozwiazanie": ["Odejmij $v_0^2$: $v^2 - v_0^2 = 2 a s$.", "Podziel przez $2a$: $s = \\frac{v^2-v_0^2}{2a}$."] },
+        { "tresc": "Z równania $v^2 = v_0^2 + 2 a s$ wyznacz przyspieszenie.",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "a", "symbole": ["v", "v0", "s"], "wzor": "(v^2-v0^2)/(2*s)", "z": "v^2 = v0^2 + 2*a*s", "bledy": [{ "w": "(v0^2-v^2)/(2*s)", "blad": "znak", "wsk": "Od kwadratu prędkości końcowej odejmujesz kwadrat początkowej." }, { "w": "(v-v0)^2/(2*s)", "blad": "wzor", "wsk": "Różnica kwadratów to nie kwadrat różnicy." }, { "w": "(v^2-v0^2)/s", "blad": "wzor", "wsk": "Podziel przez cały czynnik 2s." }] }],
+          "rozwiazanie": ["Odejmij $v_0^2$: $v^2 - v_0^2 = 2 a s$.", "Podziel przez $2s$: $a = \\frac{v^2-v_0^2}{2s}$."] },
+        { "tresc": "Z równania $v^2 = v_0^2 + 2 a s$ wyznacz prędkość końcową. Pierwiastek zapisz jako √( ) albo sqrt( ).",
+          "kroki": [{ "rodzaj": "wyrazenie", "szukana": "v", "symbole": ["v0", "a", "s"], "wzor": "sqrt(v0^2+2*a*s)", "z": "v^2 = v0^2 + 2*a*s", "bledy": [{ "w": "v0+sqrt(2*a*s)", "blad": "wzor", "wsk": "Pierwiastek z sumy to nie suma pierwiastków." }, { "w": "v0^2+2*a*s", "blad": "wzor", "wsk": "To jest v². Zostało jeszcze jedno działanie." }] }],
+          "rozwiazanie": ["Prawa strona to $v^2$. Wyciągnij pierwiastek z **całej** sumy: $v = \\sqrt{v_0^2 + 2 a s}$."] }
+      ] },
+    { "id": "kin-2-4-o1", "typ": "obliczenia",
+      "losuj": { "vk": { "od": 36, "do": 108, "krok": 18, "j": "km/h" }, "a": { "od": 3, "do": 8, "krok": 0.5, "j": "m/s^2" } },
+      "oblicz": { "v0": { "=": "vk/3.6", "j": "m/s" }, "s": { "=": "v0^2/(2*a)", "j": "m" } }, "granice": { "s": [5, 200] }, "realizm": { "v0": "auto.v", "a": "auto.hamowanie" },
+      "tresc": "Samochód jedzie z prędkością {{vk}} i hamuje do zatrzymania z opóźnieniem o stałej wartości {{a}}. Oblicz drogę hamowania.",
+      "kroki": [
+        { "rodzaj": "dane", "pytanie": "Zapisz dane w SI.", "pola": [{ "s": "v0", "opis": "prędkość początkowa" }, { "s": "a", "opis": "wartość opóźnienia" }] },
+        { "rodzaj": "wybor", "pytanie": "Które równanie pasuje? $a$ to wartość opóźnienia.", "opcje": [{ "t": "$0 = v_0^2 - 2 a s$", "ok": true }, { "t": "$0 = v_0^2 + 2 a s$", "blad": "znak", "wsk": "Suma dwóch dodatnich wyrazów nie da zera. Samochód zwalnia." }, { "t": "$s = v_0 t$", "blad": "wzor", "wsk": "Prędkość się zmienia, a czasu nie znasz." }] },
+        { "rodzaj": "wyrazenie", "pytanie": "Wyznacz drogę.", "szukana": "s", "symbole": ["v0", "a"], "wzor": "v0^2/(2*a)", "z": "0 = v0^2 - 2*a*s", "bledy": [{ "w": "v0^2/a", "blad": "wzor", "wsk": "Podziel przez cały czynnik 2a." }, { "w": "v0^2/2*a", "blad": "wzor", "wsk": "Mianownik 2a weź w nawias: /(2*a)." }, { "w": "v0/(2*a)", "blad": "wzor", "wsk": "Prędkość jest w kwadracie." }] },
+        { "rodzaj": "liczba", "szukane": "s", "kontrola": true, "bledy": [{ "w": "v0^2/a", "blad": "wzor", "wsk": "Sprawdź współczynnik w mianowniku." }, { "w": "vk^2/(2*a)", "blad": "jednostka", "wsk": "Prędkość jest podstawiona w km/h." }, { "w": "3*v0^2/(2*a)", "blad": "znak", "wsk": "Samochód zwalnia. Jaki znak ma wyraz z przyspieszeniem?" }, { "w": "v0/(2*a)", "blad": "rachunek", "wsk": "Prędkość trzeba podnieść do kwadratu." }] }],
+      "rozwiazanie": ["${{vk}} = {{v0}}$", "$0 = v_0^2 - 2 a s$, więc $s = \\frac{v_0^2}{2a}$", "$s = \\frac{ {{v0:n}}^2}{2\\cdot {{a:n}} }\\,\\mathrm{m} {{s:r}}$"] },
+    { "id": "kin-2-4-b1", "typ": "blad",
+      "losuj": { "vk": { "z": [54, 72, 90], "j": "km/h" }, "a": { "z": [5, 6.25, 8], "j": "m/s^2" }, "tr": { "z": [0.8, 1, 1.2], "j": "s" } },
+      "oblicz": { "v0": { "=": "vk/3.6", "j": "m/s" }, "sh": { "=": "v0^2/(2*a)", "j": "m" }, "sr": { "=": "v0*tr", "j": "m" }, "s": { "=": "sh+sr", "j": "m" } }, "wynik": "s", "realizm": { "v0": "auto.v", "a": "auto.hamowanie" },
+      "tresc": "Kierowca jedzie {{vk}} i widzi przeszkodę. Zaczyna hamować dopiero po {{tr}}, z opóźnieniem o wartości {{a}}. Ktoś liczy drogę od zauważenia przeszkody do zatrzymania. Wskaż pierwszą błędną linię.",
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["$v_0 = {{vk}} = {{v0}}$", "Droga hamowania: $\\frac{v_0^2}{2a} {{sh:r}}$", "Przez {{tr}} auto jeszcze nie hamuje, więc nic nie dodaję: $s {{sh:r}}$"], "bledna": 2 },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "Przez {{tr}} auto jedzie ze stałą prędkością, więc dodaję $v_0\\cdot {{tr}} {{sr:r}}$", "ok": true }, { "t": "Dodaję $\\frac{1}{2} a t^2$ dla czasu {{tr}}", "blad": "wzor", "wsk": "W czasie reakcji przyspieszenie wynosi zero." }, { "t": "Odejmuję $v_0\\cdot {{tr}} {{sr:r}}$", "blad": "znak", "wsk": "Auto w tym czasie zbliża się do przeszkody." }] }],
+      "rozwiazanie": ["W czasie reakcji ruch jest jednostajny: $s_1 = v_0 t = {{v0:n}}\\cdot {{tr:n}} = {{sr}}$.", "Razem: $s {{s:r}}$"] }
+  ]
+}

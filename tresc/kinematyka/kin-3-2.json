@@ -1,0 +1,56 @@
+{
+  "id": "kin-3-2", "temat": "kin-3", "nr": "3.2", "tytul": "Wykres v(t): pole to przemieszczenie",
+  "wymagania": ["II.5", "II.6"], "najpierw": ["kin-3-1"],
+  "wprowadzenie": [
+    { "tytul": "Pole pod wykresem prędkości", "tekst": "Pole między wykresem $v(t)$ a osią czasu to **przemieszczenie**. Widać to po jednostkach: m/s · s = m.\nPole **pod** osią czasu liczysz ze znakiem minus. Przy liczeniu drogi wszystkie pola dodajesz jako dodatnie.",
+      "rysunek": { "typ": "wykres", "os": "v", "pole": true, "ruch": { "v0": 0, "odcinki": [{ "t": 4, "a": 2 }, { "t": 3, "a": 0 }] }, "podpis": "Trójkąt: ½ · 4 · 8 = 16 m. Prostokąt: 3 · 8 = 24 m." } }
+  ],
+  "cwiczenia": [
+    { "id": "kin-3-2-p1", "typ": "pojeciowe", "tresc": "", "kroki": [],
+      "warianty": [
+        { "tresc": "Wykres $v(t)$ leży nad osią czasu. Co oznacza pole pod nim?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Przemieszczenie.", "ok": true }, { "t": "Przyspieszenie.", "wsk": "Przyspieszenie to nachylenie tego wykresu." }, { "t": "Szybkość średnią.", "wsk": "Pomnóż jednostki z obu osi." }] }],
+          "rozwiazanie": ["Pole ma jednostkę m/s · s = m. To przemieszczenie."] },
+        { "tresc": "Wykres $v(t)$ przechodzi z góry na dół przez oś czasu. Co dzieje się z ciałem w chwili przecięcia?",
+          "kroki": [{ "rodzaj": "wybor", "opcje": [{ "t": "Zawraca.", "ok": true }, { "t": "Wraca do punktu startu.", "wsk": "Zero na tym wykresie to zerowa prędkość, a nie zerowe położenie." }, { "t": "Zatrzymuje się na stałe.", "wsk": "Co dzieje się z prędkością zaraz po tej chwili?" }] }],
+          "rozwiazanie": ["Prędkość zmienia znak z dodatniego na ujemny, więc ciało zmienia kierunek ruchu."] }
+      ] },
+    { "id": "kin-3-2-w1", "typ": "wzor", "tresc": "Auto rusza z postoju, rozpędza się jednostajnie do prędkości $v$ przez czas $t_1$, a potem jedzie z tą prędkością przez czas $t_2$. Masz wykres $v(t)$ i szukasz drogi.",
+      "kroki": [
+        { "rodzaj": "wybor", "pytanie": "Co policzysz?", "opcje": [{ "t": "$\\frac{1}{2} v t_1 + v t_2$", "ok": true }, { "t": "$v (t_1 + t_2)$", "blad": "wzor", "wsk": "Auto nie od razu ma prędkość v. Jaka figura leży pod pierwszym odcinkiem?" }, { "t": "$\\frac{v}{t_1} + \\frac{v}{t_2}$", "blad": "wzor", "wsk": "Prędkość przez czas daje m/s², a nie metry." }] },
+        { "rodzaj": "wybor", "pytanie": "Dlaczego?", "opcje": [{ "t": "Pod wykresem leży trójkąt i prostokąt, a ich pole to droga.", "ok": true }, { "t": "Bo szybkość średnia to zawsze połowa największej.", "wsk": "To prawda tylko dla pierwszego etapu." }, { "t": "Bo ruch jest jednostajny.", "wsk": "Jednostajny jest tylko drugi etap." }] }],
+      "rozwiazanie": ["Trójkąt ma pole $\\frac{1}{2} v t_1$, a prostokąt $v t_2$. Razem to przebyta droga."] },
+    { "id": "kin-3-2-g1", "typ": "wykres",
+      "losuj": { "v1": { "z": [2, 4, 6], "j": "m/s" }, "v2": { "z": [8, 10, 12], "j": "m/s" }, "t1": { "z": [3, 4], "j": "s" }, "t2": { "z": [2, 5], "j": "s" } },
+      "oblicz": { "s": { "=": "v1*t1+v2*t2", "j": "m" } }, "realizm": { "v2": "rower.v" },
+      "tresc": "Rowerzystka jedzie najpierw wolniej, potem szybciej. Wykres pokazuje jej prędkość.",
+      "rysunek": { "typ": "wykres", "os": "v", "ruch": { "odcinki": [{ "t": "t1", "v": "v1" }, { "t": "t2", "v": "v2" }] } },
+      "kroki": [{ "rodzaj": "liczba", "szukane": "s", "pytanie": "Oblicz całą przebytą drogę.", "bledy": [{ "w": "(v1+v2)/2*(t1+t2)", "blad": "wzor", "wsk": "Etapy trwają różnie długo. Policz pole każdego prostokąta osobno." }, { "w": "v2*(t1+t2)", "blad": "odczyt", "wsk": "Z większą prędkością rowerzystka jechała tylko w drugim etapie." }, { "w": "v1*t1+v2*(t1+t2)", "blad": "odczyt", "wsk": "Czas drugiego etapu to różnica chwil, a nie chwila końcowa." }] }],
+      "rozwiazanie": ["Dwa prostokąty: $s = {{v1:n}}\\cdot {{t1:n}} + {{v2:n}}\\cdot {{t2:n}} = {{s}}$"] },
+    { "id": "kin-3-2-g2", "typ": "wykres",
+      "losuj": { "v": { "z": [10, 12, 15, 20], "j": "m/s" }, "t1": { "z": [4, 5], "j": "s" }, "t2": { "z": [2, 3, 5], "j": "s" }, "t3": { "z": [2, 4], "j": "s" } },
+      "oblicz": { "s": { "=": "v*t1/2+v*t2+v*t3/2", "j": "m" } }, "realizm": { "v": "tramwaj.v" },
+      "tresc": "Trolejbus rusza z przystanku, jedzie i zatrzymuje się na następnym. Wykres pokazuje jego prędkość.",
+      "rysunek": { "typ": "wykres", "os": "v", "ruch": { "v0": 0, "odcinki": [{ "t": "t1", "a": "v/t1" }, { "t": "t2", "a": 0 }, { "t": "t3", "a": "-v/t3" }] } },
+      "kroki": [{ "rodzaj": "liczba", "szukane": "s", "pytanie": "Oblicz odległość między przystankami.", "kontrola": true, "bledy": [{ "w": "v*(t1+t2+t3)", "blad": "wzor", "wsk": "Trolejbus jedzie z prędkością największą tylko w środkowym etapie." }, { "w": "v*t2", "blad": "wzor", "wsk": "Podczas rozpędzania i hamowania trolejbus też się przemieszcza." }, { "w": "v*t1+v*t2+v*t3/2", "blad": "wzor", "wsk": "Pod pierwszym odcinkiem leży trójkąt, a nie prostokąt." }] }],
+      "rozwiazanie": ["Trójkąt, prostokąt i trójkąt:", "$s = \\frac{1}{2}\\cdot {{v:n}}\\cdot {{t1:n}} + {{v:n}}\\cdot {{t2:n}} + \\frac{1}{2}\\cdot {{v:n}}\\cdot {{t3:n}} = {{s}}$"] },
+    { "id": "kin-3-2-o1", "typ": "obliczenia",
+      "losuj": { "v1": { "z": [4, 5, 6], "j": "m/s" }, "v2": { "z": [1, 2, 3], "j": "m/s" }, "t1": { "z": [3, 4, 5], "j": "s" }, "t2": { "z": [2, 3, 4], "j": "s" } },
+      "oblicz": { "dx": { "=": "v1*t1-v2*t2", "j": "m" }, "s": { "=": "v1*t1+v2*t2", "j": "m" } },
+      "tresc": "Krążek ślizga się po lodzie, odbija od bandy i wraca. Wykres pokazuje jego prędkość.",
+      "rysunek": { "typ": "wykres", "os": "v", "ruch": { "odcinki": [{ "t": "t1", "v": "v1" }, { "t": "t2", "v": "-v2" }] } },
+      "kroki": [
+        { "rodzaj": "liczba", "szukane": "s", "pytanie": "Oblicz całą drogę krążka.", "bledy": [{ "w": "dx", "blad": "znak", "wsk": "Droga po odbiciu też się dolicza, więc oba pola dodajesz." }, { "w": "v1*t1", "blad": "odczyt", "wsk": "Brakuje drogi po odbiciu." }] },
+        { "rodzaj": "liczba", "szukane": "dx", "pytanie": "Oblicz przemieszczenie krążka.", "bledy": [{ "w": "s", "blad": "znak", "wsk": "Po odbiciu prędkość jest ujemna, więc drugie pole odejmujesz." }, { "w": "v1*t1", "blad": "odczyt", "wsk": "Brakuje ruchu po odbiciu." }] }],
+      "rozwiazanie": ["$s = {{v1:n}}\\cdot {{t1:n}} + {{v2:n}}\\cdot {{t2:n}} = {{s}}$", "$\\Delta x = {{v1:n}}\\cdot {{t1:n}} - {{v2:n}}\\cdot {{t2:n}} = {{dx}}$"] },
+    { "id": "kin-3-2-b1", "typ": "blad",
+      "losuj": { "v": { "z": [8, 10, 12, 16], "j": "m/s" }, "t": { "z": [4, 5, 6], "j": "s" } },
+      "oblicz": { "sz": { "=": "v*t", "j": "m" }, "s": { "=": "v*t/2", "j": "m" } }, "wynik": "s", "realizm": { "v": "auto.v" },
+      "tresc": "Auto hamuje do zatrzymania. Ktoś liczy drogę hamowania z wykresu $v(t)$. Wskaż pierwszą błędną linię.",
+      "rysunek": { "typ": "wykres", "os": "v", "ruch": { "v0": "v", "odcinki": [{ "t": "t", "a": "-v/t" }] } },
+      "kroki": [
+        { "rodzaj": "linia", "linie": ["Pod wykresem leży trójkąt.", "Podstawa: {{t}}, wysokość: {{v}}", "Pole: ${{t:n}}\\cdot {{v:n}} = {{sz:n}}$", "Droga hamowania: {{sz}}"], "bledna": 2, "domyslny": "wzor" },
+        { "rodzaj": "wybor", "pytanie": "Jak powinna wyglądać ta linia?", "opcje": [{ "t": "Pole: $\\frac{1}{2}\\cdot {{t:n}}\\cdot {{v:n}} = {{s:n}}$", "ok": true }, { "t": "Pole: ${{v:n}} : {{t:n}}$", "blad": "wzor", "wsk": "Iloraz daje przyspieszenie, a nie pole." }, { "t": "Pole: ${{t:n}} + {{v:n}}$", "blad": "wzor", "wsk": "Sekund i metrów na sekundę nie można dodawać." }] }],
+      "rozwiazanie": ["Pole trójkąta to połowa iloczynu podstawy i wysokości: $s = \\frac{1}{2}\\cdot {{t:n}}\\cdot {{v:n}} = {{s}}$."] }
+  ]
+}

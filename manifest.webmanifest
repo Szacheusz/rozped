@@ -1,0 +1,19 @@
+{
+  "id": "rozped",
+  "name": "Rozpęd: fizyka do matury",
+  "short_name": "Rozpęd",
+  "description": "Fizyka do matury rozszerzonej w lekcjach po 5–10 minut. Działa bez sieci.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["education"],
+  "icons": [
+    { "src": "ikony/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikony/ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikony/ikona-maska-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "ikony/ikona.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
